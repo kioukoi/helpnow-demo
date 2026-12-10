@@ -1,6 +1,6 @@
-# Help.now, démo
+# Ok&Go, démo
 
-Démo cliquable de l'appli Help.now : un demandeur écrit son besoin, un aidant pose une question puis accepte avec son prix, et le demandeur suit son arrivée sur une vraie carte de Rambouillet.
+Démo cliquable de l'appli Ok&Go : un demandeur écrit son besoin, plusieurs aidants proches répondent avec leur prix, leur heure et leurs badges, il confirme celui qui lui convient puis suit son arrivée sur une vraie carte de Rambouillet. Annulations, profils et badges inclus.
 
 - Carte : OpenStreetMap avec Leaflet.
 - Trajet : calculé sur les vraies routes par le service public de démonstration OSRM.
