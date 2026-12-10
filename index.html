@@ -170,6 +170,36 @@ input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radi
 .typing{display:flex;gap:4px;align-items:center;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 input:disabled{opacity:.5}
+/* ---------- parrainage ---------- */
+.refpill{background:#fbf7ef;color:#14241d;box-shadow:inset 0 0 0 1.5px #14241d;gap:6px;cursor:pointer}
+.refhero{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:24px;background:#ffc233;color:#14241d;position:relative;overflow:hidden}
+.refhero::after{content:'&';position:absolute;right:-18px;bottom:-70px;font:800 200px/1 'Bricolage Grotesque',sans-serif;color:rgba(20,36,29,.09);pointer-events:none}
+.refh{font:800 28px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:0;max-width:280px;position:relative;z-index:1}
+.refbig{font:800 46px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.refcode{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink);text-align:center}
+.rc{font:800 30px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.06em}.rl{word-break:break-all}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.rbtns .btn,.rbtns .btn2{width:100%;gap:8px}
+a.chip{text-decoration:none;color:inherit}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles>div{display:flex;flex-direction:column;gap:2px;padding:14px 10px;border-radius:18px;background:var(--sur);text-align:center}.tiles .num{font:800 24px/1.1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--sur)}.seg button{min-height:40px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut)}.seg [aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.chart{position:relative;height:170px;padding:8px 0 24px 0}
+.cgrid{position:absolute;inset:8px 0 24px 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.cgrid span{border-top:1px solid var(--line);font-size:10px;color:var(--mut);padding-top:2px;height:0;overflow:visible}.cgrid span:last-child{border-top-color:var(--line2)}
+.bars{position:absolute;inset:8px 0 0 34px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.bar{position:relative;height:calc(100% - 24px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:24px}
+.bar i{display:block;width:100%;max-width:34px;height:max(var(--h),2px);border-radius:4px 4px 0 0;background:light-dark(#9fd3b4,#2f7a54);transform-origin:bottom;animation:growY .6s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.bar.now i{background:var(--acc)}
+.bar .bl{position:absolute;bottom:-22px;left:0;right:0;font-size:11px;color:var(--mut);text-align:center}
+.bar .tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.bar.now .tip,.bar:hover .tip,.bar:focus-visible .tip{opacity:1}.bar:hover i{filter:brightness(1.08)}
+@keyframes growY{from{transform:scaleY(0)}}
+.funnel{display:flex;flex-direction:column;gap:10px}.frow{display:grid;grid-template-columns:120px 1fr 32px;align-items:center;gap:10px}
+.ftrack{height:12px;border-radius:6px;background:var(--sur);overflow:hidden}.ftrack i{display:block;height:100%;width:var(--w);border-radius:6px;background:var(--acc);transform-origin:left;animation:growX .7s var(--d) cubic-bezier(.2,.8,.2,1) both}
+@keyframes growX{from{transform:scaleX(0)}}
+.still .bar i,.still .ftrack i{animation:none}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:h}.how li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px;counter-increment:h}
+.how li::before{content:counter(h);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#14241d;color:#ffc233;display:flex;align-items:center;justify-content:center;font:800 16px 'Bricolage Grotesque',sans-serif}
+.frow2{display:flex;gap:12px;align-items:center;padding:12px 0}.frow2+.frow2{border-top:1px solid var(--line)}
+.refcard{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:22px;background:#ffc233;color:#14241d;width:100%}
 /* ---------- carte vivante ---------- */
 .mapwrap{display:flex;flex-direction:column;gap:8px}
 .mapcap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.mapcap span{color:var(--mut);font-size:12px;text-align:right}
@@ -312,8 +342,9 @@ const BADGES=[
  {id:'fast',f:'spec',n:'Coursier éclair',d:'10 colis ou courses livrés et bien notés.',ic:'box',need:10,key:'colis'},
  {id:'iron',f:'spec',n:'Roi du repassage',d:'10 missions de ménage ou de repassage bien notées.',ic:'iron',need:10,key:'menage'},
  {id:'pets',f:'spec',n:'Ami des bêtes',d:'10 promenades ou gardes d\u2019animaux bien notées.',ic:'paw',need:10,key:'animaux'},
- {id:'fifty',f:'jalon',n:'50 missions',d:'50 missions validées.',ic:'star',need:50,key:'total'}];
-const KDEF=()=>({zone:5,move:'voiture',days:['lun','mar','mer','jeu','ven','sam'],slots:['soir','we'],docs:{id:{s:'ok',d:'Vérifiée le 3 mars 2026'},selfie:{s:'ok',d:'Vérifié le 3 mars 2026'},siret:{s:'ok',v:'•••• •••• 00027'},iban:{s:'ok',v:'FR76 •••• •••• 4821'},rc:{s:'soon',d:'Expire le 31 décembre 2026'},permis:{s:'todo'},casier:{s:'todo'},domicile:{s:'todo'}},total:37,travaux:12,noel:5,ontime:24,noCancel:37,transport:9,jardin:6,colis:4,menage:3,animaux:2,bio:'Bricoleur depuis toujours, je donne un coup de main le soir et le week-end à côté de mon travail. Ponctuel et soigneux.',skills:{travaux:true,transport:true,noel:true,jardin:true,colis:false,menage:false,animaux:false}});
+ {id:'fifty',f:'jalon',n:'50 missions',d:'50 missions validées.',ic:'star',need:50,key:'total'},
+ {id:'amb',f:'jalon',n:'Ambassadeur',d:'3 aidants parrainés actifs (5 missions bien notées chacun).',ic:'user',need:3,key:'refs'}];
+const KDEF=()=>({refs:2,ref:{sent:12,bonus:0,months:[0,5,25,10,20,0],cli:{sent:9,joined:5,ok:4},list:[{n:'Yanis B.',m:5,tot:23,s:'paid',g:20,d:'Parrainé en septembre'},{n:'Lucas M.',m:5,tot:11,s:'paid',g:20,d:'Parrainé en octobre'},{n:'Camille R.',m:4,s:'run',d:'Parrainée en novembre'},{n:'Paul D.',m:0,s:'verif',d:'Inscrit le 6 décembre'},{n:'Sarah T.',m:0,s:'invited',d:'Invitée le 8 décembre'}]},zone:5,move:'voiture',days:['lun','mar','mer','jeu','ven','sam'],slots:['soir','we'],docs:{id:{s:'ok',d:'Vérifiée le 3 mars 2026'},selfie:{s:'ok',d:'Vérifié le 3 mars 2026'},siret:{s:'ok',v:'•••• •••• 00027'},iban:{s:'ok',v:'FR76 •••• •••• 4821'},rc:{s:'soon',d:'Expire le 31 décembre 2026'},permis:{s:'todo'},casier:{s:'todo'},domicile:{s:'todo'}},total:37,travaux:12,noel:5,ontime:24,noCancel:37,transport:9,jardin:6,colis:4,menage:3,animaux:2,bio:'Bricoleur depuis toujours, je donne un coup de main le soir et le week-end à côté de mon travail. Ponctuel et soigneux.',skills:{travaux:true,transport:true,noel:true,jardin:true,colis:false,menage:false,animaux:false}});
 const SKN={travaux:'Petits travaux',transport:'Transport',noel:'Déco de Noël',jardin:'Jardin',colis:'Colis et courses',menage:'Ménage',animaux:'Animaux'};
 const got=k=>BADGES.filter(b=>(k[b.key]||0)>=b.need);
 const medal=(b,k,big)=>{const v=Math.min(k[b.key]||0,b.need),on=v>=b.need;return `<button class="bdg" data-a="bdg" data-v="${b.id}" aria-label="${b.n}${on?'':', '+v+' sur '+b.need}"><span class="medal ${on?b.f:'off'}">${ic(b.ic,big?26:22,'currentColor',1.8)}</span><span class="b">${b.n}</span>${on?'<span class="xs mut">Obtenu</span>':`<span class="pbar"><i style="width:${Math.round(v/b.need*100)}%"></i></span><span class="xs mut">${v}/${b.need}</span>`}</button>`};
@@ -361,12 +392,12 @@ async function brainClient(job,q){
 }
 
 /* ---------- state ---------- */
-const D=()=>({mode:'client',earned:186,count:6,me:{name:'',rating:'4,8',history:[{t:'Tondre la pelouse',d:'28 nov.',p:30,who:'Sophie L.'},{t:'Porter un canapé',d:'14 nov.',p:30,who:'Mehdi T.'}]},k:KDEF()});
+const D=()=>({mode:'client',earned:186,count:6,me:{ref:{credit:10,sent:3,used:false,list:[{n:'Julie R.',s:'ok',d:'Inscrite en novembre'},{n:'Marc L.',s:'joined',d:'Inscrit le 2 décembre'}]},name:'',rating:'4,8',history:[{t:'Tondre la pelouse',d:'28 nov.',p:30,who:'Sophie L.'},{t:'Porter un canapé',d:'14 nov.',p:30,who:'Mehdi T.'}]},k:KDEF()});
 let P=D();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign(D(),s)}catch(e){}
-P.k=Object.assign(KDEF(),P.k);P.k.docs=Object.assign(KDEF().docs,P.k.docs);
+P.k=Object.assign(KDEF(),P.k);P.me=Object.assign(D().me,P.me);P.k.docs=Object.assign(KDEF().docs,P.k.docs);
 if(location.hash==='#aidant')P.mode='aidant';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:'',wp:0,logs:0,arrived:false,doc:'',dval:'',derr:''};
+const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:'',cred:0,rtab:'aid',rback:'',rcode:'',rerr:'',wcode:'',wp:0,logs:0,arrived:false,doc:'',dval:'',derr:''};
 let T=[];const clearT=()=>{T.forEach(t=>{clearTimeout(t);clearInterval(t)});T=[]};
 let toastT;
 /* le message s'ajoute sans redessiner l'écran, pour ne pas rejouer les animations */
@@ -380,11 +411,13 @@ const tools=()=>`<div class="row" style="gap:8px">${modeBtn()}${avBtn()}</div>`;
 const modeBtn=()=>`<button class="pillbtn" data-a="mode">${ic('swap',16)}${P.mode==='aidant'?'Demander':'Je veux aider'}</button>`;
 const typing=who=>`<span class="who">${who}</span><div class="msg typing" aria-label="${who} écrit"><i></i><i></i><i></i></div>`;
 const price=()=>S.chosen?S.chosen.prix:0;
+const toPay=()=>Math.max(0,Math.round((price()+FEE-S.cred)*100)/100);
+const credLine=()=>S.cred?` · ${eur(S.cred)} de crédit déduits`:'';
 
 /* ---------- demandeur ---------- */
 const vAsk=()=>`<div class="askw"><div class="hero"><div class="amp" aria-hidden="true">&amp;</div>
   <div class="row sp" style="position:relative;padding:max(20px,env(safe-area-inset-top)) 20px 0"><div class="logo">Ok<b>&amp;</b>Go</div>${tools()}</div>
-  <div class="row" style="position:relative;padding:14px 20px 0"><span class="pill" style="background:#14241d;color:#ffc233"><span class="dot on" style="width:8px;height:8px;box-shadow:none;background:#3fcb86"></span>${Object.keys(HELP).length} voisins en ligne</span></div>
+  <div class="row" style="position:relative;padding:14px 20px 0;gap:8px;flex-wrap:wrap"><span class="pill" style="background:#14241d;color:#ffc233"><span class="dot on" style="width:8px;height:8px;box-shadow:none;background:#3fcb86"></span>${Object.keys(HELP).length} voisins en ligne</span><button class="pill refpill" data-a="ref">${ic('star',13,'currentColor',2.2,'currentColor')}10 € offerts à vos amis</button></div>
   <h1 class="okh">Vous dites Ok,</h1></div>
 <div class="sheetin">
   <label for="need" class="lbl">De quoi avez-vous besoin&nbsp;?</label>
@@ -425,16 +458,16 @@ const vTrack=()=>{const st=S.stage,c=catOf(S.need),o=S.chosen,heads=[R.pts?K.fir
   ${st===3?`<p class="mut" style="margin:0">Vérifiez que tout vous convient, puis validez&nbsp;: ${K.first} est payé à ce moment-là.</p>`:''}
   <div class="quote small">« ${esc(S.need)} »<div class="xs mut" style="margin-top:6px">${ic('pin',13,'currentColor',2)} ${geo(G.home)}, Rambouillet</div></div>
   ${st<1?`<div class="row box" style="border-style:dashed"><span class="col" style="flex:1;gap:3px"><b class="small">Code à donner à ${K.first}</b><span class="xs mut">Il le saisit en arrivant pour commencer.</span></span><span class="code">4827</span></div>`:''}
-</div><div class="foot">${st>=3?`<button class="btn in" data-a="rate">C’est fait&nbsp;: valider et payer ${eur(price()+FEE)}</button>`:`<div class="escrow" style="justify-content:center;min-height:52px">${ic('lock',18)}${eur(price()+FEE)} bloqués jusqu’à votre validation</div>${st===0?`<button class="quiet dg" data-a="sheet" data-v="cancel">Annuler la demande</button>`:''}`}</div>`};
+</div><div class="foot">${st>=3?`<button class="btn in" data-a="rate">C’est fait&nbsp;: valider et payer ${eur(toPay())}</button>`:`<div class="escrow" style="justify-content:center;min-height:52px">${ic('lock',18)}${eur(toPay())} bloqués jusqu’à votre validation${credLine()}</div>${st===0?`<button class="quiet dg" data-a="sheet" data-v="cancel">Annuler la demande</button>`:''}`}</div>`};
 
 const vRate=()=>`<div class="scr" style="justify-content:center;gap:24px">
   <div class="col" style="align-items:center;text-align:center;gap:12px"><span class="av" style="width:72px;height:72px;font-size:24px">${K.av}</span><h1 class="h1" style="font-size:28px;text-wrap:balance">Tout s\u2019est bien passé avec ${K.first}&nbsp;?</h1></div>
   <div class="stars" role="group" aria-label="Note">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" aria-label="${n} étoile${n>1?'s':''}" aria-pressed="${n<=S.rating}">${ic('star',38,'currentColor',1.4,'currentColor')}</button>`).join('')}</div>
-</div><div class="foot"><button class="btn" data-a="validate" ${S.rating?'':'disabled'}>Valider et payer ${eur(price()+FEE)}</button><button class="small b mut" style="min-height:40px;text-decoration:underline" data-a="problem">Un problème&nbsp;? Le signaler</button></div>`;
+</div><div class="foot"><button class="btn" data-a="validate" ${S.rating?'':'disabled'}>Valider et payer ${eur(toPay())}</button><button class="small b mut" style="min-height:40px;text-decoration:underline" data-a="problem">Un problème&nbsp;? Le signaler</button></div>`;
 
 const vDone=()=>`<div class="hero" style="justify-content:center;align-items:flex-start;padding:0 24px"><div class="amp" aria-hidden="true" style="top:auto;bottom:-120px">&amp;</div>
   <div class="col" style="position:relative;gap:14px"><span class="pill" style="background:#14241d;color:#ffc233">${ic('check',14,'currentColor',2.4)}Payé à ${K.first}</span><h1 style="font:800 52px/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;margin:0;max-width:240px">Ok &amp; Go, c’est réglé.</h1><p style="margin:0;max-width:240px;font-size:16px">Merci. Besoin d’autre chose&nbsp;? Dites Ok, un voisin dira Go.</p></div></div>
-<div class="sheetin"><button class="btn gobtn" data-a="new">Nouvelle demande</button></div>`;
+<div class="sheetin"><button class="btn gobtn" data-a="new">Nouvelle demande</button><button class="btn2" data-a="ref">Offrir 10 € à un ami</button></div>`;
 
 /* ---------- aidant ---------- */
 const jobs=()=>{const all=(S.mine?[{id:'mine',text:S.mine,when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED).map(j=>({...j,p:j.id==='mine'?G.home:G.jobs[j.id]}));all.forEach(j=>{j.m=dist(kPos(),j.p)*1.3;j.km=kmTxt(j.m)});return all.filter(j=>j.isNew||j.m<=P.k.zone*1000)};
@@ -448,6 +481,7 @@ const vFeed=()=>{const js=jobs(),miss=missing();return `<div class="scr" style="
   ${js.map((j,i)=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span><b class="jn">${i+1}</b>${j.km} · ${geo(j.p)} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}
   ${js.length?'':`<p class="mut" style="margin:0">Aucune demande dans votre zone pour l\u2019instant. Élargissez-la depuis votre profil.</p>`}`:''}
   <div class="card row sp" style="border-radius:20px"><span class="col" style="gap:2px"><span class="xs mut">Gagné cette semaine</span><span class="num" style="font-size:24px;font-weight:800">${eur(Math.round(P.earned*100)/100)}</span></span><span class="col" style="gap:2px;align-items:flex-end"><span class="xs mut">Missions</span><span class="num" style="font-size:24px;font-weight:800">${P.count}</span></span></div>
+  <button class="refcard" data-a="ref" data-v="feed"><span class="col" style="flex:1;gap:3px;text-align:left"><b>Parrainage · ${eur(aStats().earned)} gagnés</b><span class="xs">20 € par voisin aidant parrainé, 5 € par client invité</span></span><span class="pill" style="background:#14241d;color:#ffc233;align-self:center">Inviter</span></button>
   <p class="demo">Démo : les demandeurs sont joués par une IA, les lieux et les gains sont simulés.</p>
 </div>`};
 
@@ -485,7 +519,7 @@ const FEE_TRIP=5;
 const freeCancel=()=>S.reason==='late'||S.stage===0&&R.prog<.25;
 const vSheet=()=>{const t=S.sheet;
   if(t==='policy')return `<h2 class="h2">Conditions d’annulation</h2><ul class="ul"><li>Avant de confirmer un aidant&nbsp;: gratuit.</li><li>Après confirmation, tant que l’aidant n’est pas parti&nbsp;: gratuit.</li><li>Une fois l’aidant en route&nbsp;: ${eur(FEE_TRIP)} lui sont versés pour le déplacement, le reste vous est remboursé.</li><li>Aidant en retard de plus de 15 min&nbsp;: gratuit.</li><li>Si l’aidant annule&nbsp;: vous êtes remboursé en entier.</li></ul><button class="btn" data-a="closesheet">J’ai compris</button>`;
-  if(t==='cancel'){const free=freeCancel(),tot=price()+FEE,back=free?tot:tot-FEE_TRIP;return `<h2 class="h2">Annuler votre demande&nbsp;?</h2><span class="lbl">Pourquoi&nbsp;?</span><div class="chips">${[['plus','Je n’en ai plus besoin'],['autre','J’ai trouvé une autre solution'],['late',K.first+' est en retard']].map(r=>`<button class="chip" data-a="reason" data-v="${r[0]}" aria-pressed="${S.reason===r[0]}">${r[1]}</button>`).join('')}</div>
+  if(t==='cancel'){const free=freeCancel(),tot=toPay(),back=free?tot:tot-FEE_TRIP;return `<h2 class="h2">Annuler votre demande&nbsp;?</h2><span class="lbl">Pourquoi&nbsp;?</span><div class="chips">${[['plus','Je n’en ai plus besoin'],['autre','J’ai trouvé une autre solution'],['late',K.first+' est en retard']].map(r=>`<button class="chip" data-a="reason" data-v="${r[0]}" aria-pressed="${S.reason===r[0]}">${r[1]}</button>`).join('')}</div>
     <div class="sumr"><div class="line"><span>Vous êtes remboursé</span><b>${eur(back)}</b></div>${free?'':`<div class="line mut"><span>Frais de déplacement pour ${K.first}</span><span>${eur(FEE_TRIP)}</span></div>`}<span class="xs mut">${free?(S.reason==='late'?'L’aidant est en retard : l’annulation est gratuite.':K.first+' vient de partir : l’annulation est encore gratuite.'):K.first+' est déjà en route : il reçoit '+eur(FEE_TRIP)+' pour son déplacement.'}</span></div>
     <button class="btndg" data-a="docancel">Annuler la demande</button><button class="btn2" data-a="closesheet">Garder ma demande</button>`}
   if(t==='acancel'){const z=(P.k.noCancel||0)>=30;return `<h2 class="h2">Annuler cette mission&nbsp;?</h2><p class="mut" style="margin:0">Le demandeur est remboursé en entier et la demande repart dans le fil des autres aidants.</p><div class="sumr"><div class="line"><span>Série sans annulation</span><b>${P.k.noCancel} → 0</b></div>${z?'<span class="xs mut">Vous perdez le badge Zéro annulation. L’annulation apparaît aussi sur votre profil.</span>':'<span class="xs mut">L’annulation apparaît sur votre profil.</span>'}</div><button class="btndg" data-a="doacancel">Annuler quand même</button><button class="btn2" data-a="closesheet">Continuer la mission</button>`}
@@ -496,6 +530,7 @@ const vSheet=()=>{const t=S.sheet;
     :d.kind==='iban'?`<label class="lbl" for="iban">IBAN</label><input id="iban" type="text" autocomplete="off" autocapitalize="characters" placeholder="FR76 …" value="${esc(S.dval)}"><span class="xs ${S.derr?'dgt':'mut'}" id="derr">${S.derr||'Démo : n’entrez pas votre vrai IBAN, utilisez l’exemple.'}</span><button class="btn" data-a="dcheck">Enregistrer</button><button class="quiet" style="align-self:flex-start" data-a="dfill">Utiliser un IBAN d’exemple</button>`
     :`<div class="dgrid"><button class="dpick" data-a="dsend" data-v="cam">${ic('camera',26)}<b class="small">${d.kind==='photo'?'Prendre le selfie':'Prendre en photo'}</b></button>${d.kind==='photo'?'':`<button class="dpick" data-a="dsend" data-v="file">${ic('doc',26)}<b class="small">Choisir un fichier</b></button>`}</div><span class="xs mut">${st.c==='ok'?'Vous pouvez le remplacer à tout moment.':'Démo : rien n’est réellement envoyé.'}</span>`}
     <button class="btn2" data-a="closesheet">Fermer</button>`}
+  if(t==='welcome'){const who=S.wcode.split('-')[0].toLowerCase().replace(/^./,c=>c.toUpperCase());return `<span class="pill" style="background:#ffc233;color:#14241d;align-self:flex-start">Invitation</span><h2 class="h2" style="font-size:26px">${esc(who)} vous offre 10 €</h2><p class="mut" style="margin:0">Sur votre première demande Ok&amp;Go, dès 20 €. Un voisin vous donne un coup de main, vous ne payez qu’une fois la tâche faite.</p><button class="btn gobtn" data-a="wuse">Profiter de mes 10 €</button><button class="btn2" data-a="whelp">Je veux plutôt devenir aidant</button><span class="xs mut" style="text-align:center">Code ${esc(S.wcode)} · démo</span>`}
   if(t==='noshow')return `<h2 class="h2">Personne sur place&nbsp;?</h2><ul class="ul"><li>Appelez le demandeur depuis l’appli, le numéro reste masqué.</li><li>Attendez 10 minutes sur place.</li><li>Toujours personne&nbsp;: signalez l’absence. La demande est annulée sans pénalité pour vous et vous recevez ${eur(FEE_TRIP)} pour le déplacement.</li></ul><button class="btn" data-a="donoshow">Signaler l’absence</button><button class="btn2" data-a="closesheet">Je patiente encore</button>`;
   return ''};
 
@@ -506,7 +541,7 @@ const vMe=()=>{const m=P.me;return `<div class="scr">
   <div class="col" style="align-items:center;gap:10px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${initials(m.name)||ic('user',34)}</span><span class="pill p-ok" style="align-self:center">${ic('shield',14,'currentColor',2)}Identité vérifiée</span></div>
   <div class="col" style="gap:8px"><label class="lbl" for="myname">Prénom</label><input id="myname" type="text" placeholder="Votre prénom" value="${esc(m.name)}" autocomplete="given-name"></div>
   <div class="stat3"><div><span class="num">${m.rating}\u00a0★</span><span class="xs mut">note des aidants</span></div><div><span class="num">${m.history.length}</span><span class="xs mut">demandes</span></div><div><span class="num">${m.history.length?eur(Math.round(m.history.reduce((a,h)=>a+h.p,0))):'0\u00a0€'}</span><span class="xs mut">dépensés</span></div></div>
-  <div class="box col" style="gap:0;padding:0"><div class="prow">${ic('pin',20)}<span style="flex:1">Rambouillet, centre-ville</span><span class="xs mut">Adresse</span></div><div class="prow">${ic('card',20)}<span style="flex:1">Carte •••• 4242</span><span class="xs mut">Paiement</span></div><button class="prow" data-a="mode">${ic('swap',20)}<span style="flex:1;text-align:left">Je veux aussi aider</span><span class="xs b" style="color:var(--acc)">Devenir aidant</span></button></div>
+  <div class="box col" style="gap:0;padding:0"><div class="prow">${ic('pin',20)}<span style="flex:1">Rambouillet, centre-ville</span><span class="xs mut">Adresse</span></div><div class="prow">${ic('card',20)}<span style="flex:1">Carte •••• 4242</span><span class="xs mut">Paiement</span></div><button class="prow" data-a="ref" data-v="me">${ic('star',20)}<span style="flex:1;text-align:left">Parrainage</span><span class="xs b" style="color:var(--acc)">${P.me.ref.credit?eur(P.me.ref.credit)+' de crédit':'10\u00a0€ offerts'}</span></button><button class="prow" data-a="mode">${ic('swap',20)}<span style="flex:1;text-align:left">Je veux aussi aider</span><span class="xs b" style="color:var(--acc)">Devenir aidant</span></button></div>
   <div class="col"><span class="lbl">Mes demandes</span>${m.history.map(h=>`<div class="card row" style="padding:14px"><span class="col" style="flex:1;gap:2px"><b class="small">${esc(h.t)}</b><span class="xs mut">${esc(h.d)} · ${esc(h.who)}${h.r?' · '+'★'.repeat(h.r):''}</span></span><b class="small" style="white-space:nowrap">${eur(h.p)}</b></div>`).join('')}</div>
   <p class="demo">Démo : historique et paiement fictifs.</p>
 </div>`};
@@ -550,9 +585,73 @@ const vAProf=()=>{const k=P.k,next=BADGES.filter(b=>(k[b.key]||0)<b.need).sort((
   <div class="col" style="gap:8px"><label class="lbl" for="bio">Ma présentation</label><textarea id="bio" rows="3" class="bio">${esc(k.bio)}</textarea></div>
   ${next?`<div class="card row" style="gap:14px"><span class="medal off" style="width:48px;height:48px">${ic(next.ic,22,'currentColor',1.8)}</span><span class="col" style="flex:1;gap:6px"><b class="small">Prochain badge : ${next.n}</b><span class="pbar" style="width:100%"><i style="width:${Math.round((k[next.key]||0)/next.need*100)}%"></i></span><span class="xs mut">Encore ${next.need-(k[next.key]||0)} pour l’obtenir</span></span></div>`:''}
   <div class="col"><span class="lbl">Mes badges</span><div class="badges">${BADGES.map(b=>medal(b,k)).join('')}</div></div>
-  <div class="col" style="gap:8px"><span class="lbl">Paiements</span><div class="box col" style="gap:0;padding:0"><div class="prow">${ic('euro',20)}<span style="flex:1">Virement chaque lundi</span><span class="xs mut">${k.docs.iban?.s==='ok'?esc(k.docs.iban.v):'RIB à fournir'}</span></div><div class="prow">${ic('phone',20)}<span style="flex:1">06 •• •• •• 12</span><span class="xs mut">Masqué aux demandeurs</span></div><div class="prow">${ic('doc',20)}<span style="flex:1">Récapitulatif annuel des revenus</span><span class="xs mut">Envoyé en janvier</span></div></div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Paiements</span><div class="box col" style="gap:0;padding:0"><button class="prow" data-a="ref" data-v="aprof">${ic('star',20)}<span style="flex:1;text-align:left">Parrainage</span><span class="xs b" style="color:var(--acc)">${eur(aStats().earned)} gagnés</span></button><div class="prow">${ic('euro',20)}<span style="flex:1">Virement chaque lundi</span><span class="xs mut">${k.docs.iban?.s==='ok'?esc(k.docs.iban.v):'RIB à fournir'}</span></div><div class="prow">${ic('phone',20)}<span style="flex:1">06 •• •• •• 12</span><span class="xs mut">Masqué aux demandeurs</span></div><div class="prow">${ic('doc',20)}<span style="flex:1">Récapitulatif annuel des revenus</span><span class="xs mut">Envoyé en janvier</span></div></div></div>
   <p class="demo">Démo : aucun document n’est envoyé, la vérification est simulée.</p>
 </div>`};
+
+/* ---------- parrainage ---------- */
+/* Règles de la démo (à valider) :
+   Demandeur → ami : 10 € offerts à l'ami sur sa 1re demande, 10 € de crédit au parrain quand elle est validée.
+   Aidant → aidant : 0 % de commission sur les 5 premières missions du filleul, 20 € au parrain à sa 5e mission bien notée.
+   Paliers : 3 filleuls actifs = badge Ambassadeur + 30 € ; 10 = Super ambassadeur + 100 €.
+   Aidant → ses clients : 10 € offerts au client, 5 € à l'aidant par 1re demande validée, et 15 min de priorité sur ses demandes. */
+const SHARE_URL='https://kioukoi.github.io/helpnow-demo/';
+const MONTHS=['Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+const NEWN=['Nora K.','Kevin L.','Manon P.','Rayan A.','Chloé V.','Théo M.','Amina S.','Lucie F.','Enzo R.','Jade B.'];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,10);
+const myCode=()=>P.mode==='aidant'?'KARIM-78':(norm(P.me.name||'')||'VOISIN')+'-78';
+const refLink=()=>SHARE_URL+'?p='+myCode();
+const RA=()=>P.k.ref,RC=()=>P.me.ref;
+const aStats=()=>{const r=RA(),l=r.list,paid=l.filter(f=>f.s==='paid');return {paid:paid.length,earned:l.reduce((a,f)=>a+(f.g||0),0)+r.bonus+r.cli.ok*5,pending:l.filter(f=>['run','verif'].includes(f.s)).length*20,
+  joined:l.filter(f=>f.s!=='invited').length,verified:l.filter(f=>['run','paid'].includes(f.s)).length,missions:l.reduce((a,f)=>a+(f.tot||f.m||0),0)}};
+const palier=n=>n<3?{to:3,n:'Ambassadeur',b:30}:n<10?{to:10,n:'Super ambassadeur',b:100}:null;
+const fState=f=>({invited:['Invitation envoyée','opt'],verif:['Documents en vérification','wait'],run:[f.m+'/5 missions','soon'],paid:['+'+eur(f.g||20)+' gagnés','ok'],joined:['Inscrit, pas encore de demande','wait'],ok:['+'+eur(10)+' de crédit','ok']}[f.s]);
+const barChart=(vals,lab)=>{const mx=Math.max(10,Math.ceil(Math.max(...vals)/10)*10);return `<div class="chart" role="img" aria-label="${lab} : ${vals.map((v,i)=>MONTHS[i]+' '+v+' euros').join(', ')}">
+  <div class="cgrid"><span>${eur(mx)}</span><span>${eur(mx/2)}</span><span></span></div>
+  <div class="bars">${vals.map((v,i)=>`<button class="bar${i===vals.length-1?' now':''}" style="--h:${(v/mx*100).toFixed(1)}%;--d:${i*70}ms" aria-label="${MONTHS[i]} : ${v} euros"><span class="tip">${eur(v)}</span><i></i><span class="bl">${MONTHS[i]}</span></button>`).join('')}</div></div>`};
+const funnel=rows=>{const mx=rows[0][1]||1;return `<div class="funnel">${rows.map(([l,v],i)=>`<div class="frow"><span class="small">${l}</span><span class="ftrack"><i style="--w:${(v/mx*100).toFixed(1)}%;--d:${i*90}ms"></i></span><b class="num small">${v}</b></div>`).join('')}</div>`};
+const codeCard=()=>`<div class="refcode"><span class="xs mut">Votre code</span><b class="rc">${myCode()}</b><span class="xs mut rl">${esc(refLink().replace('https://',''))}</span>
+  <div class="rbtns"><button class="btn gobtn" data-a="refshare">${ic('send',18)}Inviter</button><button class="btn2" data-a="refcopy">Copier le lien</button></div>
+  <div class="row" style="gap:8px;justify-content:center"><a class="chip" href="sms:?&body=${encodeURIComponent(shareText())}" data-a="refsent">SMS</a><a class="chip" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText())}" data-a="refsent">WhatsApp</a><a class="chip" href="mailto:?subject=${encodeURIComponent('Ok&Go, un coup de main entre voisins')}&body=${encodeURIComponent(shareText())}" data-a="refsent">E-mail</a></div></div>`;
+const shareText=()=>P.mode==='aidant'&&S.rtab!=='cli'?`Rejoignez Ok&Go comme aidant à Rambouillet : vous fixez vos prix et vous choisissez vos missions. Avec mon code ${myCode()}, 0 % de commission sur vos 5 premières missions. ${refLink()}`
+  :`Pour un coup de main entre voisins à Rambouillet, essayez Ok&Go. Avec mon code ${myCode()}, vous avez 10 € offerts sur votre première demande. ${refLink()}`;
+const steps3=a=>`<ol class="how">${a.map(x=>`<li><b class="small">${x[0]}</b><span class="xs mut">${x[1]}</span></li>`).join('')}</ol>`;
+const fRow=f=>{const [t,c]=fState(f);return `<div class="frow2"><span class="av" style="width:40px;height:40px;font-size:14px">${f.n.split(' ').map(w=>w[0]).join('')}</span><span class="col" style="flex:1;gap:5px"><span class="row sp"><b class="small">${esc(f.n)}</b><span class="dst ${c}">${c==='wait'?'<i class="spin"></i>':''}${t}</span></span>${f.s==='run'?`<span class="pbar" style="width:100%"><i style="width:${f.m/5*100}%"></i></span>`:''}<span class="xs mut">${f.d}${f.tot?' · '+f.tot+' missions au total':''}</span></span></div>`};
+const vRef=()=>{
+  const aid=P.mode==='aidant';
+  if(!aid){const r=RC(),ok=r.list.filter(f=>f.s==='ok').length;return `<div class="scr">
+  <div class="row sp">${back('me')}<span class="small mut">Parrainage</span><span style="width:44px"></span></div>
+  <div class="refhero"><span class="pill" style="background:#14241d;color:#ffc233;align-self:flex-start">Offrez 10 €, recevez 10 €</span><h1 class="refh">Un voisin aidé, c’est 10 € pour vous deux.</h1><div class="row sp" style="align-items:flex-end"><span class="col" style="gap:2px"><span class="xs" style="font-weight:600">Votre crédit</span><b class="refbig" data-to="${r.credit}">${eur(r.credit)}</b></span><span class="xs" style="text-align:right;max-width:150px">déduit automatiquement de votre prochaine demande</span></div></div>
+  ${codeCard()}
+  <div class="tiles"><div><b class="num">${r.sent}</b><span class="xs mut">amis invités</span></div><div><b class="num">${r.list.length}</b><span class="xs mut">inscrits</span></div><div><b class="num">${eur(ok*10)}</b><span class="xs mut">gagnés</span></div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Vos amis</span><div class="box col" style="gap:0;padding:0 14px">${r.list.map(fRow).join('')||'<p class="small mut">Personne pour l’instant.</p>'}</div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Comment ça marche</span>${steps3([['Partagez votre code','Par SMS, WhatsApp ou de vive voix.'],['Votre ami a 10 € offerts','Sur sa première demande, dès 20 €.'],['Vous recevez 10 € de crédit','Quand son coup de main est validé.']])}</div>
+  ${r.used?'':`<div class="col" style="gap:8px"><label class="lbl" for="refcode">On vous a donné un code ?</label><div class="row" style="gap:8px"><input id="refcode" type="text" autocapitalize="characters" placeholder="Ex. : KARIM-78" style="flex:1" value="${esc(S.rcode)}"><button class="btn2" style="width:auto;padding:0 18px" data-a="refuse">Valider</button></div>${S.rerr?`<span class="xs dgt">${S.rerr}</span>`:''}</div>`}
+  <button class="quiet" style="align-self:flex-start" data-a="refsim">Démo : faire avancer un ami</button>
+  <p class="demo">Démo : invitations et gains simulés. Règles à valider.</p>
+</div>`}
+  const r=RA(),st=aStats(),pl=palier(st.paid),cli=S.rtab==='cli';
+  return `<div class="scr">
+  <div class="row sp">${back(S.rback||'feed')}<span class="small mut">Parrainage</span><span style="width:44px"></span></div>
+  <div class="refhero"><span class="xs" style="font-weight:600">Gagné grâce au parrainage</span><b class="refbig" data-to="${st.earned}">${eur(st.earned)}</b><span class="xs">+ ${eur(st.pending)} en attente · vos filleuls ont fait ${st.missions} missions</span></div>
+  <div class="seg" role="tablist"><button role="tab" data-a="rtab" data-v="aid" aria-selected="${!cli}">Aidants parrainés</button><button role="tab" data-a="rtab" data-v="cli" aria-selected="${cli}">Vos clients</button></div>
+  ${cli?`<div class="tiles"><div><b class="num">${r.cli.sent}</b><span class="xs mut">clients invités</span></div><div><b class="num">${r.cli.joined}</b><span class="xs mut">inscrits</span></div><div><b class="num">${eur(r.cli.ok*5)}</b><span class="xs mut">gagnés</span></div></div>
+  ${codeCard()}
+  <div class="col" style="gap:8px"><span class="lbl">Ce que vous y gagnez</span>${steps3([['Vos clients ont 10 € offerts','Sur leur première demande dans l’appli.'],['Vous gagnez 5 €','Pour chaque première demande validée.'],['Vous passez en premier','Leurs demandes vous sont proposées 15 minutes avant les autres aidants.']])}</div>
+  <div class="col" style="gap:8px"><span class="lbl">Du lien à la première demande</span>${funnel([['Invités',r.cli.sent],['Inscrits',r.cli.joined],['1re demande validée',r.cli.ok]])}</div>`
+  :`<div class="tiles"><div><b class="num">${st.paid}</b><span class="xs mut">filleuls actifs</span></div><div><b class="num">${st.missions}</b><span class="xs mut">missions faites</span></div><div><b class="num">${r.sent}</b><span class="xs mut">invitations</span></div></div>
+  ${pl?`<div class="card col" style="gap:8px"><div class="row sp"><b class="small">Prochain palier : ${pl.n}</b><span class="small b">+${eur(pl.b)}</span></div><span class="pbar" style="width:100%;height:6px"><i style="width:${st.paid/pl.to*100}%"></i></span><span class="xs mut">Encore ${pl.to-st.paid} filleul${pl.to-st.paid>1?'s':''} actif${pl.to-st.paid>1?'s':''} (5 missions bien notées) pour le badge et le bonus.</span></div>`:''}
+  <div class="col" style="gap:8px"><div class="row sp"><span class="lbl">Gains de parrainage par mois</span><span class="xs mut">${eur(r.months.reduce((a,b)=>a+b,0))} en 6 mois</span></div>${barChart(r.months,'Gains de parrainage par mois')}</div>
+  ${codeCard()}
+  <div class="col" style="gap:8px"><span class="lbl">Vos filleuls</span><div class="box col" style="gap:0;padding:0 14px">${r.list.map(fRow).join('')}</div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Du lien à la 5e mission</span>${funnel([['Invitations',r.sent],['Inscrits',st.joined],['Vérifiés',st.verified],['5 missions',st.paid]])}</div>
+  <div class="col" style="gap:8px"><span class="lbl">Comment ça marche</span>${steps3([['Invitez un voisin à devenir aidant','Il s’inscrit avec votre code.'],['Il ne paie aucune commission','Sur ses 5 premières missions.'],['Vous gagnez 20 €','Quand il termine sa 5e mission bien notée. Bonus de 30 € à 3 filleuls actifs, 100 € à 10.']])}</div>`}
+  <button class="quiet" style="align-self:flex-start" data-a="refsim">Démo : faire avancer un filleul</button>
+  <p class="demo">Démo : filleuls et gains simulés. Un même foyer ou un même téléphone ne compte pas. Règles à valider.</p>
+</div>`};
+function countUp(){const e=app.querySelector('.refbig');if(!e)return;const to=+e.dataset.to,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/800),v=to*(1-Math.pow(1-k,3));e.textContent=eur(k<1?Math.round(v):to);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function refJoin(){const aid=P.mode==='aidant'&&S.rtab!=='cli',n=NEWN[Math.random()*NEWN.length|0];
+  T.push(setTimeout(()=>{if(aid)RA().list.push({n,m:0,s:'verif',d:'à l’instant'});else if(P.mode==='aidant'){RA().cli.joined++}else RC().list.push({n,s:'joined',d:'à l’instant'});save();if(S.screen==='ref')render();toast(n.split(' ')[0]+' s’est inscrit avec votre lien.')},3500))}
 
 /* ---------- simulation géographique : Rambouillet ---------- */
 /* Les aidants se déplacent au hasard dans la ville ; chaque demande part d'une adresse tirée au hasard.
@@ -716,7 +815,7 @@ function runWork(c,total,onDone){
 }
 
 /* ---------- render & actions ---------- */
-const views={me:vMe,kprof:vKProf,aprof:vAProf,ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
+const views={ref:vRef,me:vMe,kprof:vKProf,aprof:vAProf,ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
 function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'')+(keep?' still':'');app.innerHTML=views[S.screen]()+(S.sheet?`<div class="cel bt" data-a="closesheet"><div class="sheetbox" role="dialog" aria-modal="true" data-stop="1">${vSheet()}</div></div>`:'')+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'')+(S.celebrate?`<div class="cel" role="dialog" aria-label="Nouveau badge"><div class="celbox in"><span class="small b" style="color:var(--acc)">Nouveau badge</span><span class="medal ${S.celebrate.f}" style="width:96px;height:96px">${ic(S.celebrate.ic,44,'currentColor',1.6)}</span><h2 class="h2">${S.celebrate.n}</h2><p class="small mut" style="margin:0">${S.celebrate.d} Il s\u2019affiche maintenant sur votre profil et dans vos propositions.</p><button class="btn" data-a="closecel">Super</button></div></div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
 render.seen=new Set();
 function go(s){clearT();S.screen=s;render.keep=false;render();fx()}
@@ -725,6 +824,7 @@ const trackFmt=m=>K.first+' arrive dans '+m+' min';
 function codeOk(){T.push(setTimeout(()=>{if(S.screen!=='track'||S.stage!==1)return;toast(K.first+' a saisi le code. C’est parti.');S.stage=2;S.wp=0;S.logs=0;render();fx()},4500))}
 function arrive(){G.nb[S.chosen.h].p=G.home.slice();S.stage=1;render();codeOk()}
 function fx(){
+  if(S.screen==='ref')countUp();
   if(S.screen==='track'&&S.chosen){
     if(S.stage===0){S.arrived=false;const id=S.req;loadRoute(S.chosen.from,G.home,K.mv).then(()=>{if(S.screen!=='track'||id!==S.req)return;render();runTrip(24000,trackFmt,arrive)})}
     else if(S.stage===1)codeOk();
@@ -781,7 +881,7 @@ const A={
   pickgo(v){if(S.offers.find(o=>o.h===v)){S.pick=v;A.confirm()}else go('wait')},
   sheet(v){S.sheet=v;S.reason='';render()},closesheet(){S.sheet='';render()},
   reason(v){S.reason=v;render()},
-  docancel(){const free=freeCancel(),tot=price()+FEE,back=free?tot:tot-FEE_TRIP;P.me.history.unshift({t:S.need.trim().slice(0,80)+' (annulée)',d:"Aujourd'hui",p:free?0:FEE_TRIP,who:K.name});save();S.sheet='';S.req++;S.phase='';S.mine=null;S.offers=[];S.pick=null;go('ask');toast('Demande annulée : '+eur(back)+' vous sont remboursés.')},
+  docancel(){const free=freeCancel(),tot=toPay();S.cred=0;const back=free?tot:tot-FEE_TRIP;P.me.history.unshift({t:S.need.trim().slice(0,80)+' (annulée)',d:"Aujourd'hui",p:free?0:FEE_TRIP,who:K.name});save();S.sheet='';S.req++;S.phase='';S.mine=null;S.offers=[];S.pick=null;go('ask');toast('Demande annulée : '+eur(back)+' vous sont remboursés.')},
   doacancel(){P.k.noCancel=0;P.k.cancels=(P.k.cancels||0)+1;save();S.sheet='';go('feed');toast('Mission annulée. Le demandeur est remboursé en entier.')},
   donoshow(){P.earned+=FEE_TRIP;save();S.sheet='';go('feed');toast('Absence signalée : '+eur(FEE_TRIP)+' de frais de déplacement pour vous.')},
   confirm(){const o=S.offers.find(x=>x.h===S.pick)||S.offers[0];if(!o||S.locking)return;
@@ -792,11 +892,11 @@ const A={
       if(t){t.classList.add('lockt');t.querySelector('.small')?.remove()}if(h)h.textContent=`C’est parti avec ${HELP[o.h].first}.`;if(b)b.textContent='Ok & Go';
       sc?.scrollTo({top:0,behavior:calm?'auto':'smooth'});app.classList.add('locking');pr.classList.add('lock')}
     setTimeout(()=>{S.locking=false;app.classList.remove('locking');A.confirmed(o)},pr&&!calm?1500:0)},
-  confirmed(o){R.pts=null;R.key='';S.chosen=o;K=HELP[o.h];S.req++;S.stage=0;S.wp=0;S.logs=0;S.arrived=false;R.prog=0;S.t0=Date.now();nameIt(o.from);go('track')},
+  confirmed(o){R.pts=null;R.key='';S.chosen=o;S.cred=Math.min(P.me.ref.credit,o.prix+FEE);K=HELP[o.h];S.req++;S.stage=0;S.wp=0;S.logs=0;S.arrived=false;R.prog=0;S.t0=Date.now();nameIt(o.from);go('track')},
   rate(){S.rating=0;go('rate')},
   star(v){S.rating=+v;render()},
   problem(){toast('Le paiement reste bloqué le temps de régler le problème.')},
-  validate(){P.me.history.unshift({t:S.need.trim().slice(0,80),d:"Aujourd'hui",p:price()+FEE,who:K.name,r:S.rating});save();S.phase='';S.mine=null;go('done')},
+  validate(){const pay=toPay();P.me.ref.credit=Math.max(0,P.me.ref.credit-S.cred);S.cred=0;P.me.history.unshift({t:S.need.trim().slice(0,80),d:"Aujourd'hui",p:pay,who:K.name,r:S.rating});save();S.phase='';S.mine=null;go('done')},
   me(){go('me')},kprof(v){S.view=v||S.pick||'karim';go('kprof')},aprof(){go('aprof')},wait(){go('wait')},home(){go(S.phase?'wait':'ask')},
   bdg(v){const b=BADGES.find(x=>x.id===v),k=P.k,n=Math.min(k[b.key]||0,b.need);toast(b.n+' : '+b.d+(n>=b.need?' Obtenu.':' '+n+'/'+b.need+'.'))},
   skill(v){P.k.skills[v]=!P.k.skills[v];save();render()},
@@ -815,6 +915,27 @@ const A={
     const nb=got(P.k).filter(b=>!before.includes(b.id));
     if(nb.length){S.celebrate=nb[0];render()}else toast('Le demandeur a validé et vous a mis 5\u00a0★. +'+eur(Math.round(S.price*(1-COM)*100)/100))},
   closecel(){S.celebrate=null;render()},
+  ref(v){S.rback=v||(P.mode==='aidant'?'feed':'me');S.rerr='';go('ref')},
+  rtab(v){S.rtab=v;render()},
+  refshare(){const d={title:'Ok&Go',text:shareText(),url:refLink()};if(navigator.share)navigator.share(d).then(()=>A.refsent()).catch(()=>{});else A.refcopy()},
+  refcopy(){const t=shareText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Message et lien copiés. Collez-les où vous voulez.')).catch(()=>toast('Votre code : '+myCode()));A.refsent()},
+  refsent(){if(P.mode!=='aidant')RC().sent++;else if(S.rtab==='cli')RA().cli.sent++;else RA().sent++;save();setTimeout(()=>{if(S.screen==='ref')render()},300);refJoin()},
+  refsim(){
+    if(P.mode!=='aidant'){const f=RC().list.find(x=>x.s==='joined');if(f){f.s='ok';RC().credit+=10;save();render();toast(f.n.split(' ')[0]+' a validé sa première demande : +10 € de crédit pour vous.')}else{RC().list.push({n:NEWN[Math.random()*NEWN.length|0],s:'joined',d:'à l\u2019instant'});RC().sent++;save();render();toast('Un ami s\u2019est inscrit avec votre code.')}return}
+    const r=RA();if(S.rtab==='cli'){if(r.cli.ok<r.cli.joined){r.cli.ok++;r.months[5]+=5;toast('Un client invité a validé sa première demande : +5 €.')}else{r.cli.sent++;r.cli.joined++;toast('Un client s\u2019est inscrit avec votre lien.')}save();render();return}
+    const f=r.list.find(x=>x.s==='run')||r.list.find(x=>x.s==='verif')||r.list.find(x=>x.s==='invited');
+    if(!f){r.list.push({n:NEWN[Math.random()*NEWN.length|0],m:0,s:'invited',d:'Invité à l\u2019instant'});r.sent++;save();render();return}
+    const fn=f.n.split(' ')[0];
+    if(f.s==='invited'){f.s='verif';f.d='Inscrit à l\u2019instant';toast(fn+' s\u2019est inscrit avec votre code.')}
+    else if(f.s==='verif'){f.s='run';f.m=0;toast(fn+' est vérifié : il peut prendre ses premières missions.')}
+    else{f.m++;if(f.m<5)toast(fn+' a terminé sa mission '+f.m+'/5.');else{f.s='paid';f.g=20;f.tot=5;r.months[5]+=20;const before=got(P.k).map(b=>b.id);P.k.refs=r.list.filter(x=>x.s==='paid').length;
+      if(P.k.refs===3&&!r.bonus){r.bonus=30;r.months[5]+=30}else if(P.k.refs===10&&r.bonus<130){r.bonus+=100;r.months[5]+=100}
+      const nb=got(P.k).filter(b=>!before.includes(b.id));save();if(nb.length){S.celebrate=nb[0];render();toast(fn+' a fini ses 5 missions : +20 € et 30 € de bonus.');return}toast(fn+' a fini ses 5 missions : +20 € pour vous.')}}
+    save();render()},
+  refuse(){const v=S.rcode.trim().toUpperCase();if(!/^[A-Z]{2,12}-\d{2}$/.test(v)){S.rerr='Ce code ne ressemble pas à un code Ok&Go (ex. : KARIM-78).';render();return}if(v===myCode()){S.rerr='C\u2019est votre propre code.';render();return}
+    RC().credit+=10;RC().used=true;S.rerr='';save();render();toast('Code accepté : 10 € offerts sur votre prochaine demande.')},
+  wuse(){RC().credit+=10;RC().used=true;save();S.sheet='';render();toast('10 € offerts sur votre première demande.')},
+  whelp(){RC().used=true;save();S.sheet='';P.mode='aidant';save();go('feed');toast('Bienvenue : 0 % de commission sur vos 5 premières missions.')},
   doc(v){S.doc=v;S.dval='';S.derr='';S.sheet='doc';render()},
   dsend(){docSent(S.doc)},
   dfill(){S.dval=S.doc==='siret'?exSiret():exIban();S.derr='';render()},
@@ -827,12 +948,13 @@ const A={
   slot(v){const d=P.k.slots;P.k.slots=d.includes(v)?d.filter(x=>x!==v):[...d,v];save();render()},
   online(){S.on=!S.on;if(S.on){shuffleJobs();FEED.forEach(j=>nameIt(G.jobs[j.id]))}render()}
 };
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.classList.contains('cel')&&e.target.closest('[data-stop]'))return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.classList.contains('cel')&&e.target.closest('[data-stop]'))return;if(b.tagName!=='A')e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
 app.addEventListener('input',e=>{const t=e.target;
   if(t.id==='need'){S.need=t.value;const b=document.getElementById('pub');if(b)b.disabled=!t.value.trim()}
   if(t.id==='rep')S.reply=t.value;
   if(t.id==='myname'){P.me.name=t.value.slice(0,40);save()}
   if(t.id==='siret'||t.id==='iban'){S.dval=t.value.slice(0,40);S.derr='';const e=document.getElementById('derr');if(e){e.className='xs mut';e.textContent=t.id==='siret'?'Il figure sur votre avis de situation Insee.':'Démo : n\u2019entrez pas votre vrai IBAN, utilisez l\u2019exemple.'}}
+  if(t.id==='refcode'){S.rcode=t.value.slice(0,20)}
   if(t.id==='bio'){P.k.bio=t.value.slice(0,300);save()}
   if(t.id==='code'){S.code=t.value.replace(/\D/g,'').slice(0,4);t.value=S.code;const b=document.getElementById('startb');if(b)b.disabled=S.code.length!==4}});
 app.addEventListener('change',e=>{if(e.target.id==='pic'&&e.target.files[0]){S.photo=URL.createObjectURL(e.target.files[0]);render()}});
@@ -841,6 +963,7 @@ app.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='askf'){const i=document.getElementById('q'),v=i.value.trim();if(!v||S.qbusy)return;const job=S.job;S.qa.push({from:'me',t:v});S.qbusy=true;S.ask=false;render();bottom();
     const [m]=await Promise.all([brainClient(job,v),wait(1000)]);if(S.job!==job)return;S.qa.push({from:'cli',t:String(m).slice(0,400)});S.qbusy=false;if(S.screen==='job'||S.screen==='propose'){render();bottom()}}});
 nameIt(G.home);FEED.forEach(j=>nameIt(G.jobs[j.id]));
+try{const c=new URLSearchParams(location.search).get('p');if(c&&/^[A-Z]{2,12}-\d{2}$/i.test(c)&&!P.me.ref.used&&P.mode!=='aidant'){S.wcode=c.toUpperCase();S.sheet='welcome'}}catch(e){}
 go(S.screen);
 }
 </script>
