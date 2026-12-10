@@ -605,7 +605,7 @@ function ensureMap(){
   if(!window.L)return null;
   if(!mapHost){
     mapHost=document.createElement('div');mapHost.className='realmap';
-    map=L.map(mapHost,{zoomControl:false,attributionControl:true}).setView(CEN,14);
+    map=L.map(mapHost,{zoomControl:false,attributionControl:true,zoomSnap:.25}).setView(CEN,14);
     tileL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
     ov=L.layerGroup().addTo(map);
   }
@@ -644,7 +644,7 @@ function scene(){
   if(d.me)L.marker(kPos(),{icon:kIcon(),zIndexOffset:500,keyboard:false}).addTo(ov);
   const end=d.home||d.dest;if(end)L.marker(end,{icon:dI('hpin'+(d.arr?' arr':''),'',28),keyboard:false}).addTo(ov);
   if(d.route&&R.pts){L.polyline(R.pts,{color:'#13774a',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(ov);kM=L.marker(at(R.prog),{icon:kIcon(),zIndexOffset:600,keyboard:false}).addTo(ov);fitPts=R.pts}else kM=null;
-  if(key!==sceneKey&&fitPts){sceneKey=key;try{map.invalidateSize();map.fitBounds(fitPts,{padding:[30,30]})}catch(e){console.warn('[okgo] fit',e)}}
+  if(key!==sceneKey&&fitPts){sceneKey=key;try{map.invalidateSize();map.fitBounds(fitPts,{padding:d.route?[34,34]:[6,6]})}catch(e){console.warn('[okgo] fit',e)}}
 }
 function mountMap(){
   const slot=document.getElementById('mapslot');if(!slot||!window.L)return;
