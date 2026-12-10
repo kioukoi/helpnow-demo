@@ -98,6 +98,8 @@ input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radi
 .mini{position:relative;height:150px;border-radius:20px;overflow:hidden}.mini svg{width:100%;height:100%;display:block}
 .walker{transition:transform 2.8s ease-in-out}
 .realmap{position:relative;height:clamp(240px,38vh,340px);border-radius:20px;overflow:hidden;background:var(--map);flex-shrink:0;z-index:0}
+.app.aid .realmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
+.realmap .leaflet-tile-pane{filter:saturate(.75)}
 .realmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
 .kpin{width:38px;height:38px;border-radius:50%;background:#15171A;color:#fff;border:3px solid #fff;box-sizing:border-box;font:600 12px/32px Inter,sans-serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .hpin{width:24px;height:24px;border-radius:50%;background:#E8461B;border:5px solid #fff;box-sizing:border-box;box-shadow:0 4px 12px rgba(232,70,27,.5)}
@@ -283,16 +285,11 @@ function ensureMap(){
   if(!mapHost){
     mapHost=document.createElement('div');mapHost.className='realmap';
     map=L.map(mapHost,{zoomControl:false,attributionControl:true}).setView(HOME,15);
-    const att='© OpenStreetMap, © CARTO';
-    tileL=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:att,maxZoom:19});
-    tileD=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:att,maxZoom:19});
+    tileL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19});tileD=tileL;
     L.marker(HOME,{icon:L.divIcon({className:'',html:'<div class="hpin"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
     kM=L.marker(FROM,{icon:L.divIcon({className:'',html:'<div class="kpin">KB</div>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(map);
   }
-  const dark=P.mode==='aidant';
-  if(dark&&map.hasLayer(tileL))map.removeLayer(tileL);
-  if(!dark&&map.hasLayer(tileD))map.removeLayer(tileD);
-  (dark?tileD:tileL).addTo(map);
+  if(!map.hasLayer(tileL))tileL.addTo(map);
   return mapHost;
 }
 function mountMap(){
@@ -305,15 +302,17 @@ const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r)
 function setRoute(pts,dur){
   R.pts=pts;R.cum=[0];for(let i=1;i<pts.length;i++)R.cum.push(R.cum[i-1]+dist(pts[i-1],pts[i]));
   R.len=R.cum[R.cum.length-1]||1;R.dur=dur||R.len/7;R.min=Math.max(1,Math.ceil(R.dur/60));
-  if(map){if(line)map.removeLayer(line);line=L.polyline(pts,{color:'#E8461B',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(map);map.fitBounds(line.getBounds(),{padding:[36,36]})}
+  if(map){if(line)map.removeLayer(line);line=L.polyline(pts,{color:'#E8461B',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(map);try{map.invalidateSize();map.fitBounds(line.getBounds(),{padding:[36,36]})}catch(e){console.warn('[helpnow] fit',e)}}
 }
 function loadRoute(){
   if(R.pts)return Promise.resolve();
   if(R.loading)return R.loading;
   ensureMap();
   const url=`https://router.project-osrm.org/route/v1/driving/${FROM[1]},${FROM[0]};${HOME[1]},${HOME[0]}?overview=full&geometries=geojson`;
-  R.loading=fetch(url).then(r=>r.json()).then(j=>{const rt=j.routes[0];setRoute(rt.geometry.coordinates.map(c=>[c[1],c[0]]),rt.duration)})
-    .catch(()=>{const pts=[];for(let i=0;i<=20;i++)pts.push([FROM[0]+(HOME[0]-FROM[0])*i/20,FROM[1]+(HOME[1]-FROM[1])*i/20]);setRoute(pts,0)});
+  const get=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);return r.json()}).then(j=>{if(!j.routes||!j.routes[0])throw new Error(j.code||'no route');return j.routes[0]})};
+  R.loading=get().catch(e=>{console.warn('[helpnow] route, retry',e);return wait(1200).then(get)})
+    .then(rt=>setRoute(rt.geometry.coordinates.map(c=>[c[1],c[0]]),rt.duration))
+    .catch(e=>{console.warn('[helpnow] route failed',e);const pts=[];for(let i=0;i<=20;i++)pts.push([FROM[0]+(HOME[0]-FROM[0])*i/20,FROM[1]+(HOME[1]-FROM[1])*i/20]);setRoute(pts,0)});
   return R.loading;
 }
 function at(p){const d=p*R.len;let i=1;while(i<R.cum.length-1&&R.cum[i]<d)i++;const a=R.pts[i-1],b=R.pts[i],seg=(R.cum[i]-R.cum[i-1])||1,t=Math.min(1,Math.max(0,(d-R.cum[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
