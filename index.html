@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help.now démo</title>
+<meta name="claude:search" content="Démo cliquable d'une appli mobile d'entraide rémunérée entre voisins : le demandeur écrit simplement son besoin, un aidant joué par une IA pose une question adaptée à la demande puis accepte la tâche en proposant son prix, et le demandeur confirme d'un geste. Un mode aidant montre le fil des demandes autour de soi. Interface claire noir et orange, mode aidant en sombre.">
+<meta name="theme-color" content="#15171A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Help.now">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171A'/%3E%3Ccircle cx='44' cy='44' r='7' fill='%23E8461B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+<style>
+/* VOICE everyday, a product that feels shipped and asks almost nothing
+   IDEA a note pinned on the neighbourhood board, picked up by a neighbour
+   PICTURE the one big "what do you need" field; for helpers, the feed of nearby needs
+   COLOUR white ground, near-black ink, one orange accent, green for trust; helper mode at night
+   TYPE Schibsted Grotesk for titles and prices + Inter for text
+   LAYOUT one phone column, full screen on a phone, framed and centred on a laptop */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#121416);--ink:light-dark(#15171A,#F2F2EF);--mut:light-dark(#5E636B,#A3A8AE);--sur:light-dark(#F4F4F1,#1E2124);--sur2:light-dark(#E6E5E0,#2C3035);--line:light-dark(#E6E5E0,#2C3035);--acc:light-dark(#E8461B,#FF6A3D);--acc-soft:light-dark(#FFE9E1,#3A2119);--acc-ink:light-dark(#8A2B0E,#FFB59C);--ok:light-dark(#1E7A47,#4CC98A);--ok-soft:light-dark(#E6F3EB,#16301F);--ok-ink:light-dark(#145C34,#8FE0B3);--map:light-dark(#ECEEE8,#1A1D20);--road:light-dark(#FFFFFF,#2C3035);--park:light-dark(#D9E8D4,#1F2A22);--btn:light-dark(#15171A,#F2F2EF);--btn-ink:light-dark(#FFFFFF,#15171A);--page:light-dark(#E9E8E3,#08090A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,.num{font-family:'Schibsted Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink)}
+.app.aid{color-scheme:dark}
+.cap{display:none;font-size:13px;color:var(--mut);text-align:center;max-width:420px;padding:0 16px}
+@media (min-width:600px){body{background:var(--page)}.app{width:400px;height:min(calc(100% - 80px),880px);border-radius:34px;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(0,0,0,.45)}.cap{display:block}}
+.scr{flex:1;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 20px 24px;display:flex;flex-direction:column;gap:20px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr>*,.sheet>*{flex-shrink:0}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.col{display:flex;flex-direction:column;gap:10px}
+.logo{font:800 24px/1 'Schibsted Grotesk',Inter,sans-serif;letter-spacing:-.03em}.logo b{color:var(--acc);font-weight:800}
+.tag{padding:3px 8px;border-radius:6px;background:var(--sur2);font-size:11px;font-weight:600;color:var(--mut)}
+.pillbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.h1{font-size:32px;font-weight:800}.h2{font-size:24px;font-weight:800}
+.mut{color:var(--mut)}.small{font-size:13px}.xs{font-size:12px}.b{font-weight:600}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.need{position:relative;border-radius:22px;background:var(--sur);padding:4px}
+.need textarea{display:block;width:100%;min-height:170px;border:0;border-radius:18px;padding:18px;font:inherit;font-size:18px;line-height:1.45;color:var(--ink);background:var(--bg);resize:none}
+.need textarea::placeholder{color:var(--mut)}
+.need .tools{display:flex;align-items:center;gap:8px;padding:8px 6px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;background:var(--sur);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btn-ink);font-weight:600}
+.need .chip{background:var(--bg)}
+.need .chip[aria-pressed=true]{background:var(--btn);color:var(--btn-ink)}
+.photo{width:44px;height:44px;flex:none;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover}
+.card{padding:16px;border-radius:20px;background:var(--sur)}
+.box{padding:16px;border-radius:20px;border:1px solid var(--line)}
+.foot{flex:none;display:flex;flex-direction:column;gap:8px;padding:14px 20px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:16px;background:var(--btn);color:var(--btn-ink);font-size:16px;font-weight:600;width:100%;text-align:center}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;border:1px solid var(--line);font-size:15px;font-weight:600;width:100%}
+.btnacc{background:var(--acc);color:#15171A;font-weight:700}
+.price{font:800 28px/1 'Schibsted Grotesk',Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.p-acc{background:var(--acc-soft);color:var(--acc-ink)}.p-ok{background:var(--ok-soft);color:var(--ok-ink)}
+.escrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--ok-soft);color:var(--ok-ink);font-size:13px;font-weight:500}
+.av{width:44px;height:44px;flex:none;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);font:800 16px/1 'Schibsted Grotesk',Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.round{width:44px;height:44px;flex:none;border-radius:50%;background:var(--sur);display:flex;align-items:center;justify-content:center}
+.quote{padding:16px 18px;border-radius:20px;background:var(--sur);font-size:16px;line-height:1.45}
+.thread{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px 18px 18px 6px;font-size:14px;background:var(--sur)}.msg.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--btn);color:var(--btn-ink)}
+.who{font-size:12px;color:var(--mut);margin:4px 0 -2px}
+.reply{display:flex;gap:8px;align-items:center}
+input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.offer{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:22px;border:2px solid var(--ink);animation:up .35s ease-out both}
+.loader{height:4px;border-radius:4px;background:var(--sur);overflow:hidden}.loader i{display:block;width:40%;height:100%;border-radius:4px;background:var(--acc);animation:ld 1.4s ease-in-out infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}.in{animation:up .35s ease-out both}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.steps div{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--mut)}
+.steps i{display:flex;align-items:center}.steps i:before{content:"";width:14px;height:14px;flex:none;border-radius:50%;border:2px solid var(--sur2);background:var(--bg)}.steps i:after{content:"";flex:1;height:2px;margin:0 4px;background:var(--sur2)}
+.steps div:last-child i:after{visibility:hidden}.steps .on{color:var(--ink)}.steps .on i:before{background:var(--ink);border-color:var(--ink)}.steps .dn i:after{background:var(--ink)}.steps .cur{font-weight:600}
+.code{font:800 26px/1 'Schibsted Grotesk',Inter,sans-serif;letter-spacing:4px}
+.stars{display:flex;justify-content:center;gap:4px}.stars button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--sur2)}.stars button[aria-pressed=true]{color:var(--acc)}
+.ok-big{width:88px;height:88px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;animation:up .4s ease-out both}
+.switch{flex:none;width:64px;height:38px;border-radius:999px;padding:3px;background:var(--sur2);transition:background .2s}.switch[aria-checked=true]{background:var(--ok)}
+.switch i{display:block;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}.switch[aria-checked=true] i{transform:translateX(26px)}
+.dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--mut)}.dot.on{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.job{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--sur);text-align:left;width:100%}
+.job.new{box-shadow:inset 0 0 0 2px var(--acc)}
+.stepper{display:flex;align-items:center;gap:10px;padding:8px;border-radius:18px;background:var(--sur)}.stepper .round{background:var(--bg);font-size:22px}
+.toast{position:absolute;left:16px;right:16px;bottom:calc(110px + env(safe-area-inset-bottom));padding:14px 16px;border-radius:16px;background:var(--btn);color:var(--btn-ink);font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .3s ease-out both;z-index:5}
+.demo{font-size:12px;color:var(--mut);text-align:center;margin:0}
+.mini{position:relative;height:150px;border-radius:20px;overflow:hidden}.mini svg{width:100%;height:100%;display:block}
+.walker{transition:transform 2.8s ease-in-out}
+.realmap{position:relative;height:clamp(240px,38vh,340px);border-radius:20px;overflow:hidden;background:var(--map);flex-shrink:0;z-index:0}
+.realmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
+.kpin{width:38px;height:38px;border-radius:50%;background:#15171A;color:#fff;border:3px solid #fff;box-sizing:border-box;font:600 12px/32px Inter,sans-serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.hpin{width:24px;height:24px;border-radius:50%;background:#E8461B;border:5px solid #fff;box-sizing:border-box;box-shadow:0 4px 12px rgba(232,70,27,.5)}
+.typing{display:flex;gap:4px;align-items:center;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+input:disabled{opacity:.5}
+</style>
+<div class="stage">
+  <div class="app" id="app" aria-live="polite"><div class="scr"><div class="logo">help<b>.now</b></div><p class="mut">Chargement de la démo…</p></div></div>
+  <p class="cap">Démo Help.now. Ouvrez ce lien sur votre téléphone, puis « Ajouter à l'écran d'accueil » pour l'utiliser comme une appli.</p>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const app=document.getElementById('app');
+const KEY='helpnow-demo-v2';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+'\u00a0€';
+const I={pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M20 6L9 17l-5-5"/>',swap:'<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'};
+const ic=(n,s=22,c='currentColor',w=1.9,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const IDEAS=['Installer mes guirlandes','Monter un meuble','Récupérer un colis','Tondre la pelouse','Promener mon chien'];
+const FEED=[{id:'d1',text:'Monter une armoire 2 portes, notice fournie. 2e étage sans ascenseur.',km:'1,2 km',when:'Dès que possible',ago:'il y a 4 min'},{id:'d2',text:'Installer des guirlandes sur la haie et la façade. Les prises extérieures sont déjà là.',km:'2,4 km',when:'Samedi matin',ago:'il y a 12 min'},{id:'d3',text:'Descendre un canapé 3 places du 1er étage jusqu\u2019au camion.',km:'0,8 km',when:"Aujourd'hui, 18 h",ago:'il y a 25 min'},{id:'d4',text:'Promener mon chien, un labrador calme, 45 minutes demain midi.',km:'1,6 km',when:'Demain midi',ago:'il y a 1 h'}];
+const K={name:'Karim B.',first:'Karim',av:'KB',rate:'4,9',n:37};
+const FEE=1.9,COM=.15;
+
+/* ---------- the helper's brain: Claude when available, rules otherwise ---------- */
+const RULES=[
+ {k:/colis|paquet|point relais|relais|la poste|bureau de poste|retirer|récup[ée]rer|chercher un|amazon|vinted|leboncoin/i,q:'Où faut-il le récupérer (point relais, poste, magasin) et il fait quelle taille à peu près\u00a0?',r:'Parfait. Je passe le récupérer et je vous l\u2019apporte directement chez vous. Pensez à m\u2019envoyer le code de retrait.',p:15},
+ {k:/pelouse|tondre|tonte|gazon/i,q:'Le terrain fait environ combien de mètres carrés, et vous avez une tondeuse sur place ou j\u2019apporte la mienne\u00a0?',r:'Très bien, c\u2019est noté. Je m\u2019occupe de la tonte et je laisse l\u2019herbe en tas, ou dans vos sacs verts si vous en avez.',p:30},
+ {k:/haie|tailler|taille|élagu|arbuste|désherb|feuilles|jardin/i,q:'Ça représente quelle longueur ou quelle surface, et il faut évacuer les déchets verts\u00a0?',r:'D\u2019accord. J\u2019apporte mon matériel et je laisse tout propre.',p:35},
+ {k:/guirlande|sapin|noël|noel|déco|décoration|illumination/i,q:'C\u2019est pour l\u2019intérieur ou l\u2019extérieur\u00a0? Et il y a des prises à proximité et un escabeau sur place\u00a0?',r:'Super, j\u2019ai ce qu\u2019il faut. Je fixe le tout proprement et je vous montre comment brancher.',p:30},
+ {k:/meuble|armoire|monter|ikea|commode|lit|bureau|étagère|etagere|dressing|cuisine/i,q:'C\u2019est quel meuble exactement, et vous avez la notice et toutes les pièces\u00a0?',r:'Parfait, j\u2019apporte ma visseuse. Comptez environ une heure et demie.',p:35},
+ {k:/canapé|canape|frigo|porter|déménag|demenag|carton|camion|charger|machine à laver|lave-linge|monter des/i,q:'Il y a combien d\u2019étages et un ascenseur\u00a0? Et le véhicule, c\u2019est vous qui l\u2019avez\u00a0?',r:'Ok, à deux ça ira vite. Je viens avec des sangles.',p:30},
+ {k:/chien|promen|chat|nourrir|animal|lapin|litière|litiere/i,q:'Comment s\u2019appelle-t-il, il est plutôt calme\u00a0? Et pour les clés, on fait comment\u00a0?',r:'Avec plaisir. Je vous envoie une photo pendant la promenade.',p:15},
+ {k:/ménage|menage|nettoy|repass|vitre|aspir|linge/i,q:'Ça représente combien de pièces, ou combien de linge\u00a0? Les produits sont sur place\u00a0?',r:'Très bien, c\u2019est noté. Je prévois le temps qu\u2019il faut.',p:30},
+ {k:/cadre|percer|fixer|tringle|rideau|télé|tele|tv|miroir|accroch/i,q:'C\u2019est quel type de mur, placo ou béton\u00a0? Vous avez les chevilles ou j\u2019en apporte\u00a0?',r:'Parfait, je viens avec ma perceuse et des chevilles adaptées.',p:25},
+ {k:/course|pharmacie|supermarché|supermarche|boulangerie/i,q:'Vous avez la liste\u00a0? J\u2019avance l\u2019argent et vous me remboursez sur le ticket, ça vous va\u00a0?',r:'D\u2019accord, je fais les courses et je vous dépose tout.',p:15},
+ {k:/ordi|ordinateur|imprimante|wifi|wi-fi|box|téléphone|telephone|tablette|informatique/i,q:'C\u2019est quel appareil, et qu\u2019est-ce qui ne marche pas exactement\u00a0?',r:'Je vois, ça se règle bien en général. Je passe avec ce qu\u2019il faut.',p:25},
+ {k:/peindre|peinture|repeindre/i,q:'Quelle surface environ, et la peinture est déjà achetée\u00a0?',r:'Très bien. Je protège le sol et je fais deux couches.',p:60}
+];
+const BLOCK=/tableau électrique|tableau electrique|gaz|chaudière|chaudiere|garde d.enfant|baby.?sit|soin|piqûre|piqure|médicament à injecter/i;
+const rule=t=>RULES.find(r=>r.k.test(t))||{q:'Pouvez-vous m\u2019en dire un peu plus\u00a0: où exactement, et combien de temps vous pensez que ça prend\u00a0?',r:'Merci, c\u2019est plus clair. Je peux m\u2019en occuper.',p:25};
+const etaFor=()=>S.when==='asap'?'dans 45 min':'au créneau qui vous arrange';
+const guessFirst=t=>BLOCK.test(t)?{question:null,message:'Désolé, ce type de tâche demande un professionnel agréé : je ne peux pas m\u2019en charger sur Help.now.',accepte:false}:{question:rule(t).q,prix:rule(t).p,arrivee:etaFor(),accepte:true};
+const guessReply=t=>({message:rule(t).r,prix:rule(t).p,arrivee:etaFor(),accepte:true});
+
+const followUp=t=>{const o=S.offer||{prix:25,arrivee:etaFor()};
+  if(/t[oô]t|avant|vite|urgent|rapidement/i.test(t))return {message:'Je peux venir un peu plus tôt, je vous préviens dès que je pars.',prix:o.prix,arrivee:'dans 30 min',accepte:true};
+  if(/cher|prix|moins|réduc|reduc|n[ée]goci/i.test(t))return {message:'C\u2019est un prix juste pour le temps que ça prend, mais je peux faire un petit geste.',prix:Math.max(10,o.prix-5),arrivee:o.arrivee,accepte:true};
+  if(/tard|demain|samedi|dimanche|soir|matin|lundi|mardi|mercredi|jeudi|vendredi/i.test(t))return {message:'Pas de souci, on fait comme ça. Je bloque ce créneau.',prix:o.prix,arrivee:(t.match(/demain|samedi|dimanche|lundi|mardi|mercredi|jeudi|vendredi|ce soir|demain matin/i)||['à l\u2019heure qui vous convient'])[0],accepte:true};
+  if(/merci|parfait|super|ok|d.accord/i.test(t))return {message:'Avec plaisir, à tout à l\u2019heure.',prix:o.prix,arrivee:o.arrivee,accepte:true};
+  return {message:'D\u2019accord, c\u2019est noté. Ça ne change rien pour moi.',prix:o.prix,arrivee:o.arrivee,accepte:true}};
+let ai=null;
+try{window.claude?.use?.('sample').then(s=>{ai=s}).catch(()=>{})}catch(e){}
+const SYS='Tu joues Karim B., aidant noté 4,9 sur Help.now, une appli où des particuliers de Rambouillet (78) paient un voisin pour un coup de main : bricolage, jardin, colis, courses, ménage, animaux, déménagement, déco de Noël. Tu vouvoies, tu es chaleureux et concret, messages courts (une ou deux phrases), sans emoji. Tes questions portent sur ce qui compte vraiment pour CETTE tâche (jamais d\u2019étage pour un jardin, jamais de matériel pour un colis). Prix réalistes pour un particulier en Île-de-France, en euros, multiples de 5, souvent entre 15 et 70. Tu refuses poliment (accepte false) les tâches illégales, dangereuses ou réservées à des professionnels agréés (électricité au tableau, gaz, garde d\u2019enfants, soins).';
+async function ask(prompt){
+  if(!ai)return null;
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+    const r=await ai(prompt,{modelTier:'quick',cache:false,signal:ctl.signal});clearTimeout(to);
+    const m=String(r&&r.text||'').match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null;
+  }catch(e){if(e&&(e.code==='not_granted'))ai=null;return null}
+}
+const history=()=>S.thread.map(m=>(m.from==='me'?'Demandeur : ':'Karim : ')+m.t).join('\n');
+const whenTxt=()=>S.when==='asap'?'dès que possible':'plus tard, à convenir';
+async function brainFirst(){
+  const r=await ask(`${SYS}\n\nNouvelle demande : «${S.need}». Quand : ${whenTxt()}.\nS\u2019il manque une information indispensable pour faire cette tâche ou fixer ton prix, pose UNE question précise et adaptée. Si la demande est déjà claire, propose directement.\nRéponds uniquement avec ce JSON : {"question": texte ou null, "message": texte (ton message si tu n\u2019as pas de question), "prix": nombre, "arrivee": texte court comme "vers 15 h" ou "samedi matin", "accepte": true ou false}`);
+  return r&&(r.question||r.message)?r:guessFirst(S.need);
+}
+async function brainReply(){
+  const r=await ask(`${SYS}\n\nDemande : «${S.need}». Quand : ${whenTxt()}.\nConversation :\n${history()}\n\nRéponds au dernier message du demandeur. Si tu as ce qu\u2019il faut, dis que tu peux t\u2019en occuper (prix et heure d\u2019arrivée cohérents avec ce qu\u2019il a dit). Si sa réponse change la tâche, ajuste ton prix.\nRéponds uniquement avec ce JSON : {"message": texte, "prix": nombre, "arrivee": texte court, "accepte": true ou false}`);
+  if(r&&r.message)return r;
+  const last=(S.thread.filter(m=>m.from==='me').pop()||{t:''}).t;
+  return S.offer?followUp(last):guessReply(S.need+' '+S.thread.map(m=>m.t).join(' '));
+}
+async function brainClient(job,q){
+  const r=await ask(`Tu joues un particulier de Rambouillet qui a publié cette demande sur Help.now : «${job.text}» (${job.when}). Un aidant te demande : «${q}». Réponds comme un vrai voisin, en une ou deux phrases, avec des détails concrets et plausibles, sans emoji. Réponds uniquement avec ce JSON : {"message": texte}`);
+  if(r&&r.message)return r.message;
+  const QA=[[/gar(er|age)|parking|stationn|voiture/i,'Oui, vous pouvez vous garer juste devant, il y a de la place.'],[/outil|matériel|materiel|perceuse|escabeau|échelle|echelle|tondeuse|visseuse/i,'J\u2019ai le gros du matériel sur place, mais apportez vos outils si vous y tenez.'],[/étage|etage|ascenseur|escalier/i,'C\u2019est au rez-de-chaussée, aucun escalier.'],[/clé|cle|clef|code|digicode|porte/i,'Je serai là pour vous ouvrir, sinon je laisse la clé chez la voisine du 12.'],[/heure|quand|horaire|dispo/i,'Je suis là toute la journée, venez quand ça vous arrange.'],[/combien|taille|long|surface|poids|lourd/i,'Ce n\u2019est pas énorme, je pense qu\u2019une heure suffit.']];
+  const hit=QA.find(x=>x[0].test(q));if(hit)return hit[1];
+  return 'Bonne question. '+({d1:'Toutes les vis sont là, il faudra juste un tournevis cruciforme.',d2:'La haie fait une dizaine de mètres, et j\u2019ai un escabeau.',d3:'Le camion sera garé juste devant, et l\u2019escalier est large.',d4:'Il s\u2019appelle Oscar, il est très gentil et tire juste un peu au début.'}[job.id]||'Je vous donne tous les détails sur place, rien de compliqué.');
+}
+
+/* ---------- state ---------- */
+const D=()=>({mode:'client',earned:186,count:6});
+let P=D();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign(D(),s)}catch(e){}
+if(location.hash==='#aidant')P.mode='aidant';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:''};
+let T=[];const clearT=()=>{T.forEach(t=>{clearTimeout(t);clearInterval(t)});T=[]};
+let toastT;const toast=m=>{S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast='';render()},2600)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const head=right=>`<div class="row sp"><div class="row" style="gap:8px"><div class="logo">help<b>.now</b></div>${P.mode==='aidant'?'<span class="tag">AIDANT</span>':''}</div>${right}</div>`;
+const modeBtn=()=>`<button class="pillbtn" data-a="mode">${ic('swap',16)}${P.mode==='aidant'?'Mode demandeur':'Je veux aider'}</button>`;
+const typing=who=>`<span class="who">${who}</span><div class="msg typing" aria-label="${who} écrit"><i></i><i></i><i></i></div>`;
+const price=()=>S.offer?S.offer.prix:0;
+
+/* ---------- demandeur ---------- */
+const vAsk=()=>`<div class="scr">
+  ${head(modeBtn())}
+  <h1 class="h1">De quoi avez-vous besoin&nbsp;?</h1>
+  <div class="need"><label for="need" style="position:absolute;left:-9999px">Votre besoin</label><textarea id="need" placeholder="Ex. : récupérer un colis au relais du centre-ville avant 18 h">${esc(S.need)}</textarea>
+    <div class="tools"><label class="photo" for="pic" tabindex="0" aria-label="Ajouter une photo">${S.photo?`<img src="${S.photo}" alt="Photo ajoutée">`:ic('camera',20)}</label><input id="pic" type="file" accept="image/*" hidden>
+    <button class="chip" data-a="when" data-v="asap" aria-pressed="${S.when==='asap'}">${ic('clock',16)}Dès que possible</button><button class="chip" data-a="when" data-v="later" aria-pressed="${S.when==='later'}">Plus tard</button></div></div>
+  <div class="col"><span class="lbl">Des idées</span><div class="chips">${IDEAS.map(t=>`<button class="chip" data-a="idea" data-v="${esc(t)}">${t}</button>`).join('')}</div></div>
+  <div class="row small mut" style="gap:6px">${ic('pin',16)}Rambouillet, centre-ville</div>
+  <div class="box col" style="gap:10px;padding:14px 16px">
+    <div class="row small" style="gap:10px">${ic('chat',18)}<span>Un aidant proche lit votre demande et peut vous poser une question.</span></div>
+    <div class="row small" style="gap:10px">${ic('check',18)}<span>Il accepte avec son prix&nbsp;: vous confirmez, ou non.</span></div>
+    <div class="row small" style="gap:10px">${ic('lock',18,'var(--ok)')}<span>Vous ne payez qu\u2019une fois la tâche faite.</span></div>
+  </div>
+  <p class="demo">Démo : ${window.claude?'l\u2019aidant Karim est joué par une IA':'Karim est un aidant simulé'}. Rien n\u2019est réellement commandé ni payé.</p>
+</div><div class="foot"><button class="btn" id="pub" data-a="publish" ${S.need.trim()?'':'disabled'}>Publier ma demande</button></div>`;
+
+const title=()=>({published:'Les aidants autour de vous la lisent',question:K.first+' a une question',offer:K.first+' peut s\u2019en occuper',refused:K.first+' ne peut pas s\u2019en charger'})[S.phase]||K.first+' vous répond';
+const vWait=()=>{const o=S.offer;return `<div class="scr">
+  ${head(modeBtn())}
+  <div class="col" style="gap:8px"><span class="pill p-ok">${ic('check',14,'currentColor',2.4)}Demande publiée</span><h1 class="h1" style="font-size:28px">${title()}</h1></div>
+  <div class="quote">« ${esc(S.need)} »<div class="row sp xs mut" style="margin-top:8px"><span>${S.when==='asap'?'Dès que possible':'Plus tard'} · Rambouillet</span><button class="b" style="text-decoration:underline;min-height:32px" data-a="cancel">Retirer</button></div></div>
+  ${S.phase==='published'&&!S.busy?`<div class="col" style="gap:10px"><span class="small mut">5 aidants à moins de 3 km l\u2019ont vue</span><div class="loader"><i></i></div></div>`:''}
+  <div class="thread">${S.thread.map(m=>`${m.from==='aid'?`<span class="who">${K.first}</span>`:''}<div class="msg ${m.from==='me'?'me':''}">${esc(m.t)}</div>`).join('')}${S.busy?typing(K.first):''}</div>
+  ${S.phase==='offer'&&o?`<div class="offer"><div class="row"><span class="av">${K.av}</span><span class="col" style="flex:1;gap:2px"><b>${K.name}</b><span class="xs mut">★ ${K.rate} · ${K.n} missions · à 1,2 km</span></span><span class="row xs b" style="gap:4px;color:var(--ok)">${ic('shield',16,'currentColor',2)}Vérifié</span></div>
+    <div class="row sp" style="align-items:flex-end"><span class="col" style="gap:2px"><span class="small b">Arrive ${esc(o.arrivee||'dès que possible')}</span><span class="xs mut">+ ${eur(FEE)} de frais de service</span></span><span class="price">${eur(o.prix)}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn2" data-a="decline">Non merci</button><button class="btn" data-a="confirm">Confirmer</button></div>
+    <div class="escrow">${ic('lock',18)}Payé à ${K.first} seulement quand vous validez la tâche.</div></div>`:''}
+  ${S.phase==='refused'?`<div class="col" style="gap:10px"><p class="small mut" style="margin:0">Pour ce genre de tâche, mieux vaut un professionnel déclaré. Vous pouvez reformuler votre demande.</p><button class="btn2" data-a="cancel">Modifier ma demande</button></div>`:''}
+  ${(S.phase==='question'||S.phase==='offer')?`<form class="reply" id="replyf"><label for="rep" style="position:absolute;left:-9999px">Message à ${K.first}</label><input id="rep" type="text" placeholder="${S.phase==='question'?'Votre réponse':'Écrire à '+K.first}" autocomplete="off" value="${esc(S.reply)}" ${S.busy?'disabled':''}><button class="round" style="background:var(--btn);color:var(--btn-ink)" aria-label="Envoyer" ${S.busy?'disabled':''}>${ic('send',18)}</button></form>`:''}
+</div>`};
+
+const vTrack=()=>{const st=S.stage,pos=st<1?'translate(0px,0px)':'translate(-150px,36px)';return `<div class="scr">
+  ${head(`<span class="pill p-acc">En cours</span>`)}
+  <div class="realmap" id="mapslot"><svg viewBox="0 0 350 150" style="width:100%;height:100%;display:block" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="350" height="150" fill="var(--map)"/><rect x="250" y="10" width="90" height="60" rx="14" fill="var(--park)"/><path d="M-10 70 L360 50" stroke="var(--road)" stroke-width="16"/><path d="M110 -10 L130 160" stroke="var(--road)" stroke-width="12"/><path d="M-10 130 L360 118" stroke="var(--road)" stroke-width="9"/><path d="M290 40 L260 58 L130 66 L120 100" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><circle cx="120" cy="104" r="11" fill="var(--acc)" stroke="var(--bg)" stroke-width="4"/><g class="walker" style="transform:${pos}"><circle cx="292" cy="38" r="15" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="292" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)" font-family="Inter,sans-serif">${K.av}</text></g></svg></div>
+  <h1 class="h1" style="font-size:28px" id="eta">${st===0&&R.min?K.first+' arrive dans '+R.min+'\u00a0min':[K.first+' est en route',K.first+' est sur place',K.first+' a terminé'][st]}</h1>
+  <div class="steps" role="list">${['En route','Sur place','Terminé'].map((l,i)=>`<div role="listitem" class="${i<=st?'on':''} ${i<st?'dn':''} ${i===st?'cur':''}"><i></i>${l}</div>`).join('')}</div>
+  <div class="quote small">« ${esc(S.need)} »</div>
+  <div class="row box" style="border-style:dashed"><span class="col" style="flex:1;gap:3px"><b class="small">Code à donner à ${K.first}</b><span class="xs mut">Il le saisit en arrivant pour démarrer.</span></span><span class="code">4827</span></div>
+</div><div class="foot">${st>=2?`<button class="btn in" data-a="rate">C\u2019est fait&nbsp;: valider et payer ${eur(price()+FEE)}</button>`:`<div class="escrow" style="justify-content:center;min-height:56px">${ic('lock',18)}${eur(price()+FEE)} bloqués jusqu\u2019à votre validation</div>`}</div>`};
+
+const vRate=()=>`<div class="scr" style="justify-content:center;gap:24px">
+  <div class="col" style="align-items:center;text-align:center;gap:12px"><span class="av" style="width:72px;height:72px;font-size:24px">${K.av}</span><h1 class="h1" style="font-size:28px;text-wrap:balance">Tout s\u2019est bien passé avec ${K.first}&nbsp;?</h1></div>
+  <div class="stars" role="group" aria-label="Note">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" aria-label="${n} étoile${n>1?'s':''}" aria-pressed="${n<=S.rating}">${ic('star',38,'currentColor',1.4,'currentColor')}</button>`).join('')}</div>
+</div><div class="foot"><button class="btn" data-a="validate" ${S.rating?'':'disabled'}>Valider et payer ${eur(price()+FEE)}</button><button class="small b mut" style="min-height:40px;text-decoration:underline" data-a="problem">Un problème&nbsp;? Le signaler</button></div>`;
+
+const vDone=()=>`<div class="scr" style="justify-content:center;gap:26px">
+  <div class="col" style="align-items:center;text-align:center;gap:16px"><span class="ok-big">${ic('check',44,'#fff',2.4)}</span><h1 class="h1">C\u2019est réglé&nbsp;!</h1><p class="mut" style="margin:0;max-width:290px">${K.first} vient d\u2019être payé. Besoin d\u2019autre chose&nbsp;? Écrivez-le, tout simplement.</p></div>
+  <button class="btn" data-a="new">Nouvelle demande</button></div>`;
+
+/* ---------- aidant ---------- */
+const jobs=()=>S.mine?[{id:'mine',text:S.mine,km:'0,4 km',when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED;
+const vFeed=()=>`<div class="scr" style="gap:18px">
+  ${head(modeBtn())}
+  <div class="row card" style="gap:16px;padding:16px 18px;border-radius:22px"><div class="col" style="flex:1;gap:4px"><div class="row b" style="gap:8px;font-size:17px"><span class="dot ${S.on?'on':''}"></span>${S.on?'Disponible':'Hors ligne'}</div><div class="xs mut">${S.on?'Vous voyez les demandes à moins de 5 km.':'Passez en ligne pour voir les demandes.'}</div></div><button class="switch" role="switch" aria-checked="${S.on}" aria-label="Disponible" data-a="online"><i></i></button></div>
+  ${S.on?`<div class="row sp"><h1 class="h2">Autour de vous</h1><span class="small mut">${jobs().length} demandes</span></div>
+  ${jobs().map(j=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span>${j.km} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}`:''}
+  <div class="card row sp" style="border-radius:20px"><span class="col" style="gap:2px"><span class="xs mut">Gagné cette semaine</span><span class="num" style="font-size:24px;font-weight:800">${eur(Math.round(P.earned*100)/100)}</span></span><span class="col" style="gap:2px;align-items:flex-end"><span class="xs mut">Missions</span><span class="num" style="font-size:24px;font-weight:800">${P.count}</span></span></div>
+  <p class="demo">Démo : les demandeurs sont joués par une IA, les gains sont fictifs.</p>
+</div>`;
+
+const vJob=()=>{const j=S.job;return `<div class="scr">
+  <div class="row"><button class="round" data-a="feed" aria-label="Retour">${ic('back',20)}</button><span class="small mut">${j.km} · ${j.ago}</span></div>
+  <div class="quote" style="font-size:18px">« ${esc(j.text)} »<div class="row small b" style="gap:6px;margin-top:10px">${ic('clock',16)}${esc(j.when)}</div></div>
+  <div class="row small mut" style="gap:8px">${ic('shield',16,'var(--ok)',2)}Demandeur vérifié · noté 4,8 ★</div>
+  ${S.qa.length||S.qbusy?`<div class="thread">${S.qa.map(m=>`${m.from==='cli'?'<span class="who">Le demandeur</span>':''}<div class="msg ${m.from==='me'?'me':''}">${esc(m.t)}</div>`).join('')}${S.qbusy?typing('Le demandeur'):''}</div>`:''}
+  ${S.ask?`<form class="reply" id="askf"><label for="q" style="position:absolute;left:-9999px">Votre question</label><input id="q" type="text" placeholder="Ex. : vous avez les outils sur place ?" autocomplete="off" ${S.qbusy?'disabled':''}><button class="round" style="background:var(--btn);color:var(--btn-ink)" aria-label="Envoyer la question" ${S.qbusy?'disabled':''}>${ic('send',18)}</button></form>`:''}
+  ${S.screen==='job'?'':`<div class="col" style="gap:14px"><span class="lbl">Votre prix</span><div class="stepper"><button class="round" data-a="price" data-v="-5" aria-label="Baisser de 5 euros">\u2212</button><span class="price" style="flex:1;text-align:center;font-size:34px">${eur(S.price)}</span><button class="round" data-a="price" data-v="5" aria-label="Monter de 5 euros">+</button></div><span class="xs mut">Vous recevrez ${eur(Math.round(S.price*(1-COM)*100)/100)} (commission de 15\u00a0%).</span>
+    <span class="lbl">Vous arrivez</span><div class="chips">${['Dans 30 min','Dans 1 h','Plus tard'].map(v=>`<button class="chip" data-a="eta" data-v="${v}" aria-pressed="${S.eta===v}">${v}</button>`).join('')}</div></div>`}
+</div><div class="foot">${S.screen==='job'?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn2" data-a="askq">${ic('chat',18)}${S.qa.length?'Autre question':'Une question'}</button><button class="btn btnacc" data-a="take">Je m\u2019en occupe</button></div>`:`<button class="btn btnacc" data-a="send">Proposer ${eur(S.price)} au demandeur</button>`}</div>`};
+
+const vSent=()=>`<div class="scr" style="justify-content:center;gap:22px">
+  ${S.screen==='sent'?`<div class="col" style="gap:14px;text-align:center;align-items:center"><h1 class="h1" style="font-size:28px">Proposition envoyée</h1><p class="mut" style="margin:0">Le demandeur confirme d\u2019un geste. Vous êtes prévenu tout de suite.</p></div><div class="loader"><i></i></div>`
+  :S.screen==='go'?`<span class="pill p-ok in">${ic('check',14,'currentColor',2.4)}Confirmé&nbsp;: ${eur(S.price)} bloqués pour vous</span><h1 class="h1" style="font-size:28px">En route${R.min?' · '+R.min+'\u00a0min':''}</h1><div class="realmap" id="mapslot"></div><div class="quote small">« ${esc(S.job.text)} »</div>
+    <div class="col" style="gap:8px"><label for="code" class="small b">En arrivant, saisissez le code du demandeur</label><input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="4 chiffres (4827 dans la démo)" value="${esc(S.code)}" style="height:56px;letter-spacing:2px"></div>
+    <button class="btn" id="startb" data-a="start" ${S.code.length===4?'':'disabled'}>Démarrer</button>`
+  :`<span class="pill p-acc">En cours</span><h1 class="h1" style="font-size:28px">Mission démarrée</h1><p class="mut" style="margin:0">Quand c\u2019est fini, dites-le&nbsp;: le demandeur valide et vous êtes payé.</p><button class="btn btnacc" data-a="finish">C\u2019est terminé</button>`}
+</div>`;
+
+/* ---------- real map (OpenStreetMap via Leaflet, route via OSRM) ---------- */
+const HOME=[48.6441,1.8312],FROM=[48.6522,1.8186];
+const R={pts:null,cum:null,len:0,dur:0,min:0,prog:0,loading:null};
+let mapHost=null,map=null,kM=null,line=null,tileL=null,tileD=null;
+function ensureMap(){
+  if(!window.L)return null;
+  if(!mapHost){
+    mapHost=document.createElement('div');mapHost.className='realmap';
+    map=L.map(mapHost,{zoomControl:false,attributionControl:true}).setView(HOME,15);
+    const att='© OpenStreetMap, © CARTO';
+    tileL=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:att,maxZoom:19});
+    tileD=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:att,maxZoom:19});
+    L.marker(HOME,{icon:L.divIcon({className:'',html:'<div class="hpin"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
+    kM=L.marker(FROM,{icon:L.divIcon({className:'',html:'<div class="kpin">KB</div>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(map);
+  }
+  const dark=P.mode==='aidant';
+  if(dark&&map.hasLayer(tileL))map.removeLayer(tileL);
+  if(!dark&&map.hasLayer(tileD))map.removeLayer(tileD);
+  (dark?tileD:tileL).addTo(map);
+  return mapHost;
+}
+function mountMap(){
+  const slot=document.getElementById('mapslot');if(!slot)return;
+  const h=ensureMap();if(!h)return;
+  slot.replaceWith(h);
+  setTimeout(()=>{map.invalidateSize();if(line)map.fitBounds(line.getBounds(),{padding:[36,36]})},0);
+}
+const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
+function setRoute(pts,dur){
+  R.pts=pts;R.cum=[0];for(let i=1;i<pts.length;i++)R.cum.push(R.cum[i-1]+dist(pts[i-1],pts[i]));
+  R.len=R.cum[R.cum.length-1]||1;R.dur=dur||R.len/7;R.min=Math.max(1,Math.ceil(R.dur/60));
+  if(map){if(line)map.removeLayer(line);line=L.polyline(pts,{color:'#E8461B',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(map);map.fitBounds(line.getBounds(),{padding:[36,36]})}
+}
+function loadRoute(){
+  if(R.pts)return Promise.resolve();
+  if(R.loading)return R.loading;
+  ensureMap();
+  const url=`https://router.project-osrm.org/route/v1/driving/${FROM[1]},${FROM[0]};${HOME[1]},${HOME[0]}?overview=full&geometries=geojson`;
+  R.loading=fetch(url).then(r=>r.json()).then(j=>{const rt=j.routes[0];setRoute(rt.geometry.coordinates.map(c=>[c[1],c[0]]),rt.duration)})
+    .catch(()=>{const pts=[];for(let i=0;i<=20;i++)pts.push([FROM[0]+(HOME[0]-FROM[0])*i/20,FROM[1]+(HOME[1]-FROM[1])*i/20]);setRoute(pts,0)});
+  return R.loading;
+}
+function at(p){const d=p*R.len;let i=1;while(i<R.cum.length-1&&R.cum[i]<d)i++;const a=R.pts[i-1],b=R.pts[i],seg=(R.cum[i]-R.cum[i-1])||1,t=Math.min(1,Math.max(0,(d-R.cum[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function track(){
+  loadRoute().then(()=>{
+    if(S.screen!=='track')return;
+    kM.setLatLng(at(R.prog));render();
+    const total=26000,step=250;
+    T.push(setInterval(()=>{
+      if(S.stage>0)return;
+      R.prog=Math.min(1,R.prog+step/total);kM.setLatLng(at(R.prog));
+      const left=Math.max(1,Math.ceil(R.min*(1-R.prog))),e=document.getElementById('eta');
+      if(e)e.textContent=K.first+' arrive dans '+left+'\u00a0min';
+      if(R.prog>=1){S.stage=1;render();T.push(setTimeout(()=>{S.stage=2;render()},4500))}
+    },step));
+  });
+}
+
+/* ---------- render & actions ---------- */
+const views={ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
+function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'');app.innerHTML=views[S.screen]()+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
+function go(s){clearT();S.screen=s;render.keep=false;render();fx()}
+const bottom=()=>{const n=app.querySelector('.scr');if(n)n.scrollTop=n.scrollHeight};
+function fx(){
+  if(S.screen==='track'){if(window.L)track();else T.push(setInterval(()=>{if(S.stage<2){S.stage++;render()}else clearT()},3500))}
+  if(S.screen==='go'&&window.L)loadRoute().then(()=>{if(S.screen==='go')render()});
+  if(S.screen==='sent')T.push(setTimeout(()=>{S.code='';go('go')},2200));
+}
+function applyAnswer(r){
+  S.busy=false;
+  S.thread.push({from:'aid',t:String(r.question||r.message||'').slice(0,400)});
+  if(r.accepte===false){S.phase='refused';S.offer=null}
+  else if(r.question){S.phase='question'}
+  else{const p=Math.max(10,Math.round((+r.prix||25)/5)*5);S.offer={prix:p,arrivee:String(r.arrivee||etaFor()).slice(0,40)};S.phase='offer'}
+  if(S.screen==='wait'){render();bottom();if(S.phase==='question')document.getElementById('rep')?.focus()}
+}
+async function start(){
+  const id=++S.req;await wait(1800);if(id!==S.req)return;
+  S.busy=true;if(S.screen==='wait')render();
+  const [r]=await Promise.all([brainFirst(),wait(1200)]);if(id!==S.req)return;applyAnswer(r);
+}
+async function answer(){
+  const id=++S.req;S.busy=true;render();bottom();
+  const [r]=await Promise.all([brainReply(),wait(900)]);if(id!==S.req)return;applyAnswer(r);
+}
+const A={
+  mode(){P.mode=P.mode==='client'?'aidant':'client';save();go(P.mode==='aidant'?'feed':(S.phase?'wait':'ask'))},
+  when(v){S.when=v;render()},
+  idea(v){S.need=v+' ';render();const t=document.getElementById('need');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},
+  publish(){S.mine=S.need.trim();S.phase='published';S.thread=[];S.offer=null;S.busy=false;go('wait');start()},
+  cancel(){S.req++;S.phase='';S.mine=null;S.busy=false;go('ask')},
+  decline(){S.req++;S.phase='published';S.thread=[];S.offer=null;S.busy=false;go('wait');toast('D\u2019autres aidants peuvent encore répondre.');start()},
+  confirm(){S.stage=0;R.prog=0;go('track')},
+  rate(){S.rating=0;go('rate')},
+  star(v){S.rating=+v;render()},
+  problem(){toast('Le paiement reste bloqué le temps de régler le problème.')},
+  validate(){S.phase='';S.mine=null;go('done')},
+  new(){S.need='';S.photo='';S.thread=[];S.offer=null;go('ask')},
+  online(){S.on=!S.on;render()},
+  open(v){S.job=jobs().find(j=>j.id===v);S.ask=false;S.qa=[];S.qbusy=false;S.price=30;S.eta='Dans 30 min';go('job')},
+  feed(){go('feed')},
+  askq(){S.ask=true;render();document.getElementById('q')?.focus()},
+  take(){S.ask=false;go('propose')},
+  price(v){S.price=Math.max(10,S.price+ +v);render()},
+  eta(v){S.eta=v;render()},
+  send(){go('sent')},
+  start(){go('work')},
+  finish(){P.earned+=S.price*(1-COM);P.count++;save();go('feed');toast('+'+eur(Math.round(S.price*(1-COM)*100)/100)+' dès que le demandeur valide.')}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='need'){S.need=t.value;const b=document.getElementById('pub');if(b)b.disabled=!t.value.trim()}
+  if(t.id==='rep')S.reply=t.value;
+  if(t.id==='code'){S.code=t.value.replace(/\D/g,'').slice(0,4);t.value=S.code;const b=document.getElementById('startb');if(b)b.disabled=S.code.length!==4}});
+app.addEventListener('change',e=>{if(e.target.id==='pic'&&e.target.files[0]){S.photo=URL.createObjectURL(e.target.files[0]);render()}});
+app.addEventListener('submit',async e=>{e.preventDefault();
+  if(e.target.id==='replyf'){const v=S.reply.trim();if(!v||S.busy)return;S.thread.push({from:'me',t:v});S.reply='';answer()}
+  if(e.target.id==='askf'){const i=document.getElementById('q'),v=i.value.trim();if(!v||S.qbusy)return;const job=S.job;S.qa.push({from:'me',t:v});S.qbusy=true;S.ask=false;render();bottom();
+    const [m]=await Promise.all([brainClient(job,v),wait(1000)]);if(S.job!==job)return;S.qa.push({from:'cli',t:String(m).slice(0,400)});S.qbusy=false;if(S.screen==='job'||S.screen==='propose'){render();bottom()}}});
+go(S.screen);
+}
+</script>
+
+</body>
+</html>
