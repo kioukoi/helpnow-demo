@@ -103,6 +103,20 @@ input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radi
 .realmap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
 .kpin{width:38px;height:38px;border-radius:50%;background:#15171A;color:#fff;border:3px solid #fff;box-sizing:border-box;font:600 12px/32px Inter,sans-serif;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .hpin{width:24px;height:24px;border-radius:50%;background:#E8461B;border:5px solid #fff;box-sizing:border-box;box-shadow:0 4px 12px rgba(232,70,27,.5)}
+.avbtn{width:40px;height:40px;flex:none;border-radius:50%;background:var(--acc-soft);color:var(--acc-ink);font:800 14px/1 'Schibsted Grotesk',Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.who-row{width:100%;text-align:left}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;border-radius:20px;background:var(--sur)}.stat3>div{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.stat3 .num{font-size:20px;font-weight:800;white-space:nowrap}
+.prow{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:14px;width:100%}.prow+.prow{border-top:1px solid var(--line)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.25;padding:12px 6px;border-radius:18px;background:var(--sur)}
+.medal{width:56px;height:56px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.medal.spec{background:var(--acc);color:#fff}.medal.saison{background:#C0392B;color:#fff}.medal.fiab{background:var(--ok);color:#fff}.medal.jalon{background:var(--ink);color:var(--bg)}
+.medal.off{background:var(--bg);color:var(--mut);box-shadow:inset 0 0 0 2px var(--sur2)}
+.pbar{display:block;width:70%;height:4px;border-radius:4px;background:var(--sur2);overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.bchip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--acc-soft);color:var(--acc-ink)}.bchip.fiab{background:var(--ok-soft);color:var(--ok-ink)}
+.bio{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);resize:none}
+.cel{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:6}
+.celbox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:28px 22px;border-radius:28px;background:var(--bg);width:100%;max-width:340px}
 .typing{display:flex;gap:4px;align-items:center;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 input:disabled{opacity:.5}
@@ -118,7 +132,7 @@ const app=document.getElementById('app');
 const KEY='helpnow-demo-v2';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+'\u00a0€';
-const I={pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M20 6L9 17l-5-5"/>',swap:'<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'};
+const I={user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2.1 2.1 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',leaf:'<path d="M5 20c0-8.5 5.5-14 15-15-.8 9.5-6.5 15-15 15z"/><path d="M5 20l7.5-7.5"/>',truck:'<rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',paw:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M8 17.2c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.7-1.4 2.6-4 2.6s-4-.9-4-2.6z"/>',tree:'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',iron:'<path d="M3 18h18l-1.6-7A3.5 3.5 0 0 0 16 8.5H9"/><path d="M7 14h13"/>',box:'<path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M20 6L9 17l-5-5"/>',swap:'<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'};
 const ic=(n,s=22,c='currentColor',w=1.9,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const IDEAS=['Installer mes guirlandes','Monter un meuble','Récupérer un colis','Tondre la pelouse','Promener mon chien'];
 const FEED=[{id:'d1',text:'Monter une armoire 2 portes, notice fournie. 2e étage sans ascenseur.',km:'1,2 km',when:'Dès que possible',ago:'il y a 4 min'},{id:'d2',text:'Installer des guirlandes sur la haie et la façade. Les prises extérieures sont déjà là.',km:'2,4 km',when:'Samedi matin',ago:'il y a 12 min'},{id:'d3',text:'Descendre un canapé 3 places du 1er étage jusqu\u2019au camion.',km:'0,8 km',when:"Aujourd'hui, 18 h",ago:'il y a 25 min'},{id:'d4',text:'Promener mon chien, un labrador calme, 45 minutes demain midi.',km:'1,6 km',when:'Demain midi',ago:'il y a 1 h'}];
@@ -127,21 +141,40 @@ const FEE=1.9,COM=.15;
 
 /* ---------- the helper's brain: Claude when available, rules otherwise ---------- */
 const RULES=[
- {k:/colis|paquet|point relais|relais|la poste|bureau de poste|retirer|récup[ée]rer|chercher un|amazon|vinted|leboncoin/i,q:'Où faut-il le récupérer (point relais, poste, magasin) et il fait quelle taille à peu près\u00a0?',r:'Parfait. Je passe le récupérer et je vous l\u2019apporte directement chez vous. Pensez à m\u2019envoyer le code de retrait.',p:15},
- {k:/pelouse|tondre|tonte|gazon/i,q:'Le terrain fait environ combien de mètres carrés, et vous avez une tondeuse sur place ou j\u2019apporte la mienne\u00a0?',r:'Très bien, c\u2019est noté. Je m\u2019occupe de la tonte et je laisse l\u2019herbe en tas, ou dans vos sacs verts si vous en avez.',p:30},
- {k:/haie|tailler|taille|élagu|arbuste|désherb|feuilles|jardin/i,q:'Ça représente quelle longueur ou quelle surface, et il faut évacuer les déchets verts\u00a0?',r:'D\u2019accord. J\u2019apporte mon matériel et je laisse tout propre.',p:35},
- {k:/guirlande|sapin|noël|noel|déco|décoration|illumination/i,q:'C\u2019est pour l\u2019intérieur ou l\u2019extérieur\u00a0? Et il y a des prises à proximité et un escabeau sur place\u00a0?',r:'Super, j\u2019ai ce qu\u2019il faut. Je fixe le tout proprement et je vous montre comment brancher.',p:30},
- {k:/meuble|armoire|monter|ikea|commode|lit|bureau|étagère|etagere|dressing|cuisine/i,q:'C\u2019est quel meuble exactement, et vous avez la notice et toutes les pièces\u00a0?',r:'Parfait, j\u2019apporte ma visseuse. Comptez environ une heure et demie.',p:35},
- {k:/canapé|canape|frigo|porter|déménag|demenag|carton|camion|charger|machine à laver|lave-linge|monter des/i,q:'Il y a combien d\u2019étages et un ascenseur\u00a0? Et le véhicule, c\u2019est vous qui l\u2019avez\u00a0?',r:'Ok, à deux ça ira vite. Je viens avec des sangles.',p:30},
- {k:/chien|promen|chat|nourrir|animal|lapin|litière|litiere/i,q:'Comment s\u2019appelle-t-il, il est plutôt calme\u00a0? Et pour les clés, on fait comment\u00a0?',r:'Avec plaisir. Je vous envoie une photo pendant la promenade.',p:15},
- {k:/ménage|menage|nettoy|repass|vitre|aspir|linge/i,q:'Ça représente combien de pièces, ou combien de linge\u00a0? Les produits sont sur place\u00a0?',r:'Très bien, c\u2019est noté. Je prévois le temps qu\u2019il faut.',p:30},
- {k:/cadre|percer|fixer|tringle|rideau|télé|tele|tv|miroir|accroch/i,q:'C\u2019est quel type de mur, placo ou béton\u00a0? Vous avez les chevilles ou j\u2019en apporte\u00a0?',r:'Parfait, je viens avec ma perceuse et des chevilles adaptées.',p:25},
- {k:/course|pharmacie|supermarché|supermarche|boulangerie/i,q:'Vous avez la liste\u00a0? J\u2019avance l\u2019argent et vous me remboursez sur le ticket, ça vous va\u00a0?',r:'D\u2019accord, je fais les courses et je vous dépose tout.',p:15},
- {k:/ordi|ordinateur|imprimante|wifi|wi-fi|box|téléphone|telephone|tablette|informatique/i,q:'C\u2019est quel appareil, et qu\u2019est-ce qui ne marche pas exactement\u00a0?',r:'Je vois, ça se règle bien en général. Je passe avec ce qu\u2019il faut.',p:25},
- {k:/peindre|peinture|repeindre/i,q:'Quelle surface environ, et la peinture est déjà achetée\u00a0?',r:'Très bien. Je protège le sol et je fais deux couches.',p:60}
+ {c:'colis',k:/colis|paquet|point relais|relais|la poste|bureau de poste|retirer|récup[ée]rer|chercher un|amazon|vinted|leboncoin/i,q:'Où faut-il le récupérer (point relais, poste, magasin) et il fait quelle taille à peu près\u00a0?',r:'Parfait. Je passe le récupérer et je vous l\u2019apporte directement chez vous. Pensez à m\u2019envoyer le code de retrait.',p:15},
+ {c:'jardin',k:/pelouse|tondre|tonte|gazon/i,q:'Le terrain fait environ combien de mètres carrés, et vous avez une tondeuse sur place ou j\u2019apporte la mienne\u00a0?',r:'Très bien, c\u2019est noté. Je m\u2019occupe de la tonte et je laisse l\u2019herbe en tas, ou dans vos sacs verts si vous en avez.',p:30},
+ {c:'jardin',k:/haie|tailler|taille|élagu|arbuste|désherb|feuilles|jardin/i,q:'Ça représente quelle longueur ou quelle surface, et il faut évacuer les déchets verts\u00a0?',r:'D\u2019accord. J\u2019apporte mon matériel et je laisse tout propre.',p:35},
+ {c:'noel',k:/guirlande|sapin|noël|noel|déco|décoration|illumination/i,q:'C\u2019est pour l\u2019intérieur ou l\u2019extérieur\u00a0? Et il y a des prises à proximité et un escabeau sur place\u00a0?',r:'Super, j\u2019ai ce qu\u2019il faut. Je fixe le tout proprement et je vous montre comment brancher.',p:30},
+ {c:'travaux',k:/meuble|armoire|monter|ikea|commode|lit|bureau|étagère|etagere|dressing|cuisine/i,q:'C\u2019est quel meuble exactement, et vous avez la notice et toutes les pièces\u00a0?',r:'Parfait, j\u2019apporte ma visseuse. Comptez environ une heure et demie.',p:35},
+ {c:'transport',k:/canapé|canape|frigo|porter|déménag|demenag|carton|camion|charger|machine à laver|lave-linge|monter des/i,q:'Il y a combien d\u2019étages et un ascenseur\u00a0? Et le véhicule, c\u2019est vous qui l\u2019avez\u00a0?',r:'Ok, à deux ça ira vite. Je viens avec des sangles.',p:30},
+ {c:'animaux',k:/chien|promen|chat|nourrir|animal|lapin|litière|litiere/i,q:'Comment s\u2019appelle-t-il, il est plutôt calme\u00a0? Et pour les clés, on fait comment\u00a0?',r:'Avec plaisir. Je vous envoie une photo pendant la promenade.',p:15},
+ {c:'menage',k:/ménage|menage|nettoy|repass|vitre|aspir|linge/i,q:'Ça représente combien de pièces, ou combien de linge\u00a0? Les produits sont sur place\u00a0?',r:'Très bien, c\u2019est noté. Je prévois le temps qu\u2019il faut.',p:30},
+ {c:'travaux',k:/cadre|percer|fixer|tringle|rideau|télé|tele|tv|miroir|accroch/i,q:'C\u2019est quel type de mur, placo ou béton\u00a0? Vous avez les chevilles ou j\u2019en apporte\u00a0?',r:'Parfait, je viens avec ma perceuse et des chevilles adaptées.',p:25},
+ {c:'colis',k:/course|pharmacie|supermarché|supermarche|boulangerie/i,q:'Vous avez la liste\u00a0? J\u2019avance l\u2019argent et vous me remboursez sur le ticket, ça vous va\u00a0?',r:'D\u2019accord, je fais les courses et je vous dépose tout.',p:15},
+ {c:'travaux',k:/ordi|ordinateur|imprimante|wifi|wi-fi|box|téléphone|telephone|tablette|informatique/i,q:'C\u2019est quel appareil, et qu\u2019est-ce qui ne marche pas exactement\u00a0?',r:'Je vois, ça se règle bien en général. Je passe avec ce qu\u2019il faut.',p:25},
+ {c:'travaux',k:/peindre|peinture|repeindre/i,q:'Quelle surface environ, et la peinture est déjà achetée\u00a0?',r:'Très bien. Je protège le sol et je fais deux couches.',p:60}
 ];
 const BLOCK=/tableau électrique|tableau electrique|gaz|chaudière|chaudiere|garde d.enfant|baby.?sit|soin|piqûre|piqure|médicament à injecter/i;
 const rule=t=>RULES.find(r=>r.k.test(t))||{q:'Pouvez-vous m\u2019en dire un peu plus\u00a0: où exactement, et combien de temps vous pensez que ça prend\u00a0?',r:'Merci, c\u2019est plus clair. Je peux m\u2019en occuper.',p:25};
+const classify=t=>(RULES.find(r=>r.k.test(t))||{c:'travaux'}).c;
+const BADGES=[
+ {id:'first',f:'jalon',n:'Première mission',d:'Une première mission validée.',ic:'flag',need:1,key:'total'},
+ {id:'tool',f:'spec',n:'Pro du tournevis',d:'10 petits travaux validés et bien notés.',ic:'tool',need:10,key:'travaux'},
+ {id:'elf',f:'saison',n:'Lutin de Noël',d:'5 installations de déco de Noël en décembre.',ic:'tree',need:5,key:'noel'},
+ {id:'time',f:'fiab',n:'Toujours à l\u2019heure',d:'20 missions sans aucun retard.',ic:'clock',need:20,key:'ontime'},
+ {id:'zero',f:'fiab',n:'Zéro annulation',d:'30 missions acceptées, aucune annulée.',ic:'shield',need:30,key:'noCancel'},
+ {id:'arms',f:'spec',n:'Gros bras',d:'10 transports ou déménagements validés et bien notés.',ic:'truck',need:10,key:'transport'},
+ {id:'green',f:'spec',n:'Main verte',d:'10 missions de jardin validées et bien notées.',ic:'leaf',need:10,key:'jardin'},
+ {id:'fast',f:'spec',n:'Coursier éclair',d:'10 colis ou courses livrés et bien notés.',ic:'box',need:10,key:'colis'},
+ {id:'iron',f:'spec',n:'Roi du repassage',d:'10 missions de ménage ou de repassage bien notées.',ic:'iron',need:10,key:'menage'},
+ {id:'pets',f:'spec',n:'Ami des bêtes',d:'10 promenades ou gardes d\u2019animaux bien notées.',ic:'paw',need:10,key:'animaux'},
+ {id:'fifty',f:'jalon',n:'50 missions',d:'50 missions validées.',ic:'star',need:50,key:'total'}];
+const KDEF=()=>({total:37,travaux:12,noel:5,ontime:24,noCancel:37,transport:9,jardin:6,colis:4,menage:3,animaux:2,bio:'Bricoleur depuis toujours, je donne un coup de main le soir et le week-end à côté de mon travail. Ponctuel et soigneux.',skills:{travaux:true,transport:true,noel:true,jardin:true,colis:false,menage:false,animaux:false}});
+const SKN={travaux:'Petits travaux',transport:'Transport',noel:'Déco de Noël',jardin:'Jardin',colis:'Colis et courses',menage:'Ménage',animaux:'Animaux'};
+const got=k=>BADGES.filter(b=>(k[b.key]||0)>=b.need);
+const medal=(b,k,big)=>{const v=Math.min(k[b.key]||0,b.need),on=v>=b.need;return `<button class="bdg" data-a="bdg" data-v="${b.id}" aria-label="${b.n}${on?'':', '+v+' sur '+b.need}"><span class="medal ${on?b.f:'off'}">${ic(b.ic,big?26:22,'currentColor',1.8)}</span><span class="b">${b.n}</span>${on?'<span class="xs mut">Obtenu</span>':`<span class="pbar"><i style="width:${Math.round(v/b.need*100)}%"></i></span><span class="xs mut">${v}/${b.need}</span>`}</button>`};
+const chipB=b=>`<span class="bchip ${b.f}">${ic(b.ic,14,'currentColor',2)}${b.n}</span>`;
+const REVIEWS=[['Claire, Rambouillet','Armoire montée en une heure, propre et très sympa.','5'],['Mehdi, Gazeran','Guirlandes installées sur toute la façade, rien à redire.','5'],['Sophie, Le Perray','Ponctuel, efficace, je le redemanderai.','4']];
 const etaFor=()=>S.when==='asap'?'dans 45 min':'au créneau qui vous arrange';
 const guessFirst=t=>BLOCK.test(t)?{question:null,message:'Désolé, ce type de tâche demande un professionnel agréé : je ne peux pas m\u2019en charger sur Help.now.',accepte:false}:{question:rule(t).q,prix:rule(t).p,arrivee:etaFor(),accepte:true};
 const guessReply=t=>({message:rule(t).r,prix:rule(t).p,arrivee:etaFor(),accepte:true});
@@ -184,7 +217,7 @@ async function brainClient(job,q){
 }
 
 /* ---------- state ---------- */
-const D=()=>({mode:'client',earned:186,count:6});
+const D=()=>({mode:'client',earned:186,count:6,me:{name:'',rating:'4,8',history:[{t:'Tondre la pelouse',d:'28 nov.',p:30,who:'Sophie L.'},{t:'Porter un canapé',d:'14 nov.',p:30,who:'Mehdi T.'}]},k:KDEF()});
 let P=D();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign(D(),s)}catch(e){}
 if(location.hash==='#aidant')P.mode='aidant';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
@@ -193,13 +226,16 @@ let T=[];const clearT=()=>{T.forEach(t=>{clearTimeout(t);clearInterval(t)});T=[]
 let toastT;const toast=m=>{S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast='';render()},2600)};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const head=right=>`<div class="row sp"><div class="row" style="gap:8px"><div class="logo">help<b>.now</b></div>${P.mode==='aidant'?'<span class="tag">AIDANT</span>':''}</div>${right}</div>`;
-const modeBtn=()=>`<button class="pillbtn" data-a="mode">${ic('swap',16)}${P.mode==='aidant'?'Mode demandeur':'Je veux aider'}</button>`;
+const initials=n=>(n||'').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'';
+const avBtn=()=>P.mode==='aidant'?`<button class="avbtn" data-a="aprof" aria-label="Mon profil aidant">${K.av}</button>`:`<button class="avbtn" data-a="me" aria-label="Mon profil">${initials(P.me.name)||ic('user',20)}</button>`;
+const tools=()=>`<div class="row" style="gap:8px">${modeBtn()}${avBtn()}</div>`;
+const modeBtn=()=>`<button class="pillbtn" data-a="mode">${ic('swap',16)}${P.mode==='aidant'?'Demander':'Je veux aider'}</button>`;
 const typing=who=>`<span class="who">${who}</span><div class="msg typing" aria-label="${who} écrit"><i></i><i></i><i></i></div>`;
 const price=()=>S.offer?S.offer.prix:0;
 
 /* ---------- demandeur ---------- */
 const vAsk=()=>`<div class="scr">
-  ${head(modeBtn())}
+  ${head(tools())}
   <h1 class="h1">De quoi avez-vous besoin&nbsp;?</h1>
   <div class="need"><label for="need" style="position:absolute;left:-9999px">Votre besoin</label><textarea id="need" placeholder="Ex. : récupérer un colis au relais du centre-ville avant 18 h">${esc(S.need)}</textarea>
     <div class="tools"><label class="photo" for="pic" tabindex="0" aria-label="Ajouter une photo">${S.photo?`<img src="${S.photo}" alt="Photo ajoutée">`:ic('camera',20)}</label><input id="pic" type="file" accept="image/*" hidden>
@@ -216,12 +252,13 @@ const vAsk=()=>`<div class="scr">
 
 const title=()=>({published:'Les aidants autour de vous la lisent',question:K.first+' a une question',offer:K.first+' peut s\u2019en occuper',refused:K.first+' ne peut pas s\u2019en charger'})[S.phase]||K.first+' vous répond';
 const vWait=()=>{const o=S.offer;return `<div class="scr">
-  ${head(modeBtn())}
+  ${head(tools())}
   <div class="col" style="gap:8px"><span class="pill p-ok">${ic('check',14,'currentColor',2.4)}Demande publiée</span><h1 class="h1" style="font-size:28px">${title()}</h1></div>
   <div class="quote">« ${esc(S.need)} »<div class="row sp xs mut" style="margin-top:8px"><span>${S.when==='asap'?'Dès que possible':'Plus tard'} · Rambouillet</span><button class="b" style="text-decoration:underline;min-height:32px" data-a="cancel">Retirer</button></div></div>
   ${S.phase==='published'&&!S.busy?`<div class="col" style="gap:10px"><span class="small mut">5 aidants à moins de 3 km l\u2019ont vue</span><div class="loader"><i></i></div></div>`:''}
   <div class="thread">${S.thread.map(m=>`${m.from==='aid'?`<span class="who">${K.first}</span>`:''}<div class="msg ${m.from==='me'?'me':''}">${esc(m.t)}</div>`).join('')}${S.busy?typing(K.first):''}</div>
-  ${S.phase==='offer'&&o?`<div class="offer"><div class="row"><span class="av">${K.av}</span><span class="col" style="flex:1;gap:2px"><b>${K.name}</b><span class="xs mut">★ ${K.rate} · ${K.n} missions · à 1,2 km</span></span><span class="row xs b" style="gap:4px;color:var(--ok)">${ic('shield',16,'currentColor',2)}Vérifié</span></div>
+  ${S.phase==='offer'&&o?`<div class="offer"><button class="row who-row" data-a="kprof" aria-label="Voir le profil de ${K.first}"><span class="av">${K.av}</span><span class="col" style="flex:1;gap:2px;text-align:left"><b>${K.name}</b><span class="xs mut">★ ${K.rate} · ${P.k.total} missions · à 1,2 km</span></span><span class="row xs b" style="gap:4px;color:var(--ok)">${ic('shield',16,'currentColor',2)}Vérifié</span></button>
+    <div class="chips" style="gap:6px">${got(P.k).filter(b=>b.f!=='jalon').slice(0,3).map(chipB).join('')}<button class="xs b" style="text-decoration:underline;min-height:28px" data-a="kprof">Voir le profil</button></div>
     <div class="row sp" style="align-items:flex-end"><span class="col" style="gap:2px"><span class="small b">Arrive ${esc(o.arrivee||'dès que possible')}</span><span class="xs mut">+ ${eur(FEE)} de frais de service</span></span><span class="price">${eur(o.prix)}</span></div>
     <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="btn2" data-a="decline">Non merci</button><button class="btn" data-a="confirm">Confirmer</button></div>
     <div class="escrow">${ic('lock',18)}Payé à ${K.first} seulement quand vous validez la tâche.</div></div>`:''}
@@ -250,7 +287,7 @@ const vDone=()=>`<div class="scr" style="justify-content:center;gap:26px">
 /* ---------- aidant ---------- */
 const jobs=()=>S.mine?[{id:'mine',text:S.mine,km:'0,4 km',when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED;
 const vFeed=()=>`<div class="scr" style="gap:18px">
-  ${head(modeBtn())}
+  ${head(tools())}
   <div class="row card" style="gap:16px;padding:16px 18px;border-radius:22px"><div class="col" style="flex:1;gap:4px"><div class="row b" style="gap:8px;font-size:17px"><span class="dot ${S.on?'on':''}"></span>${S.on?'Disponible':'Hors ligne'}</div><div class="xs mut">${S.on?'Vous voyez les demandes à moins de 5 km.':'Passez en ligne pour voir les demandes.'}</div></div><button class="switch" role="switch" aria-checked="${S.on}" aria-label="Disponible" data-a="online"><i></i></button></div>
   ${S.on?`<div class="row sp"><h1 class="h2">Autour de vous</h1><span class="small mut">${jobs().length} demandes</span></div>
   ${jobs().map(j=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span>${j.km} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}`:''}
@@ -270,11 +307,42 @@ const vJob=()=>{const j=S.job;return `<div class="scr">
 
 const vSent=()=>`<div class="scr" style="justify-content:center;gap:22px">
   ${S.screen==='sent'?`<div class="col" style="gap:14px;text-align:center;align-items:center"><h1 class="h1" style="font-size:28px">Proposition envoyée</h1><p class="mut" style="margin:0">Le demandeur confirme d\u2019un geste. Vous êtes prévenu tout de suite.</p></div><div class="loader"><i></i></div>`
-  :S.screen==='go'?`<span class="pill p-ok in">${ic('check',14,'currentColor',2.4)}Confirmé&nbsp;: ${eur(S.price)} bloqués pour vous</span><h1 class="h1" style="font-size:28px">En route${R.min?' · '+R.min+'\u00a0min':''}</h1><div class="realmap" id="mapslot"></div><div class="quote small">« ${esc(S.job.text)} »</div>
+  :S.screen==='go'?`<span class="pill p-ok in">${ic('check',14,'currentColor',2.4)}Confirmé&nbsp;: ${eur(S.price)} bloqués pour vous</span><h1 class="h1" style="font-size:28px">En route${R.min?' · '+R.min+'\u00a0min':''}</h1>${window.L?'<div class="realmap" id="mapslot"></div>':''}<div class="quote small">« ${esc(S.job.text)} »</div>
     <div class="col" style="gap:8px"><label for="code" class="small b">En arrivant, saisissez le code du demandeur</label><input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="4 chiffres (4827 dans la démo)" value="${esc(S.code)}" style="height:56px;letter-spacing:2px"></div>
     <button class="btn" id="startb" data-a="start" ${S.code.length===4?'':'disabled'}>Démarrer</button>`
   :`<span class="pill p-acc">En cours</span><h1 class="h1" style="font-size:28px">Mission démarrée</h1><p class="mut" style="margin:0">Quand c\u2019est fini, dites-le&nbsp;: le demandeur valide et vous êtes payé.</p><button class="btn btnacc" data-a="finish">C\u2019est terminé</button>`}
 </div>`;
+
+/* ---------- profiles ---------- */
+const back=to=>`<button class="round" data-a="${to}" aria-label="Retour">${ic('back',20)}</button>`;
+const vMe=()=>{const m=P.me;return `<div class="scr">
+  <div class="row sp">${back('home')}<span class="small mut">Mon profil</span><span style="width:44px"></span></div>
+  <div class="col" style="align-items:center;gap:10px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${initials(m.name)||ic('user',34)}</span><span class="pill p-ok" style="align-self:center">${ic('shield',14,'currentColor',2)}Identité vérifiée</span></div>
+  <div class="col" style="gap:8px"><label class="lbl" for="myname">Prénom</label><input id="myname" type="text" placeholder="Votre prénom" value="${esc(m.name)}" autocomplete="given-name"></div>
+  <div class="stat3"><div><span class="num">${m.rating}\u00a0★</span><span class="xs mut">note des aidants</span></div><div><span class="num">${m.history.length}</span><span class="xs mut">demandes</span></div><div><span class="num">${m.history.length?eur(Math.round(m.history.reduce((a,h)=>a+h.p,0))):'0\u00a0€'}</span><span class="xs mut">dépensés</span></div></div>
+  <div class="box col" style="gap:0;padding:0"><div class="prow">${ic('pin',20)}<span style="flex:1">Rambouillet, centre-ville</span><span class="xs mut">Adresse</span></div><div class="prow">${ic('card',20)}<span style="flex:1">Carte •••• 4242</span><span class="xs mut">Paiement</span></div><button class="prow" data-a="mode">${ic('swap',20)}<span style="flex:1;text-align:left">Je veux aussi aider</span><span class="xs b" style="color:var(--acc)">Devenir aidant</span></button></div>
+  <div class="col"><span class="lbl">Mes demandes</span>${m.history.map(h=>`<div class="card row" style="padding:14px"><span class="col" style="flex:1;gap:2px"><b class="small">${esc(h.t)}</b><span class="xs mut">${esc(h.d)} · ${esc(h.who)}${h.r?' · '+'★'.repeat(h.r):''}</span></span><b class="small" style="white-space:nowrap">${eur(h.p)}</b></div>`).join('')}</div>
+  <p class="demo">Démo : historique et paiement fictifs.</p>
+</div>`};
+const vKProf=()=>{const k=P.k,own=got(k);return `<div class="scr">
+  <div class="row sp">${back('wait')}<span class="small mut">Profil de l\u2019aidant</span><span style="width:44px"></span></div>
+  <div class="col" style="align-items:center;gap:8px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${K.av}</span><h1 class="h2">${K.name}</h1><span class="row xs b" style="gap:4px;color:var(--ok)">${ic('shield',16,'currentColor',2)}Identité vérifiée · membre depuis mars 2026</span></div>
+  <div class="stat3"><div><span class="num">${K.rate}\u00a0★</span><span class="xs mut">note moyenne</span></div><div><span class="num">${k.total}</span><span class="xs mut">missions</span></div><div><span class="num">${own.length}</span><span class="xs mut">badges</span></div></div>
+  <p style="margin:0;font-size:15px">${esc(k.bio)}</p>
+  <div class="col"><span class="lbl">Ce qu\u2019il fait</span><div class="chips">${Object.keys(SKN).filter(x=>k.skills[x]).map(x=>`<span class="chip" style="min-height:34px;font-size:13px">${SKN[x]}</span>`).join('')}</div></div>
+  <div class="col"><span class="lbl">Badges</span><div class="badges">${own.map(b=>medal(b,k)).join('')}</div></div>
+  <div class="col"><span class="lbl">Derniers avis</span>${REVIEWS.map(r=>`<div class="card col" style="gap:6px;padding:14px"><div class="row sp xs"><b>${r[0]}</b><span style="color:var(--acc)">${'★'.repeat(+r[2])}</span></div><span class="small">${r[1]}</span></div>`).join('')}</div>
+  <p class="demo">Démo : profil et avis fictifs.</p>
+</div><div class="foot"><button class="btn" data-a="wait">Retour à la proposition</button></div>`};
+const vAProf=()=>{const k=P.k,next=BADGES.filter(b=>(k[b.key]||0)<b.need).sort((x,y)=>(k[y.key]||0)/y.need-(k[x.key]||0)/x.need)[0];return `<div class="scr">
+  <div class="row sp">${back('feed')}<span class="small mut">Mon profil aidant</span><span style="width:44px"></span></div>
+  <div class="col" style="align-items:center;gap:8px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${K.av}</span><h1 class="h2">${K.name}</h1><span class="xs mut">★ ${K.rate} · ${k.total} missions · ${got(k).length} badges</span></div>
+  ${next?`<div class="card row" style="gap:14px"><span class="medal off" style="width:48px;height:48px">${ic(next.ic,22,'currentColor',1.8)}</span><span class="col" style="flex:1;gap:6px"><b class="small">Prochain badge : ${next.n}</b><span class="pbar" style="width:100%"><i style="width:${Math.round((k[next.key]||0)/next.need*100)}%"></i></span><span class="xs mut">Encore ${next.need-(k[next.key]||0)} pour l\u2019obtenir</span></span></div>`:''}
+  <div class="col"><span class="lbl">Mes badges</span><div class="badges">${BADGES.map(b=>medal(b,k)).join('')}</div></div>
+  <div class="col" style="gap:8px"><label class="lbl" for="bio">Ma présentation</label><textarea id="bio" rows="3" class="bio">${esc(k.bio)}</textarea></div>
+  <div class="col"><span class="lbl">Ce que je fais</span><div class="chips">${Object.keys(SKN).map(x=>`<button class="chip" data-a="skill" data-v="${x}" aria-pressed="${!!k.skills[x]}">${SKN[x]}</button>`).join('')}</div></div>
+  <p class="demo">Les badges ne comptent que les missions validées et bien notées.</p>
+</div>`};
 
 /* ---------- real map (OpenStreetMap via Leaflet, route via OSRM) ---------- */
 const HOME=[48.6441,1.8312],FROM=[48.6522,1.8186];
@@ -332,8 +400,8 @@ function track(){
 }
 
 /* ---------- render & actions ---------- */
-const views={ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
-function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'');app.innerHTML=views[S.screen]()+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
+const views={me:vMe,kprof:vKProf,aprof:vAProf,ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
+function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'');app.innerHTML=views[S.screen]()+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'')+(S.celebrate?`<div class="cel" role="dialog" aria-label="Nouveau badge"><div class="celbox in"><span class="small b" style="color:var(--acc)">Nouveau badge</span><span class="medal ${S.celebrate.f}" style="width:96px;height:96px">${ic(S.celebrate.ic,44,'currentColor',1.6)}</span><h2 class="h2">${S.celebrate.n}</h2><p class="small mut" style="margin:0">${S.celebrate.d} Il s\u2019affiche maintenant sur votre profil et dans vos propositions.</p><button class="btn" data-a="closecel">Super</button></div></div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
 function go(s){clearT();S.screen=s;render.keep=false;render();fx()}
 const bottom=()=>{const n=app.querySelector('.scr');if(n)n.scrollTop=n.scrollHeight};
 function fx(){
@@ -369,7 +437,10 @@ const A={
   rate(){S.rating=0;go('rate')},
   star(v){S.rating=+v;render()},
   problem(){toast('Le paiement reste bloqué le temps de régler le problème.')},
-  validate(){S.phase='';S.mine=null;go('done')},
+  validate(){P.me.history.unshift({t:S.need.trim().slice(0,80),d:"Aujourd'hui",p:price()+FEE,who:K.name,r:S.rating});save();S.phase='';S.mine=null;go('done')},
+  me(){go('me')},kprof(){go('kprof')},aprof(){go('aprof')},wait(){go('wait')},home(){go(S.phase?'wait':'ask')},
+  bdg(v){const b=BADGES.find(x=>x.id===v),k=P.k,n=Math.min(k[b.key]||0,b.need);toast(b.n+' : '+b.d+(n>=b.need?' Obtenu.':' '+n+'/'+b.need+'.'))},
+  skill(v){P.k.skills[v]=!P.k.skills[v];save();render()},
   new(){S.need='';S.photo='';S.thread=[];S.offer=null;go('ask')},
   online(){S.on=!S.on;render()},
   open(v){S.job=jobs().find(j=>j.id===v);S.ask=false;S.qa=[];S.qbusy=false;S.price=30;S.eta='Dans 30 min';go('job')},
@@ -380,12 +451,18 @@ const A={
   eta(v){S.eta=v;render()},
   send(){go('sent')},
   start(){go('work')},
-  finish(){P.earned+=S.price*(1-COM);P.count++;save();go('feed');toast('+'+eur(Math.round(S.price*(1-COM)*100)/100)+' dès que le demandeur valide.')}
+  finish(){const before=got(P.k).map(b=>b.id),c=classify(S.job.text);P.k[c]=(P.k[c]||0)+1;P.k.total++;P.k.ontime++;P.k.noCancel++;
+    P.earned+=S.price*(1-COM);P.count++;save();go('feed');
+    const nb=got(P.k).filter(b=>!before.includes(b.id));
+    if(nb.length){S.celebrate=nb[0];render()}else toast('Le demandeur a validé et vous a mis 5\u00a0★. +'+eur(Math.round(S.price*(1-COM)*100)/100))},
+  closecel(){S.celebrate=null;render()}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
 app.addEventListener('input',e=>{const t=e.target;
   if(t.id==='need'){S.need=t.value;const b=document.getElementById('pub');if(b)b.disabled=!t.value.trim()}
   if(t.id==='rep')S.reply=t.value;
+  if(t.id==='myname'){P.me.name=t.value.slice(0,40);save()}
+  if(t.id==='bio'){P.k.bio=t.value.slice(0,300);save()}
   if(t.id==='code'){S.code=t.value.replace(/\D/g,'').slice(0,4);t.value=S.code;const b=document.getElementById('startb');if(b)b.disabled=S.code.length!==4}});
 app.addEventListener('change',e=>{if(e.target.id==='pic'&&e.target.files[0]){S.photo=URL.createObjectURL(e.target.files[0]);render()}});
 app.addEventListener('submit',async e=>{e.preventDefault();
