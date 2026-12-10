@@ -351,15 +351,26 @@ const medal=(b,k,big)=>{const v=Math.min(k[b.key]||0,b.need),on=v>=b.need;return
 const chipB=b=>`<span class="bchip"><span class="seal">${ic(b.ic,13,'currentColor',2)}</span>${b.n}</span>`;
 const REVIEWS=[['Claire, Rambouillet','Armoire montée en une heure, propre et très sympa.','5'],['Mehdi, Gazeran','Guirlandes installées sur toute la façade, rien à redire.','5'],['Sophie, Le Perray','Ponctuel, efficace, je le redemanderai.','4']];
 const etaFor=()=>S.when==='asap'?'dans 45 min':'au créneau qui vous arrange';
-const guessFirst=t=>BLOCK.test(t)?{question:null,message:'Désolé, ce type de tâche demande un professionnel agréé : je ne peux pas m\u2019en charger sur Ok&Go.',accepte:false}:{question:rule(t).q,prix:rule(t).p,arrivee:etaFor(),accepte:true};
+/* question de Karim : on saute ce que la demande dit déjà */
+const KNOWN=[
+ {c:'transport',has:[/(\d+\s*(er|e|ème)\s*étage|rez-de-chaussée|plain-pied)/i,/camion|utilitaire|véhicule|voiture|remorque/i],q:[['Il faut monter ou descendre combien d\u2019étages, et il y a un ascenseur\u00a0?','Le véhicule, c\u2019est vous qui l\u2019avez, ou je viens avec le mien\u00a0?'],'Il y aura quelqu\u2019un pour porter avec moi, ou je viens avec un ami\u00a0?']},
+ {c:'travaux',has:[/notice|pièces|vis/i,/armoire|commode|lit|bureau|étagère|dressing|meuble/i],q:[['Vous avez la notice et toutes les pièces\u00a0?','C\u2019est quel meuble exactement\u00a0?'],'Les cartons sont déjà dans la pièce où on le monte\u00a0?']},
+ {c:'jardin',has:[/m2|m²|mètres|metres/i,/tondeuse/i],q:[['Le terrain fait environ combien de mètres carrés\u00a0?','Vous avez une tondeuse sur place ou j\u2019apporte la mienne\u00a0?'],'Je laisse l\u2019herbe en tas ou je l\u2019emporte à la déchetterie\u00a0?']},
+ {c:'noel',has:[/extérieur|exterieur|intérieur|interieur|façade|haie|sapin/i,/prise/i],q:[['C\u2019est pour l\u2019intérieur ou l\u2019extérieur\u00a0?','Il y a des prises à proximité\u00a0?'],'Vous avez un escabeau, ou j\u2019apporte le mien\u00a0?']},
+ {c:'animaux',has:[/calme|gentil|labrador|berger|caniche|\bs.appelle\b/i,/clé|clef|cle\b|je serai là/i],q:[['Il est plutôt calme avec les autres chiens\u00a0?','Pour les clés, on fait comment\u00a0?'],'Il a des habitudes pour la balade, un parcours préféré\u00a0?']}];
+const firstQ=t=>{const k=KNOWN.find(x=>x.c===classify(t)&&rule(t).c===x.c);if(!k)return rule(t).q;const miss=k.has.map((re,i)=>re.test(t)?null:k.q[0][i]).filter(Boolean);return miss.length?miss.join(' '):k.q[1]};
+const guessFirst=t=>BLOCK.test(t)?{question:null,message:'Désolé, ce type de tâche demande un professionnel agréé : je ne peux pas m\u2019en charger sur Ok&Go.',accepte:false}:{question:firstQ(t),prix:rule(t).p,arrivee:etaFor(),accepte:true};
 const guessReply=t=>({message:rule(t).r,prix:rule(t).p,arrivee:etaFor(),accepte:true});
 
 const followUp=t=>{const o=S.offers.find(x=>x.h==='karim')||{prix:25,arrivee:etaFor()};
   if(/t[oô]t|avant|vite|urgent|rapidement/i.test(t))return {message:'Je peux venir un peu plus tôt, je vous préviens dès que je pars.',prix:o.prix,arrivee:'dans 30 min',accepte:true};
   if(/cher|prix|moins|réduc|reduc|n[ée]goci/i.test(t))return {message:'C\u2019est un prix juste pour le temps que ça prend, mais je peux faire un petit geste.',prix:Math.max(10,o.prix-5),arrivee:o.arrivee,accepte:true};
   if(/tard|demain|samedi|dimanche|soir|matin|lundi|mardi|mercredi|jeudi|vendredi/i.test(t))return {message:'Pas de souci, on fait comme ça. Je bloque ce créneau.',prix:o.prix,arrivee:(t.match(/demain|samedi|dimanche|lundi|mardi|mercredi|jeudi|vendredi|ce soir|demain matin/i)||['à l\u2019heure qui vous convient'])[0],accepte:true};
-  if(/merci|parfait|super|ok|d.accord/i.test(t))return {message:'Avec plaisir, à tout à l\u2019heure.',prix:o.prix,arrivee:o.arrivee,accepte:true};
-  return {message:'D\u2019accord, c\u2019est noté. Ça ne change rien pour moi.',prix:o.prix,arrivee:o.arrivee,accepte:true}};
+  const fl=t.match(/(\d+)\s*(?:er|e|ème|eme)?\s*étages?/i),heavy=/lourd|massif|chêne|chene|piano|frigo|américain|grand|énorme|enorme/i.test(t),noLift=/pas d.ascenseur|sans ascenseur|aucun ascenseur/i.test(t);
+  if((fl&&+fl[1]>=2&&noLift)||heavy)return {message:`Merci pour la précision. ${heavy?'Si c\u2019est lourd, je viens avec un ami et des sangles':'Avec '+fl[1]+' étages sans ascenseur, il faudra un peu plus de temps'} : je passe à ${o.prix+10}\u00a0€.`,prix:o.prix+10,arrivee:o.arrivee,accepte:true};
+  if(/rez-de-chaussée|plain-pied|ascenseur|petit|léger|leger|rapide|simple/i.test(t))return {message:'Parfait, ça sera rapide alors. Je garde mon prix.',prix:o.prix,arrivee:o.arrivee,accepte:true};
+  if(/merci|parfait|super|\bok\b|d.accord/i.test(t))return {message:'Avec plaisir, à tout à l\u2019heure.',prix:o.prix,arrivee:o.arrivee,accepte:true};
+  return {message:'D\u2019accord, merci, c\u2019est noté. Je garde mon prix.',prix:o.prix,arrivee:o.arrivee,accepte:true}};
 let ai=null;
 try{window.claude?.use?.('sample').then(s=>{ai=s}).catch(()=>{})}catch(e){}
 const SYS='Tu joues Karim B., aidant noté 4,9 sur Ok&Go, une appli où des particuliers de Rambouillet (78) paient un voisin pour un coup de main : bricolage, jardin, colis, courses, ménage, animaux, déménagement, déco de Noël. Tu vouvoies, tu es chaleureux et concret, messages courts (une ou deux phrases), sans emoji. Tes questions portent sur ce qui compte vraiment pour CETTE tâche (jamais d\u2019étage pour un jardin, jamais de matériel pour un colis). Prix réalistes pour un particulier en Île-de-France, en euros, multiples de 5, souvent entre 15 et 70. Tu refuses poliment (accepte false) les tâches illégales, dangereuses ou réservées à des professionnels agréés (électricité au tableau, gaz, garde d\u2019enfants, soins).';
@@ -384,11 +395,39 @@ async function brainReply(){
   return S.offers.some(x=>x.h==='karim')?followUp(last):guessReply(S.need+' '+S.thread.map(m=>m.t).join(' '));
 }
 async function brainClient(job,q){
-  const r=await ask(`Tu joues un particulier de Rambouillet qui a publié cette demande sur Ok&Go : «${job.text}» (${job.when}). Un aidant te demande : «${q}». Réponds comme un vrai voisin, en une ou deux phrases, avec des détails concrets et plausibles, sans emoji. Réponds uniquement avec ce JSON : {"message": texte}`);
+  const r=await ask(`Tu joues un particulier de Rambouillet qui a publié cette demande sur Ok&Go : «${job.text}» (${job.when}). Échange jusqu\u2019ici :\n${S.qa.map(m=>(m.from==='cli'?'Toi : ':'Aidant : ')+m.t).join('\n')||'(aucun)'}\nL\u2019aidant te demande maintenant : «${q}». Réponds comme un vrai voisin, en une ou deux phrases, avec des détails concrets et plausibles, sans emoji. Ne contredis jamais ta demande ni tes réponses précédentes (étage, objet, horaire) ; si l\u2019aidant relève une incohérence, corrige-toi en reprenant ce que dit ta demande. Réponds uniquement avec ce JSON : {"message": texte}`);
   if(r&&r.message)return r.message;
-  const QA=[[/gar(er|age)|parking|stationn|voiture/i,'Oui, vous pouvez vous garer juste devant, il y a de la place.'],[/outil|matériel|materiel|perceuse|escabeau|échelle|echelle|tondeuse|visseuse/i,'J\u2019ai le gros du matériel sur place, mais apportez vos outils si vous y tenez.'],[/étage|etage|ascenseur|escalier/i,'C\u2019est au rez-de-chaussée, aucun escalier.'],[/clé|cle|clef|code|digicode|porte/i,'Je serai là pour vous ouvrir, sinon je laisse la clé chez la voisine du 12.'],[/heure|quand|horaire|dispo/i,'Je suis là toute la journée, venez quand ça vous arrange.'],[/combien|taille|long|surface|poids|lourd/i,'Ce n\u2019est pas énorme, je pense qu\u2019une heure suffit.']];
-  const hit=QA.find(x=>x[0].test(q));if(hit)return hit[1];
-  return 'Bonne question. '+({d1:'Toutes les vis sont là, il faudra juste un tournevis cruciforme.',d2:'La haie fait une dizaine de mètres, et j\u2019ai un escabeau.',d3:'Le camion sera garé juste devant, et l\u2019escalier est large.',d4:'Il s\u2019appelle Oscar, il est très gentil et tire juste un peu au début.'}[job.id]||'Je vous donne tous les détails sur place, rien de compliqué.');
+  return clientRule(job,q);
+}
+/* réponses du demandeur sans IA : tirées du texte de la demande, jamais contradictoires, sans se répéter */
+const said={};
+function jobFacts(t){
+  const m=t.match(/(\d+)\s*(?:er|e|ème|eme)\s*étage/i),rdc=/rez-de-chaussée|plain-pied/i.test(t),noLift=/sans ascenseur/i.test(t);
+  const floor=m?(m[1]==='1'?'1er étage':m[1]+'e étage'):rdc?'rez-de-chaussée':null;
+  const obj=[[/canapé/i,{n:'le canapé',size:'C’est un 3 places d’environ 2,10 m, autour de 60 kg. Il passe la porte sans le démonter.',tools:'Juste des bras : j’ai des sangles et une couverture pour protéger.',dur:'Une vingtaine de minutes à deux.',help:'Mon frère sera là pour porter avec vous.'}],
+    [/armoire/i,{n:'l’armoire',size:'Une armoire 2 portes, environ 1 m de large et 2 m de haut, en kit dans 3 cartons.',tools:'La notice et les vis sont là, il faudra une visseuse et un tournevis cruciforme.',dur:'Je dirais une heure à une heure et demie.',help:'Je pourrai tenir les panneaux si besoin.'}],
+    [/guirlande|déco|sapin/i,{n:'la déco',size:'Une haie d’une dizaine de mètres et la façade côté rue, 3 guirlandes de 10 m.',tools:'J’ai un escabeau et des attaches, les prises extérieures sont prêtes.',dur:'Une heure environ.',help:'Je serai là pour tester l’allumage avec vous.'}],
+    [/chien|labrador|promen/i,{n:'Oscar',size:'C’est un labrador de 30 kg, très calme, il tire juste un peu au début.',tools:'Laisse, sacs et friandises sont à l’entrée.',dur:'45 minutes, le tour de l’étang lui va très bien.',help:'Il est sociable avec les autres chiens.'}]].find(x=>x[0].test(t));
+  return {floor,noLift,o:obj?obj[1]:{n:'la tâche',size:'Rien de très volumineux.',tools:'J’ai le matériel de base sur place.',dur:'Moins d’une heure, je pense.',help:'Je serai sur place.'}};
+}
+function clientRule(job,q){
+  const f=jobFacts(job.text),key=job.id;said[key]=said[key]||[];
+  const lieu=f.floor?(f.floor==='rez-de-chaussée'?'C’est au rez-de-chaussée, pas d’escalier.':`C’est au ${f.floor}, ${f.noLift?'sans ascenseur':'pas d’ascenseur'}. L’escalier est droit et assez large.`):'C’est de plain-pied, aucun escalier.';
+  const rules=[
+    [/vous (dites|avez (dit|écrit|mis))|pourtant|contradict|c.est pas logique|mais (c.est|vous)/i,()=>`Pardon, je me suis mal exprimé. ${lieu}`],
+    [/étage|etage|ascenseur|escalier|monter|descendre|marche/i,()=>lieu],
+    [/\bgar(e|er|age)\b|parking|stationn|camion|voiture|utilitaire/i,()=>/camion/i.test(job.text)?'Le camion sera garé juste devant l’entrée, à 10 mètres de la porte.':'Vous pouvez vous garer devant, il y a de la place le soir et le week-end.'],
+    [/poids|p[èe]se|lourd|kg|taille|dimension|grand|gros|long|surface|combien de/i,()=>f.o.size],
+    [/outil|matériel|materiel|perceuse|visseuse|tournevis|escabeau|échelle|echelle|sangle|laisse/i,()=>f.o.tools],
+    [/combien de temps|durée|duree|long(temps)?|heure de travail/i,()=>f.o.dur],
+    [/seul|aide|quelqu.un|deux|porter avec/i,()=>f.o.help],
+    [/quand|heure|horaire|dispo|créneau|creneau|retard/i,()=>`${job.when}, mais je peux m’adapter d’une demi-heure.`],
+    [/clé|cle|clef|code|digicode|porte|interphone/i,()=>'Je serai là pour vous ouvrir. Interphone au nom de Martin.'],
+    [/prix|tarif|combien|payer|paiement|euros|€/i,()=>'Je pensais à une trentaine d’euros, proposez votre prix. Le paiement passe par l’appli.'],
+    [/adresse|où|ou est|quartier|loin/i,()=>'Vous aurez l’adresse exacte dès que je vous confirme.']];
+  const hit=rules.find(x=>x[0].test(q));let a=hit?hit[1]():`${f.o.size} ${f.o.tools}`;
+  if(said[key].includes(a))a=hit&&hit[0]===rules[0][0]?a:'Oui, je confirme : '+a.charAt(0).toLowerCase()+a.slice(1);
+  said[key].push(a);return a;
 }
 
 /* ---------- state ---------- */
