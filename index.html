@@ -170,6 +170,81 @@ input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radi
 .typing{display:flex;gap:4px;align-items:center;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 input:disabled{opacity:.5}
+/* ---------- carte vivante ---------- */
+.mapwrap{display:flex;flex-direction:column;gap:8px}
+.mapcap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.mapcap span{color:var(--mut);font-size:12px;text-align:right}
+.realmap.mapsm{height:200px}
+#svgmap{width:100%;height:100%;display:block;overflow:visible}
+#svgmap .mb{fill:var(--map)}#svgmap .pk{fill:var(--park)}#svgmap .wt{fill:light-dark(#cfe0e6,#1b2c33)}
+#svgmap .rd{fill:none;stroke:var(--road);stroke-width:6;stroke-linecap:round}#svgmap .rd.w{stroke-width:10}#svgmap .rd.s{stroke-width:4}
+#svgmap .rl{fill:none;stroke:light-dark(#c9bfae,#33443b);stroke-width:2;stroke-dasharray:6 5}
+#svgmap g{transition:transform .3s linear}
+#svgmap .nbd circle{fill:light-dark(#14241d,#e9e3d6);stroke:var(--map);stroke-width:2.5;opacity:.75}
+#svgmap .nbd.on circle{fill:#ffc233;stroke:#14241d;stroke-width:2.5;opacity:1}#svgmap .nbd.sel circle{stroke-width:4}
+#svgmap text{font-family:'Instrument Sans',sans-serif;font-weight:700;fill:#14241d}
+#svgmap .jd circle{fill:#ffc233;stroke:#14241d;stroke-width:2.5}
+#svgmap .kd circle{fill:#14241d;stroke:#fff;stroke-width:3}#svgmap .kd text{fill:#fff}
+#svgmap .hd circle{fill:#ffc233;stroke:#14241d;stroke-width:4}#svgmap .hd .rp{fill:none;stroke:#13774a;stroke-width:3;opacity:0}
+#svgmap .hd.arr .rp{animation:ripple 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}#svgmap circle,#svgmap path,#svgmap polyline{vector-effect:non-scaling-stroke}
+#svgmap .rt{fill:none;stroke:#13774a;stroke-width:4;stroke-dasharray:1 8;stroke-linecap:round}
+.leaflet-marker-icon.mv{transition:transform .3s linear}
+.npin{width:14px;height:14px;border-radius:50%;background:#14241d;border:2.5px solid #fff;box-sizing:border-box;opacity:.8;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.npin.on{width:34px;height:34px;opacity:1;background:#ffc233;color:#14241d;border:3px solid #14241d;font:700 12px/28px 'Instrument Sans',sans-serif;text-align:center;animation:pop .4s ease-out both}
+.npin.sel{box-shadow:0 0 0 5px rgba(255,194,51,.45),0 4px 12px rgba(0,0,0,.3)}
+.jpin{width:26px;height:26px;border-radius:50%;background:#ffc233;color:#14241d;border:3px solid #14241d;box-sizing:border-box;font:700 12px/20px 'Instrument Sans',sans-serif;text-align:center}
+.hpin{position:relative}.hpin.arr::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:3px solid #13774a;animation:ripple 1.6s ease-out infinite}
+@keyframes ripple{from{transform:scale(.8);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.jn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#ffc233;color:#14241d;font-size:11px}
+/* ---------- trajet ---------- */
+.steps.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.steps i:before{transition:background .4s,border-color .4s}.steps .cur i:before{box-shadow:0 0 0 5px var(--sun-soft)}
+.trip{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.tline{position:relative;height:36px;margin:0 16px 0 14px}
+.tline::before{content:'';position:absolute;left:0;right:0;top:17px;border-top:2px dashed var(--line2)}
+.tfill{position:absolute;left:0;top:16px;height:4px;border-radius:4px;background:var(--acc);transition:width .25s linear}
+.tdot{position:absolute;top:0;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#14241d;color:#ffc233;display:flex;align-items:center;justify-content:center;transition:left .25s linear;box-shadow:0 4px 10px rgba(20,36,29,.3);z-index:1}
+.tend{position:absolute;right:-16px;top:4px;width:28px;height:28px;border-radius:50%;background:#ffc233;color:#14241d;display:flex;align-items:center;justify-content:center;border:2.5px solid #14241d}
+.a-ride{display:flex;animation:ride .5s ease-in-out infinite alternate}@keyframes ride{to{transform:translateY(-2px) rotate(-3deg)}}
+.codecard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--sun-soft);box-shadow:inset 0 0 0 2px var(--ink);animation:up .35s ease-out both,glow 1.6s ease-in-out .4s infinite}
+.codecard .code{font-size:32px}
+@keyframes glow{50%{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 6px rgba(255,194,51,.35)}}
+/* ---------- travail en cours ---------- */
+.work{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px 18px;border-radius:24px;background:var(--sun-soft)}
+.wbox{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.wring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.wbg{fill:none;stroke:light-dark(rgba(20,36,29,.1),rgba(255,255,255,.1));stroke-width:10}
+.wfg{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;stroke-dasharray:377;transition:stroke-dashoffset .25s linear}
+.wic{width:84px;height:84px;border-radius:50%;background:#14241d;color:#ffc233;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.wic svg{transform-origin:center}
+.a-screw svg{animation:screw .7s ease-in-out infinite alternate}@keyframes screw{from{transform:rotate(-25deg)}to{transform:rotate(30deg)}}
+.a-sway svg{animation:sway 1.4s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.a-drive svg{animation:drive .9s ease-in-out infinite}@keyframes drive{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px) translateY(-2px)}}
+.a-bounce svg{animation:bnc .8s cubic-bezier(.3,.7,.4,1) infinite}@keyframes bnc{0%,100%{transform:translateY(4px)}50%{transform:translateY(-8px) rotate(-6deg)}}
+.a-paw svg{animation:paw 1.2s steps(2) infinite}@keyframes paw{0%{transform:translate(-6px,4px) rotate(-12deg)}100%{transform:translate(6px,-4px) rotate(12deg)}}
+.a-iron svg{animation:iron 1.1s ease-in-out infinite}@keyframes iron{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+.a-twinkle svg{animation:pulse2 1.6s ease-in-out infinite}
+.tw{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffc233;box-shadow:0 0 10px 2px rgba(255,194,51,.8);animation:tw 1.2s ease-in-out infinite;z-index:2}
+.t1{top:14px;left:30px}.t2{top:30px;right:16px;animation-delay:.3s;background:#3fcb86;box-shadow:0 0 10px 2px rgba(63,203,134,.7)}.t3{bottom:22px;left:16px;animation-delay:.6s;background:#f2805f;box-shadow:0 0 10px 2px rgba(242,128,95,.7)}.t4{bottom:12px;right:34px;animation-delay:.9s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.lf{position:absolute;width:12px;height:12px;border-radius:0 70% 0 70%;background:var(--acc);animation:fall 2.4s linear infinite;z-index:2}.l1{left:24px;top:10px}.l2{right:28px;top:4px;animation-delay:1.2s}
+@keyframes fall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(120px) rotate(200deg);opacity:0}}
+.wlog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wlog li{display:flex;align-items:center;gap:10px;font-size:14px}.wlog li::before{content:'';width:10px;height:10px;flex:none;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.wlog li.fresh{animation:up .4s ease-out both}
+.wlog li:last-child{font-weight:600}
+.donechk svg{width:110px;height:110px}.donechk circle{fill:#14241d;transform-box:fill-box;transform-origin:center;animation:pop .4s ease-out both}.donechk path{fill:none;stroke:#ffc233;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .5s .35s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn.ready{animation:glow2 1.4s ease-in-out infinite}@keyframes glow2{50%{box-shadow:0 0 0 6px rgba(63,203,134,.35)}}
+/* ---------- profil et documents ---------- */
+.vchip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border-radius:999px;background:var(--ok-soft);color:var(--ok-ink);font-size:12.5px;font-weight:600}
+.warnrow{gap:12px;padding:14px 16px;border-radius:20px;background:var(--sun-soft);color:var(--ink);width:100%}.warnrow>svg:last-child{transform:rotate(180deg);flex:none}
+.drow{min-height:64px}.dic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--sur);display:flex;align-items:center;justify-content:center}.dic.big{width:52px;height:52px;border-radius:16px}
+.dst{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.dst.ok{background:var(--ok-soft);color:var(--ok-ink)}.dst.wait{background:var(--sun-soft);color:var(--ink)}.dst.soon{background:var(--sun-soft);color:light-dark(#7a5200,#ffc233)}.dst.todo{background:var(--danger-soft);color:var(--danger)}.dst.opt{background:var(--sur);color:var(--mut)}
+.p-warn{background:var(--danger-soft);color:var(--danger)}
+.spin{width:11px;height:11px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{height:42px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}.day[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.dpick{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.dgt{color:var(--danger)}
 </style>
 <div class="stage">
   <div class="app" id="app" aria-live="polite"><div class="scr"><div class="logo">Ok<b>&amp;</b>Go</div><p class="mut">Chargement de la démo…</p></div></div>
@@ -182,15 +257,29 @@ const app=document.getElementById('app');
 const KEY='helpnow-demo-v2';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>(Number.isInteger(n)?String(n):n.toFixed(2).replace('.',','))+'\u00a0€';
-const I={user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2.1 2.1 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',leaf:'<path d="M5 20c0-8.5 5.5-14 15-15-.8 9.5-6.5 15-15 15z"/><path d="M5 20l7.5-7.5"/>',truck:'<rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',paw:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M8 17.2c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.7-1.4 2.6-4 2.6s-4-.9-4-2.6z"/>',tree:'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',iron:'<path d="M3 18h18l-1.6-7A3.5 3.5 0 0 0 16 8.5H9"/><path d="M7 14h13"/>',box:'<path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M20 6L9 17l-5-5"/>',swap:'<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'};
+const I={bike:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-7.5h6.5l2.5 7.5M9.5 9.5L8 6H5.5M15 6h2.5l-1.5 3.5M12 17l3.5-7.5"/>',car:'<path d="M5 17H3v-5l2.2-5h13.6L21 12v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',walk:'<circle cx="13.5" cy="4.5" r="2"/><path d="M9.5 21l2.5-6.5 3 3V21M8 12.5l2.5-4.5 3.5 2 3.5 1.5M10.5 8L7.5 9 6.5 12.5"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',idcard:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>',bank:'<path d="M3 9.5l9-5.5 9 5.5M5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M3 20h18"/>',face:'<circle cx="12" cy="12" r="8.5"/><path d="M9 10v1M15 10v1M8.8 14.6c1.8 1.6 4.6 1.6 6.4 0"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',euro:'<path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2.1 2.1 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',leaf:'<path d="M5 20c0-8.5 5.5-14 15-15-.8 9.5-6.5 15-15 15z"/><path d="M5 20l7.5-7.5"/>',truck:'<rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',paw:'<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M8 17.2c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.7-1.4 2.6-4 2.6s-4-.9-4-2.6z"/>',tree:'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',iron:'<path d="M3 18h18l-1.6-7A3.5 3.5 0 0 0 16 8.5H9"/><path d="M7 14h13"/>',box:'<path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M20 6L9 17l-5-5"/>',swap:'<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'};
 const ic=(n,s=22,c='currentColor',w=1.9,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const IDEAS=['Installer mes guirlandes','Monter un meuble','Récupérer un colis','Tondre la pelouse','Promener mon chien'];
 const FEED=[{id:'d1',text:'Monter une armoire 2 portes, notice fournie. 2e étage sans ascenseur.',km:'1,2 km',when:'Dès que possible',ago:'il y a 4 min'},{id:'d2',text:'Installer des guirlandes sur la haie et la façade. Les prises extérieures sont déjà là.',km:'2,4 km',when:'Samedi matin',ago:'il y a 12 min'},{id:'d3',text:'Descendre un canapé 3 places du 1er étage jusqu\u2019au camion.',km:'0,8 km',when:"Aujourd'hui, 18 h",ago:'il y a 25 min'},{id:'d4',text:'Promener mon chien, un labrador calme, 45 minutes demain midi.',km:'1,6 km',when:'Demain midi',ago:'il y a 1 h'}];
+/* ---------- aidants de la démo ---------- */
+const MOVE={pied:{n:'à pied',v:1.3,ic:'walk'},velo:{n:'à vélo',v:4.2,ic:'bike'},voiture:{n:'en voiture',v:7,ic:'car'},utilitaire:{n:'en utilitaire',v:6.5,ic:'truck'}};
+const TINT=[['#dcefe2','#0f6a40'],['#fff0c7','#6b4e00'],['#e7e2f6','#43347a'],['#fde3d7','#8a3414'],['#dcebf3','#1d4f6b']];
+const mkH=(id,name,av,rate,since,mv,sks,st,bio,rev,docs,t)=>({id,name,first:name.split(' ')[0],av,rate,since,mv,t,st:()=>st,bio:()=>bio,sk:()=>Object.fromEntries(sks.map(x=>[x,true])),rev,docs:()=>docs});
 const HELP={
- karim:{id:'karim',name:'Karim B.',first:'Karim',av:'KB',rate:'4,9',km:'1,2 km',since:'mars 2026',st:()=>P.k,bio:()=>P.k.bio,sk:()=>P.k.skills,rev:[['Claire, Rambouillet','Armoire montée en une heure, propre et très sympa.',5],['Mehdi, Gazeran','Guirlandes installées sur toute la façade, rien à redire.',5],['Sophie, Le Perray','Ponctuel, efficace, je le redemanderai.',4]]},
- sophie:{id:'sophie',name:'Sophie L.',first:'Sophie',av:'SL',rate:'4,8',km:'2,1 km',since:'janvier 2026',st:()=>({total:52,jardin:14,menage:11,ontime:40,noCancel:52,colis:3,travaux:4}),bio:()=>'Jardinière le week-end, je fais aussi le ménage et le repassage. Calme et minutieuse.',sk:()=>({jardin:true,menage:true,colis:true}),rev:[['Paul, Rambouillet','Haie taillée au millimètre, et tout ramassé.',5],['Inès, Gazeran','Repassage impeccable, rendu le jour même.',5]]},
- mehdi:{id:'mehdi',name:'Mehdi T.',first:'Mehdi',av:'MT',rate:'4,7',km:'0,9 km',since:'octobre 2026',st:()=>({total:21,transport:12,colis:6,ontime:15,noCancel:18,travaux:3}),bio:()=>'Étudiant avec un utilitaire : déménagements, encombrants, livraisons.',sk:()=>({transport:true,colis:true,travaux:true}),rev:[['Lucie, Rambouillet','Canapé descendu et chargé en dix minutes.',5],['Marc, Le Perray','Un peu en retard mais très efficace.',4]]}
+ karim:{id:'karim',name:'Karim B.',first:'Karim',av:'KB',rate:'4,9',since:'mars 2026',get mv(){return P.k.move||'voiture'},t:0,st:()=>P.k,bio:()=>P.k.bio,sk:()=>P.k.skills,docs:()=>Object.keys(P.k.docs).filter(d=>['ok','soon'].includes(P.k.docs[d].s)),rev:[['Claire, Rambouillet','Armoire montée en une heure, propre et très sympa.',5],['Mehdi, Gazeran','Guirlandes installées sur toute la façade, rien à redire.',5],['Sophie, Le Perray','Ponctuel, efficace, je le redemanderai.',4]]},
+ sophie:mkH('sophie','Sophie L.','SL','4,8','janvier 2026','velo',['jardin','menage','colis'],{total:52,jardin:14,menage:11,ontime:40,noCancel:52,colis:3,travaux:4},'Jardinière le week-end, je fais aussi le ménage et le repassage. Calme et minutieuse.',[['Paul, Rambouillet','Haie taillée au millimètre, et tout ramassé.',5],['Inès, Gazeran','Repassage impeccable, rendu le jour même.',5]],['id','siret','rc','casier'],1),
+ mehdi:mkH('mehdi','Mehdi T.','MT','4,7','octobre 2026','utilitaire',['transport','colis','travaux'],{total:21,transport:12,colis:6,ontime:15,noCancel:18,travaux:3},'Étudiant avec un utilitaire : déménagements, encombrants, livraisons.',[['Lucie, Rambouillet','Canapé descendu et chargé en dix minutes.',5],['Marc, Le Perray','Un peu en retard mais très efficace.',4]],['id','siret','permis'],2),
+ lea:mkH('lea','Léa M.','LM','4,9','juin 2026','pied',['animaux','menage','colis'],{total:33,animaux:14,menage:9,colis:8,ontime:31,noCancel:33},'Étudiante en BTS, j’adore les animaux. Promenades, gardes de chat et petit ménage.',[['Claire, Rambouillet','Mon chien la réclame à chaque promenade.',5],['Hélène, Rambouillet','Très fiable, des photos pendant la balade.',5]],['id','casier'],3),
+ thomas:mkH('thomas','Thomas R.','TR','4,8','avril 2026','voiture',['jardin','travaux','noel'],{total:44,jardin:16,travaux:13,noel:6,ontime:38,noCancel:44},'Paysagiste de métier, je fais aussi du petit bricolage le samedi.',[['Antoine, Gazeran','Pelouse et haie faites en une matinée.',5],['Nicole, Rambouillet','Sapin installé, guirlandes impeccables.',5]],['id','siret','rc'],4),
+ fatou:mkH('fatou','Fatou D.','FD','4,9','février 2026','voiture',['colis','menage','animaux'],{total:61,colis:22,menage:18,animaux:7,ontime:55,noCancel:61},'Disponible en journée : courses, colis, ménage, et je garde volontiers les chats.',[['Jean, Rambouillet','Courses déposées à l’heure, ticket en photo.',5],['Martine, Le Perray','Maison impeccable.',5]],['id','siret','rc','casier'],1),
+ julien:mkH('julien','Julien P.','JP','4,6','août 2026','utilitaire',['transport','travaux','noel'],{total:28,transport:15,travaux:7,noel:4,ontime:22,noCancel:27},'J’ai un utilitaire et des sangles : déménagements, déchetterie, montage de meubles.',[['Rachid, Rambouillet','Frigo monté au 3e sans une rayure.',5],['Élodie, Rambouillet','Bien, juste un peu de retard.',4]],['id','siret','permis'],2),
+ ines:mkH('ines','Inès K.','IK','4,9','septembre 2026','velo',['animaux','noel','colis'],{total:19,animaux:9,noel:5,colis:5,ontime:19,noCancel:19},'Créative et soigneuse : déco de Noël, promenades de chiens, petites courses à vélo.',[['Sarah, Rambouillet','Une déco de sapin digne d’une vitrine.',5],['Paul, Rambouillet','Promenade parfaite, chien ravi.',5]],['id','casier'],3),
+ bruno:mkH('bruno','Bruno G.','BG','5,0','mai 2025','voiture',['travaux','jardin','noel'],{total:88,travaux:41,jardin:22,noel:9,ontime:80,noCancel:88},'Retraité, ancien menuisier. Je monte, je fixe, je répare, sans me presser mais sans traîner.',[['Odile, Rambouillet','Étagères fixées droites du premier coup.',5],['Yann, Gazeran','Un vrai pro, de bon conseil.',5]],['id','siret','rc','casier'],4),
+ nadia:mkH('nadia','Nadia S.','NS','4,7','juillet 2026','voiture',['menage','colis','animaux'],{total:24,menage:14,colis:6,animaux:4,ontime:21,noCancel:23},'Ménage, repassage et vitres. J’apporte mes produits si besoin.',[['Luc, Rambouillet','Vitres comme neuves.',5],['Agnès, Rambouillet','Repassage soigné.',4]],['id','siret'],1),
+ hugo:mkH('hugo','Hugo V.','HV','4,8','novembre 2026','velo',['transport','jardin','travaux'],{total:12,transport:5,jardin:4,travaux:3,ontime:12,noCancel:12},'Sportif : je porte, je tonds et je monte des meubles. Je viens à vélo avec mes outils.',[['Camille, Rambouillet','Super motivé, canapé descendu en cinq minutes.',5]],['id'],2)
 };
+const avS=h=>h.t?`background:${TINT[h.t][0]};color:${TINT[h.t][1]}`:'';
+const VERIF={id:'Identité vérifiée',siret:'Auto-entrepreneur',rc:'Assuré',permis:'Permis vérifié',casier:'Casier vérifié',selfie:'',iban:'',domicile:''};
 let K=HELP.karim;
 const FEE=1.9,COM=.15;
 
@@ -224,7 +313,7 @@ const BADGES=[
  {id:'iron',f:'spec',n:'Roi du repassage',d:'10 missions de ménage ou de repassage bien notées.',ic:'iron',need:10,key:'menage'},
  {id:'pets',f:'spec',n:'Ami des bêtes',d:'10 promenades ou gardes d\u2019animaux bien notées.',ic:'paw',need:10,key:'animaux'},
  {id:'fifty',f:'jalon',n:'50 missions',d:'50 missions validées.',ic:'star',need:50,key:'total'}];
-const KDEF=()=>({total:37,travaux:12,noel:5,ontime:24,noCancel:37,transport:9,jardin:6,colis:4,menage:3,animaux:2,bio:'Bricoleur depuis toujours, je donne un coup de main le soir et le week-end à côté de mon travail. Ponctuel et soigneux.',skills:{travaux:true,transport:true,noel:true,jardin:true,colis:false,menage:false,animaux:false}});
+const KDEF=()=>({zone:5,move:'voiture',days:['lun','mar','mer','jeu','ven','sam'],slots:['soir','we'],docs:{id:{s:'ok',d:'Vérifiée le 3 mars 2026'},selfie:{s:'ok',d:'Vérifié le 3 mars 2026'},siret:{s:'ok',v:'•••• •••• 00027'},iban:{s:'ok',v:'FR76 •••• •••• 4821'},rc:{s:'soon',d:'Expire le 31 décembre 2026'},permis:{s:'todo'},casier:{s:'todo'},domicile:{s:'todo'}},total:37,travaux:12,noel:5,ontime:24,noCancel:37,transport:9,jardin:6,colis:4,menage:3,animaux:2,bio:'Bricoleur depuis toujours, je donne un coup de main le soir et le week-end à côté de mon travail. Ponctuel et soigneux.',skills:{travaux:true,transport:true,noel:true,jardin:true,colis:false,menage:false,animaux:false}});
 const SKN={travaux:'Petits travaux',transport:'Transport',noel:'Déco de Noël',jardin:'Jardin',colis:'Colis et courses',menage:'Ménage',animaux:'Animaux'};
 const got=k=>BADGES.filter(b=>(k[b.key]||0)>=b.need);
 const medal=(b,k,big)=>{const v=Math.min(k[b.key]||0,b.need),on=v>=b.need;return `<button class="bdg" data-a="bdg" data-v="${b.id}" aria-label="${b.n}${on?'':', '+v+' sur '+b.need}"><span class="medal ${on?b.f:'off'}">${ic(b.ic,big?26:22,'currentColor',1.8)}</span><span class="b">${b.n}</span>${on?'<span class="xs mut">Obtenu</span>':`<span class="pbar"><i style="width:${Math.round(v/b.need*100)}%"></i></span><span class="xs mut">${v}/${b.need}</span>`}</button>`};
@@ -274,9 +363,10 @@ async function brainClient(job,q){
 /* ---------- state ---------- */
 const D=()=>({mode:'client',earned:186,count:6,me:{name:'',rating:'4,8',history:[{t:'Tondre la pelouse',d:'28 nov.',p:30,who:'Sophie L.'},{t:'Porter un canapé',d:'14 nov.',p:30,who:'Mehdi T.'}]},k:KDEF()});
 let P=D();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign(D(),s)}catch(e){}
+P.k=Object.assign(KDEF(),P.k);P.k.docs=Object.assign(KDEF().docs,P.k.docs);
 if(location.hash==='#aidant')P.mode='aidant';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:''};
+const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:'',wp:0,logs:0,arrived:false,doc:'',dval:'',derr:''};
 let T=[];const clearT=()=>{T.forEach(t=>{clearTimeout(t);clearInterval(t)});T=[]};
 let toastT;
 /* le message s'ajoute sans redessiner l'écran, pour ne pas rejouer les animations */
@@ -294,7 +384,7 @@ const price=()=>S.chosen?S.chosen.prix:0;
 /* ---------- demandeur ---------- */
 const vAsk=()=>`<div class="askw"><div class="hero"><div class="amp" aria-hidden="true">&amp;</div>
   <div class="row sp" style="position:relative;padding:max(20px,env(safe-area-inset-top)) 20px 0"><div class="logo">Ok<b>&amp;</b>Go</div>${tools()}</div>
-  <div class="row" style="position:relative;padding:14px 20px 0"><span class="pill" style="background:#14241d;color:#ffc233"><span class="dot on" style="width:8px;height:8px;box-shadow:none;background:#3fcb86"></span>8 voisins en ligne</span></div>
+  <div class="row" style="position:relative;padding:14px 20px 0"><span class="pill" style="background:#14241d;color:#ffc233"><span class="dot on" style="width:8px;height:8px;box-shadow:none;background:#3fcb86"></span>${Object.keys(HELP).length} voisins en ligne</span></div>
   <h1 class="okh">Vous dites Ok,</h1></div>
 <div class="sheetin">
   <label for="need" class="lbl">De quoi avez-vous besoin&nbsp;?</label>
@@ -310,28 +400,32 @@ const vAsk=()=>`<div class="askw"><div class="hero"><div class="amp" aria-hidden
 const title=()=>S.phase==='refused'?K.first+' ne peut pas s’en charger':S.offers.length?(S.offers.length>1?S.offers.length+' voisins disent Go.':HELP[S.offers[0].h].first+' dit Go.'):S.phase==='question'?HELP.karim.first+' a une question':'Les voisins lisent votre demande';
 const pair=()=>{const o=S.offers.find(x=>x.h===S.pick);const fr=render.pk!==S.req+":"+o?.h;if(o)render.pk=S.req+":"+o.h;return o?`<div class="pair${fr?' fresh':''}" aria-label="Vous et ${HELP[o.h].first}"><div class="w pl"><b>Ok</b><span>Vous</span></div><div class="disk pm" aria-hidden="true">&amp;</div><div class="w pr" data-k="${o.h}"><b>Go</b><span>${HELP[o.h].first}</span></div></div>`:`<div class="pair" aria-label="En attente d’un voisin"><div class="w"><b>Ok</b><span>Vous</span></div><div class="disk pulse2" aria-hidden="true">&amp;</div><div class="w wait"><b>Go</b><span>un voisin ?</span></div></div>`};
 const offerCard=o=>{const h=HELP[o.h],sel=S.pick===o.h,bs=got(h.st()).filter(b=>b.f!=='jalon'),k=S.req+':'+o.h,fr=!render.seen.has(k);render.seen.add(k);return `<div class="cofr ${sel?'sel':''}${fr?' fresh':''}">
-  <button class="row who-row" data-a="pick" data-v="${o.h}" aria-pressed="${sel}"><span class="av">${h.av}</span><span class="col" style="flex:1;gap:2px"><b style="font-size:16px">${h.name}</b><span class="xs mut">★ ${h.rate}${bs[0]?' · '+bs[0].n:''} · ${h.km}</span><span class="xs b">${esc(o.arrivee)}</span></span><span class="price">${eur(o.prix)}</span></button>
+  <button class="row who-row" data-a="pick" data-v="${o.h}" aria-pressed="${sel}"><span class="av" style="${avS(h)}">${h.av}</span><span class="col" style="flex:1;gap:2px"><b style="font-size:16px">${h.name}</b><span class="xs mut">★ ${h.rate} · ${kmTxt(o.m)} ${MOVE[h.mv].n}${bs[0]?' · '+bs[0].n:''}</span><span class="xs b">${esc(o.arrivee)}</span></span><span class="price">${eur(o.prix)}</span></button>
   ${sel?`<div class="row sp" style="padding-left:60px">${bs.length>1?`<div class="chips" style="gap:6px">${bs.slice(1,2).map(chipB).join('')}</div>`:'<span></span>'}</div><div class="row sp"><button class="quiet" style="color:var(--ink)" data-a="kprof" data-v="${o.h}">Voir le profil</button><button class="quiet" style="color:var(--mut)" data-a="drop" data-v="${o.h}">Écarter</button></div>`:''}
 </div>`};
 const vWait=()=>{const kq=S.phase==='question'||S.thread.length>0;return `<div class="scr">
   ${head(tools())}
   ${S.phase==="refused"?"":pair()}<div class="col" style="gap:6px"><h1 class="h1" style="font-size:30px">${title()}</h1>${S.offers.length?'<span class="small mut">Choisissez celui qui vous va.</span>':''}</div>
-  <div class="quote">« ${esc(S.need)} »<div class="row sp xs mut" style="margin-top:8px;font-weight:500"><span>${S.when==='asap'?'Dès que possible':'Plus tard'} · Rambouillet</span><button class="b" style="text-decoration:underline;min-height:32px" data-a="cancel">Retirer</button></div></div>
-  ${S.phase==='published'&&!S.busy&&!S.offers.length?`<div class="col" style="gap:10px"><span class="small mut">5 aidants à moins de 3 km l’ont vue</span><div class="loader"><i></i></div></div>`:''}
+  <div class="quote">« ${esc(S.need)} »<div class="row sp xs mut" style="margin-top:8px;font-weight:500"><span>${S.when==='asap'?'Dès que possible':'Plus tard'} · ${geo(G.home)}</span><button class="b" style="text-decoration:underline;min-height:32px" data-a="cancel">Retirer</button></div></div>
+  ${S.phase==='published'&&!S.busy&&!S.offers.length?`<div class="col" style="gap:10px"><span class="small mut">${near(G.home,3)} aidants à moins de 3 km l’ont vue</span><div class="loader"><i></i></div></div>`:''}
+  ${S.phase!=='refused'?mapBox(true,`<b>Autour de vous</b><span>${S.offers.length?'En jaune, ceux qui ont dit Go':Object.keys(HELP).length+' aidants se déplacent en ce moment'}</span>`):''}
   ${S.offers.length?`<div class="col" style="gap:10px">${S.offers.map(offerCard).join('')}<div class="escrow">${ic('lock',18)}Vous ne payez qu’une fois la tâche faite et validée.</div><button class="quiet" style="align-self:flex-start" data-a="sheet" data-v="policy">Conditions d’annulation</button></div>`:''}
   ${S.phase==='refused'?`<div class="col" style="gap:10px"><p class="small mut" style="margin:0">Pour ce genre de tâche, mieux vaut un professionnel déclaré. Vous pouvez reformuler votre demande.</p><button class="btn2" data-a="cancel">Modifier ma demande</button></div>`:''}
   ${kq||S.busy?`<div class="col" style="gap:8px"><span class="lbl">Échange avec ${HELP.karim.first}</span><div class="thread">${S.thread.map(m=>`${m.from==='aid'?`<span class="who">${HELP.karim.first}</span>`:''}<div class="msg ${m.from==='me'?'me':''}">${esc(m.t)}</div>`).join('')}${S.busy?typing(HELP.karim.first):''}</div>
   ${S.phase==='question'||S.phase==='offer'?`<form class="reply" id="replyf"><label for="rep" style="position:absolute;left:-9999px">Message à ${HELP.karim.first}</label><input id="rep" type="text" placeholder="${S.phase==='question'?'Votre réponse':'Écrire à '+HELP.karim.first}" autocomplete="off" value="${esc(S.reply)}" ${S.busy?'disabled':''}><button class="round" style="background:var(--ink);color:var(--bg)" aria-label="Envoyer" ${S.busy?'disabled':''}>${ic('send',18)}</button></form>`:''}</div>`:''}
 </div>${S.offers.length&&S.pick?(()=>{const o=S.offers.find(x=>x.h===S.pick)||S.offers[0];return `<div class="foot"><button class="btn gobtn" data-a="confirm">Go avec ${HELP[o.h].first} · ${eur(o.prix)}</button></div>`})():''}`};
 
-const vTrack=()=>{const st=S.stage,pos=st<1?'translate(0px,0px)':'translate(-150px,36px)';return `<div class="scr">
+const vTrack=()=>{const st=S.stage,c=catOf(S.need),o=S.chosen,heads=[R.pts?K.first+' arrive dans '+Math.max(1,Math.ceil(R.min*(1-R.prog)))+' min':K.first+' se met en route',K.first+' est devant chez vous',K.first+' '+c.v,K.first+' a terminé'];return `<div class="scr">
   ${head(`<span class="pill" style="background:#ffc233;color:#14241d">Ok &amp; Go · en cours</span>`)}
-  <div class="realmap" id="mapslot"><svg viewBox="0 0 350 150" style="width:100%;height:100%;display:block" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="350" height="150" fill="var(--map)"/><rect x="250" y="10" width="90" height="60" rx="14" fill="var(--park)"/><path d="M-10 70 L360 50" stroke="var(--road)" stroke-width="16"/><path d="M110 -10 L130 160" stroke="var(--road)" stroke-width="12"/><path d="M-10 130 L360 118" stroke="var(--road)" stroke-width="9"/><path d="M290 40 L260 58 L130 66 L120 100" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><circle cx="120" cy="104" r="11" fill="var(--sun)" stroke="var(--ink)" stroke-width="4"/><g class="walker" style="transform:${pos}"><circle cx="292" cy="38" r="15" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="292" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bg)" font-family="Instrument Sans,sans-serif">${K.av}</text></g></svg></div>
-  <h1 class="h1" style="font-size:28px" id="eta">${st===0&&R.min?K.first+' arrive dans '+R.min+'\u00a0min':[K.first+' est en route',K.first+' est sur place',K.first+' a terminé'][st]}</h1>
-  <div class="steps" role="list">${['En route','Sur place','Terminé'].map((l,i)=>`<div role="listitem" class="${i<=st?'on':''} ${i<st?'dn':''} ${i===st?'cur':''}"><i></i>${l}</div>`).join('')}</div>
-  <div class="quote small">« ${esc(S.need)} »</div>
-  <div class="row box" style="border-style:dashed"><span class="col" style="flex:1;gap:3px"><b class="small">Code à donner à ${K.first}</b><span class="xs mut">Il le saisit en arrivant pour commencer.</span></span><span class="code">4827</span></div>
-</div><div class="foot">${st>=2?`<button class="btn in" data-a="rate">C\u2019est fait&nbsp;: valider et payer ${eur(price()+FEE)}</button>`:`<div class="escrow" style="justify-content:center;min-height:52px">${ic('lock',18)}${eur(price()+FEE)} bloqués jusqu\u2019à votre validation</div>${st===0?`<button class="quiet dg" data-a="sheet" data-v="cancel">Annuler la demande</button>`:''}`}</div>`};
+  ${st<2?mapBox(false):st===2?workScene(c,S.wp,S.logs):`<div class="work"><div class="donechk"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 18-19"/></svg></div></div>`}
+  <h1 class="h1" style="font-size:28px" id="eta">${heads[st]}</h1>
+  <div class="steps s4" role="list">${['En route','Arrivé','En cours','Terminé'].map((l,i)=>`<div role="listitem" class="${i<=st?'on':''} ${i<st?'dn':''} ${i===st?'cur':''}"><i></i>${l}</div>`).join('')}</div>
+  ${st===0&&R.pts?tripBar(o.from,K):''}
+  ${st===1?`<div class="codecard"><span class="col" style="flex:1;gap:3px"><b>Donnez ce code à ${K.first}</b><span class="xs mut">Il le saisit pour commencer. Le paiement reste bloqué.</span></span><span class="code">4827</span></div>`:''}
+  ${st===3?`<p class="mut" style="margin:0">Vérifiez que tout vous convient, puis validez&nbsp;: ${K.first} est payé à ce moment-là.</p>`:''}
+  <div class="quote small">« ${esc(S.need)} »<div class="xs mut" style="margin-top:6px">${ic('pin',13,'currentColor',2)} ${geo(G.home)}, Rambouillet</div></div>
+  ${st<1?`<div class="row box" style="border-style:dashed"><span class="col" style="flex:1;gap:3px"><b class="small">Code à donner à ${K.first}</b><span class="xs mut">Il le saisit en arrivant pour commencer.</span></span><span class="code">4827</span></div>`:''}
+</div><div class="foot">${st>=3?`<button class="btn in" data-a="rate">C’est fait&nbsp;: valider et payer ${eur(price()+FEE)}</button>`:`<div class="escrow" style="justify-content:center;min-height:52px">${ic('lock',18)}${eur(price()+FEE)} bloqués jusqu’à votre validation</div>${st===0?`<button class="quiet dg" data-a="sheet" data-v="cancel">Annuler la demande</button>`:''}`}</div>`};
 
 const vRate=()=>`<div class="scr" style="justify-content:center;gap:24px">
   <div class="col" style="align-items:center;text-align:center;gap:12px"><span class="av" style="width:72px;height:72px;font-size:24px">${K.av}</span><h1 class="h1" style="font-size:28px;text-wrap:balance">Tout s\u2019est bien passé avec ${K.first}&nbsp;?</h1></div>
@@ -343,15 +437,19 @@ const vDone=()=>`<div class="hero" style="justify-content:center;align-items:fle
 <div class="sheetin"><button class="btn gobtn" data-a="new">Nouvelle demande</button></div>`;
 
 /* ---------- aidant ---------- */
-const jobs=()=>S.mine?[{id:'mine',text:S.mine,km:'0,4 km',when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED;
-const vFeed=()=>`<div class="scr" style="gap:18px">
+const jobs=()=>{const all=(S.mine?[{id:'mine',text:S.mine,when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED).map(j=>({...j,p:j.id==='mine'?G.home:G.jobs[j.id]}));all.forEach(j=>{j.m=dist(kPos(),j.p)*1.3;j.km=kmTxt(j.m)});return all.filter(j=>j.isNew||j.m<=P.k.zone*1000)};
+const missing=()=>DOCS.filter(d=>d.req(P.k)&&!['ok','soon','wait'].includes(P.k.docs[d.id]?.s));
+const vFeed=()=>{const js=jobs(),miss=missing();return `<div class="scr" style="gap:18px">
   ${head(tools())}
-  <div class="row card" style="gap:16px;padding:16px 18px;border-radius:22px"><div class="col" style="flex:1;gap:4px"><div class="row b" style="gap:8px;font-size:17px"><span class="dot ${S.on?'on':''}"></span>${S.on?'Disponible':'Hors ligne'}</div><div class="xs mut">${S.on?'Vous voyez les demandes à moins de 5 km.':'Passez en ligne pour voir les demandes.'}</div></div><button class="switch" role="switch" aria-checked="${S.on}" aria-label="Disponible" data-a="online"><i></i></button></div>
-  ${S.on?`<div class="row sp"><h1 class="h2">Qui attend un Go&nbsp;?</h1><span class="small mut">${jobs().length} demandes</span></div>
-  ${jobs().map(j=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span>${j.km} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}`:''}
+  <div class="row card" style="gap:16px;padding:16px 18px;border-radius:22px"><div class="col" style="flex:1;gap:4px"><div class="row b" style="gap:8px;font-size:17px"><span class="dot ${S.on?'on':''}"></span>${S.on?'Disponible':'Hors ligne'}</div><div class="xs mut">${S.on?`Demandes à moins de ${P.k.zone}\u00a0km · vous êtes ${geo(kPos())}`:'Passez en ligne pour voir les demandes.'}</div></div><button class="switch" role="switch" aria-checked="${S.on}" aria-label="Disponible" data-a="online"><i></i></button></div>
+  ${miss.length?`<button class="row warnrow" data-a="aprof">${ic('doc',20)}<span class="col" style="flex:1;gap:2px;text-align:left"><b class="small">${miss.length>1?miss.length+' documents à fournir':miss[0].n+' à fournir'}</b><span class="xs">${miss.some(d=>d.id==='permis')?'Sans permis, pas de missions de transport avec un véhicule.':'Complétez votre profil pour recevoir toutes les demandes.'}</span></span>${ic('back',18)}</button>`:''}
+  ${S.on?`<div class="row sp"><h1 class="h2">Qui attend un Go&nbsp;?</h1><span class="small mut">${js.length} demande${js.length>1?'s':''}</span></div>
+  ${mapBox(true)}
+  ${js.map((j,i)=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span><b class="jn">${i+1}</b>${j.km} · ${geo(j.p)} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}
+  ${js.length?'':`<p class="mut" style="margin:0">Aucune demande dans votre zone pour l\u2019instant. Élargissez-la depuis votre profil.</p>`}`:''}
   <div class="card row sp" style="border-radius:20px"><span class="col" style="gap:2px"><span class="xs mut">Gagné cette semaine</span><span class="num" style="font-size:24px;font-weight:800">${eur(Math.round(P.earned*100)/100)}</span></span><span class="col" style="gap:2px;align-items:flex-end"><span class="xs mut">Missions</span><span class="num" style="font-size:24px;font-weight:800">${P.count}</span></span></div>
-  <p class="demo">Démo : les demandeurs sont joués par une IA, les gains sont fictifs.</p>
-</div>`;
+  <p class="demo">Démo : les demandeurs sont joués par une IA, les lieux et les gains sont simulés.</p>
+</div>`};
 
 const vJob=()=>{const j=S.job;return `<div class="scr">
   <div class="row"><button class="round" data-a="feed" aria-label="Retour">${ic('back',20)}</button><span class="small mut">${j.km} · ${j.ago}</span></div>
@@ -363,23 +461,41 @@ const vJob=()=>{const j=S.job;return `<div class="scr">
     <span class="lbl">Vous arrivez</span><div class="chips">${['Dans 30 min','Dans 1 h','Plus tard'].map(v=>`<button class="chip" data-a="eta" data-v="${v}" aria-pressed="${S.eta===v}">${v}</button>`).join('')}</div></div>`}
 </div><div class="foot">${S.screen==='job'?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn2" data-a="askq">${ic('chat',18)}${S.qa.length?'Autre question':'Une question'}</button><button class="btn btnacc gobtn" data-a="take">Go, je m\u2019en occupe</button></div>`:`<button class="btn btnacc gobtn" data-a="send">Dire Go pour ${eur(S.price)}</button>`}</div>`};
 
-const vSent=()=>`<div class="scr" style="justify-content:center;gap:22px">
-  ${S.screen==='sent'?`<div class="col" style="gap:14px;text-align:center;align-items:center"><h1 class="h1" style="font-size:28px">Proposition envoyée</h1><p class="mut" style="margin:0">Le demandeur confirme d\u2019un geste. Vous êtes prévenu tout de suite.</p></div><div class="loader"><i></i></div>`
-  :S.screen==='go'?`<span class="pill p-ok in">${ic('check',14,'currentColor',2.4)}Confirmé&nbsp;: ${eur(S.price)} bloqués pour vous</span><h1 class="h1" style="font-size:28px">En route${R.min?' · '+R.min+'\u00a0min':''}</h1>${window.L?'<div class="realmap" id="mapslot"></div>':''}<div class="quote small">« ${esc(S.job.text)} »</div>
-    <div class="col" style="gap:8px"><label for="code" class="small b">En arrivant, saisissez le code du demandeur</label><input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="4 chiffres (4827 dans la démo)" value="${esc(S.code)}" style="height:56px;letter-spacing:2px"></div>
-    <button class="btn" id="startb" data-a="start" ${S.code.length===4?'':'disabled'}>Démarrer</button><div class="row sp"><button class="quiet" style="color:var(--mut)" data-a="sheet" data-v="noshow">Personne sur place\u00a0?</button><button class="quiet dg" data-a="sheet" data-v="acancel">Annuler la mission</button></div>`
-  :`<span class="pill p-acc">En cours</span><h1 class="h1" style="font-size:28px">Mission démarrée</h1><p class="mut" style="margin:0">Quand c\u2019est fini, dites-le&nbsp;: le demandeur valide et vous êtes payé.</p><button class="btn btnacc" data-a="finish">C\u2019est terminé</button>`}
+const vSent=()=>{const j=S.job,c=catOf(j?.text);
+  if(S.screen==='sent')return `<div class="scr" style="justify-content:center;gap:22px"><div class="col" style="gap:14px;text-align:center;align-items:center"><h1 class="h1" style="font-size:28px">Proposition envoyée</h1><p class="mut" style="margin:0">Le demandeur confirme d’un geste. Vous êtes prévenu tout de suite.</p></div><div class="loader"><i></i></div></div>`;
+  if(S.screen==='go')return `<div class="scr">
+  <span class="pill p-ok in">${ic('check',14,'currentColor',2.4)}Confirmé&nbsp;: ${eur(S.price)} bloqués pour vous</span>
+  <h1 class="h1" style="font-size:28px" id="eta">${S.arrived?'Vous êtes arrivé':R.pts?'En route · '+Math.max(1,Math.ceil(R.min*(1-R.prog)))+' min':'Calcul du trajet…'}</h1>
+  ${mapBox(false)}
+  ${!S.arrived&&R.pts?tripBar(kPos(),K):''}
+  <div class="quote small">« ${esc(j.text)} »<div class="xs mut" style="margin-top:6px">${ic('pin',13,'currentColor',2)} ${geo(G.jobs[j.id]||G.home)}</div></div>
+  ${S.arrived?`<div class="col in" style="gap:8px"><label for="code" class="small b">Saisissez le code du demandeur</label><input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="4 chiffres (4827 dans la démo)" value="${esc(S.code)}" style="height:56px;letter-spacing:2px"></div>
+  <button class="btn" id="startb" data-a="start" ${S.code.length===4?'':'disabled'}>Démarrer</button>`:''}
+  <div class="row sp">${S.arrived?`<button class="quiet" style="color:var(--mut)" data-a="sheet" data-v="noshow">Personne sur place ?</button>`:'<span></span>'}<button class="quiet dg" data-a="sheet" data-v="acancel">Annuler la mission</button></div>
 </div>`;
+  return `<div class="scr">
+  <span class="pill p-acc">${S.wp>=1?'Terminé':'En cours'}</span>
+  <h1 class="h1" style="font-size:28px">${S.wp>=1?'Mission terminée':c.vA}</h1>
+  ${workScene(c,S.wp,S.logs)}
+  <p class="mut" style="margin:0">Quand c’est fini, dites-le&nbsp;: le demandeur valide et vous êtes payé.</p>
+</div><div class="foot"><button class="btn btnacc gobtn${S.wp>=1?' ready':''}" data-a="finish">C’est terminé</button></div>`};
 
 /* ---------- sheets: cancellation rules ---------- */
 const FEE_TRIP=5;
-const freeCancel=()=>S.reason==='late'||(window.L&&R.pts?R.prog<.25:Date.now()-S.t0<8000);
+const freeCancel=()=>S.reason==='late'||S.stage===0&&R.prog<.25;
 const vSheet=()=>{const t=S.sheet;
   if(t==='policy')return `<h2 class="h2">Conditions d’annulation</h2><ul class="ul"><li>Avant de confirmer un aidant&nbsp;: gratuit.</li><li>Après confirmation, tant que l’aidant n’est pas parti&nbsp;: gratuit.</li><li>Une fois l’aidant en route&nbsp;: ${eur(FEE_TRIP)} lui sont versés pour le déplacement, le reste vous est remboursé.</li><li>Aidant en retard de plus de 15 min&nbsp;: gratuit.</li><li>Si l’aidant annule&nbsp;: vous êtes remboursé en entier.</li></ul><button class="btn" data-a="closesheet">J’ai compris</button>`;
   if(t==='cancel'){const free=freeCancel(),tot=price()+FEE,back=free?tot:tot-FEE_TRIP;return `<h2 class="h2">Annuler votre demande&nbsp;?</h2><span class="lbl">Pourquoi&nbsp;?</span><div class="chips">${[['plus','Je n’en ai plus besoin'],['autre','J’ai trouvé une autre solution'],['late',K.first+' est en retard']].map(r=>`<button class="chip" data-a="reason" data-v="${r[0]}" aria-pressed="${S.reason===r[0]}">${r[1]}</button>`).join('')}</div>
     <div class="sumr"><div class="line"><span>Vous êtes remboursé</span><b>${eur(back)}</b></div>${free?'':`<div class="line mut"><span>Frais de déplacement pour ${K.first}</span><span>${eur(FEE_TRIP)}</span></div>`}<span class="xs mut">${free?(S.reason==='late'?'L’aidant est en retard : l’annulation est gratuite.':K.first+' vient de partir : l’annulation est encore gratuite.'):K.first+' est déjà en route : il reçoit '+eur(FEE_TRIP)+' pour son déplacement.'}</span></div>
     <button class="btndg" data-a="docancel">Annuler la demande</button><button class="btn2" data-a="closesheet">Garder ma demande</button>`}
   if(t==='acancel'){const z=(P.k.noCancel||0)>=30;return `<h2 class="h2">Annuler cette mission&nbsp;?</h2><p class="mut" style="margin:0">Le demandeur est remboursé en entier et la demande repart dans le fil des autres aidants.</p><div class="sumr"><div class="line"><span>Série sans annulation</span><b>${P.k.noCancel} → 0</b></div>${z?'<span class="xs mut">Vous perdez le badge Zéro annulation. L’annulation apparaît aussi sur votre profil.</span>':'<span class="xs mut">L’annulation apparaît sur votre profil.</span>'}</div><button class="btndg" data-a="doacancel">Annuler quand même</button><button class="btn2" data-a="closesheet">Continuer la mission</button>`}
+  if(t==='doc'){const d=DOCS.find(x=>x.id===S.doc),st=dState(d),x=P.k.docs[d.id]||{};return `<div class="row" style="gap:12px"><span class="dic big">${ic(d.ic,24)}</span><span class="col" style="flex:1;gap:4px"><h2 class="h2" style="font-size:22px">${d.n}</h2><span class="dst ${st.c}" style="align-self:flex-start">${st.c==='wait'?'<i class="spin"></i>':''}${st.t}</span></span></div>
+    <p class="mut" style="margin:0">${d.why}</p>
+    ${st.c==='wait'?`<div class="loader"><i></i></div><p class="small mut" style="margin:0">Nous vérifions votre document. Vous pouvez fermer cette fenêtre.</p>`
+    :d.kind==='siret'?`<label class="lbl" for="siret">Votre numéro SIRET (14 chiffres)</label><input id="siret" type="text" inputmode="numeric" autocomplete="off" placeholder="123 456 789 00012" value="${esc(S.dval)}"><span class="xs ${S.derr?'dgt':'mut'}" id="derr">${S.derr||'Il figure sur votre avis de situation Insee.'}</span><button class="btn" data-a="dcheck">Vérifier mon SIRET</button><button class="quiet" style="align-self:flex-start" data-a="dfill">Utiliser un numéro d’exemple</button>`
+    :d.kind==='iban'?`<label class="lbl" for="iban">IBAN</label><input id="iban" type="text" autocomplete="off" autocapitalize="characters" placeholder="FR76 …" value="${esc(S.dval)}"><span class="xs ${S.derr?'dgt':'mut'}" id="derr">${S.derr||'Démo : n’entrez pas votre vrai IBAN, utilisez l’exemple.'}</span><button class="btn" data-a="dcheck">Enregistrer</button><button class="quiet" style="align-self:flex-start" data-a="dfill">Utiliser un IBAN d’exemple</button>`
+    :`<div class="dgrid"><button class="dpick" data-a="dsend" data-v="cam">${ic('camera',26)}<b class="small">${d.kind==='photo'?'Prendre le selfie':'Prendre en photo'}</b></button>${d.kind==='photo'?'':`<button class="dpick" data-a="dsend" data-v="file">${ic('doc',26)}<b class="small">Choisir un fichier</b></button>`}</div><span class="xs mut">${st.c==='ok'?'Vous pouvez le remplacer à tout moment.':'Démo : rien n’est réellement envoyé.'}</span>`}
+    <button class="btn2" data-a="closesheet">Fermer</button>`}
   if(t==='noshow')return `<h2 class="h2">Personne sur place&nbsp;?</h2><ul class="ul"><li>Appelez le demandeur depuis l’appli, le numéro reste masqué.</li><li>Attendez 10 minutes sur place.</li><li>Toujours personne&nbsp;: signalez l’absence. La demande est annulée sans pénalité pour vous et vous recevez ${eur(FEE_TRIP)} pour le déplacement.</li></ul><button class="btn" data-a="donoshow">Signaler l’absence</button><button class="btn2" data-a="closesheet">Je patiente encore</button>`;
   return ''};
 
@@ -396,7 +512,8 @@ const vMe=()=>{const m=P.me;return `<div class="scr">
 </div>`};
 const vKProf=()=>{const h=HELP[S.view]||HELP.karim,k=h.st(),own=got(k),sk=h.sk();return `<div class="scr">
   <div class="row sp">${back('wait')}<span class="small mut">Profil de l’aidant</span><span style="width:44px"></span></div>
-  <div class="col" style="align-items:center;gap:8px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${h.av}</span><h1 class="h2">${h.name}</h1><span class="row xs b" style="gap:4px;color:var(--ok)">${ic('shield',16,'currentColor',2)}Identité vérifiée · depuis ${h.since}</span></div>
+  <div class="col" style="align-items:center;gap:8px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px;${avS(h)}">${h.av}</span><h1 class="h2">${h.name}</h1><span class="xs mut">Membre depuis ${h.since} · à ${kmTxt(dist(G.nb[h.id].p,G.home)*1.3)}, ${MOVE[h.mv].n}</span></div>
+  <div class="chips" style="justify-content:center">${h.docs().filter(d=>VERIF[d]).map(d=>`<span class="vchip">${ic('shield',14,'currentColor',2)}${VERIF[d]}</span>`).join('')}</div>
   <div class="stat3"><div><span class="num">${h.rate} ★</span><span class="xs mut">note moyenne</span></div><div><span class="num">${k.total}</span><span class="xs mut">coups de main</span></div><div><span class="num">${own.length}</span><span class="xs mut">badges</span></div></div>
   <p style="margin:0;font-size:16px">${esc(h.bio())}</p>
   <div class="col"><span class="lbl">Ce qu’il propose</span><div class="chips">${Object.keys(SKN).filter(x=>sk[x]).map(x=>`<span class="chip" style="min-height:34px;font-size:13px">${SKN[x]}</span>`).join('')}</div></div>
@@ -404,70 +521,198 @@ const vKProf=()=>{const h=HELP[S.view]||HELP.karim,k=h.st(),own=got(k),sk=h.sk()
   <div class="col"><span class="lbl">Derniers avis</span>${h.rev.map(r=>`<div class="card col" style="gap:6px;padding:14px"><div class="row sp xs"><b>${r[0]}</b><span style="color:var(--ink)">${'★'.repeat(r[2])}</span></div><span class="small">${r[1]}</span></div>`).join('')}</div>
   <p class="demo">Démo : profils et avis fictifs.</p>
 </div><div class="foot"><button class="btn" data-a="pickgo" data-v="${h.id}">Choisir ${h.first}</button></div>`};
-const vAProf=()=>{const k=P.k,next=BADGES.filter(b=>(k[b.key]||0)<b.need).sort((x,y)=>(k[y.key]||0)/y.need-(k[x.key]||0)/x.need)[0];return `<div class="scr">
+/* ---------- profil aidant : documents et infos ---------- */
+const DOCS=[
+ {id:'id',n:'Pièce d’identité',ic:'idcard',req:()=>true,kind:'file',why:'Carte d’identité, passeport ou titre de séjour, recto et verso. Les demandeurs voient seulement « Identité vérifiée ».'},
+ {id:'selfie',n:'Selfie de vérification',ic:'face',req:()=>true,kind:'photo',why:'Une photo prise en direct, comparée à votre pièce d’identité. Elle devient aussi votre photo de profil.'},
+ {id:'siret',n:'Numéro SIRET',ic:'doc',req:()=>true,kind:'siret',why:'Vous êtes payé comme auto-entrepreneur. Pas encore de SIRET ? La création est gratuite sur le site de l’Urssaf.'},
+ {id:'iban',n:'RIB pour vos virements',ic:'bank',req:()=>true,kind:'iban',why:'Vos gains validés sont versés chaque lundi sur ce compte.'},
+ {id:'rc',n:'Assurance responsabilité civile',ic:'shield',req:()=>true,kind:'file',why:'L’attestation de votre assurance. Elle couvre un dégât accidentel chez le demandeur.'},
+ {id:'permis',n:'Permis de conduire',ic:'car',req:k=>!!k.skills.transport&&['voiture','utilitaire'].includes(k.move),kind:'file',why:'Demandé pour les missions de transport avec un véhicule.'},
+ {id:'casier',n:'Extrait de casier judiciaire',ic:'doc',req:()=>false,rec:k=>!!(k.skills.animaux||k.skills.menage),kind:'file',why:'Le bulletin n°3, gratuit, se demande en ligne en quelques minutes. Il rassure les demandeurs qui vous ouvrent leur porte.'},
+ {id:'domicile',n:'Justificatif de domicile',ic:'home',req:()=>false,kind:'file',why:'Facultatif. Il confirme votre zone d’intervention.'}];
+const dState=d=>{const x=P.k.docs[d.id]||{s:'todo'},need=d.req(P.k),rec=d.rec&&d.rec(P.k);
+  if(x.s==='ok')return {c:'ok',t:'Validé',sub:x.v||x.d||'Vérifié'};
+  if(x.s==='wait')return {c:'wait',t:'En vérification',sub:'Réponse en quelques minutes'};
+  if(x.s==='soon')return {c:'soon',t:'À renouveler',sub:x.d||''};
+  return need?{c:'todo',t:'À fournir',sub:'Obligatoire'}:rec?{c:'opt',t:'Recommandé',sub:'Pour vos compétences actuelles'}:{c:'opt',t:'Facultatif',sub:''}};
+const counted=()=>DOCS.filter(d=>d.req(P.k)||(d.rec&&d.rec(P.k)));
+const pct=()=>{const c=counted();return Math.round(c.filter(d=>['ok','soon'].includes(P.k.docs[d.id]?.s)).length/c.length*100)};
+const DAYS=[['lun','L'],['mar','M'],['mer','M'],['jeu','J'],['ven','V'],['sam','S'],['dim','D']],SLOTS=[['matin','Matin'],['aprem','Après-midi'],['soir','Soir'],['we','Week-end']];
+const vAProf=()=>{const k=P.k,next=BADGES.filter(b=>(k[b.key]||0)<b.need).sort((x,y)=>(k[y.key]||0)/y.need-(k[x.key]||0)/x.need)[0],pc=pct(),miss=missing();return `<div class="scr">
   <div class="row sp">${back('feed')}<span class="small mut">Mon profil aidant</span><span style="width:44px"></span></div>
   <div class="col" style="align-items:center;gap:8px;text-align:center"><span class="av" style="width:84px;height:84px;font-size:28px">${K.av}</span><h1 class="h2">${K.name}</h1><span class="xs mut">★ ${K.rate} · ${k.total} missions · ${got(k).length} badges</span></div>
-  ${next?`<div class="card row" style="gap:14px"><span class="medal off" style="width:48px;height:48px">${ic(next.ic,22,'currentColor',1.8)}</span><span class="col" style="flex:1;gap:6px"><b class="small">Prochain badge : ${next.n}</b><span class="pbar" style="width:100%"><i style="width:${Math.round((k[next.key]||0)/next.need*100)}%"></i></span><span class="xs mut">Encore ${next.need-(k[next.key]||0)} pour l\u2019obtenir</span></span></div>`:''}
-  <div class="col"><span class="lbl">Mes badges</span><div class="badges">${BADGES.map(b=>medal(b,k)).join('')}</div></div>
-  <div class="col" style="gap:8px"><label class="lbl" for="bio">Ma présentation</label><textarea id="bio" rows="3" class="bio">${esc(k.bio)}</textarea></div>
+  <div class="card col" style="gap:10px"><div class="row sp"><b class="small">Profil complet à ${pc} %</b><span class="pill ${miss.length?'p-warn':'p-ok'}" style="align-self:auto">${miss.length?miss.length+' à fournir':'Vérifié'}</span></div><span class="pbar" style="width:100%;height:6px"><i style="width:${pc}%"></i></span><span class="xs mut">${miss.length?'Il manque '+miss.map(d=>d.n.toLowerCase()).join(', ')+'.':'Tous vos documents obligatoires sont validés.'}</span></div>
+  <div class="col" style="gap:8px"><span class="lbl">Mes documents</span><div class="box col" style="gap:0;padding:0">${DOCS.map(d=>{const st=dState(d);return `<button class="prow drow" data-a="doc" data-v="${d.id}"><span class="dic">${ic(d.ic,20)}</span><span class="col" style="flex:1;gap:2px;text-align:left"><span class="small b">${d.n}</span>${st.sub?`<span class="xs mut">${esc(st.sub)}</span>`:''}</span><span class="dst ${st.c}">${st.c==='wait'?'<i class="spin"></i>':''}${st.t}</span></button>`}).join('')}</div><span class="xs mut">${ic('lock',13,'currentColor',2)} Vos documents ne sont jamais montrés aux demandeurs. Ils voient seulement les vérifications.</span></div>
+  <div class="col" style="gap:8px"><span class="lbl">Où et comment je me déplace</span><div class="chips">${[2,5,10].map(z=>`<button class="chip" data-a="zone" data-v="${z}" aria-pressed="${k.zone===z}">${z} km autour de moi</button>`).join('')}</div><div class="chips">${Object.keys(MOVE).map(m=>`<button class="chip" data-a="move" data-v="${m}" aria-pressed="${k.move===m}">${ic(MOVE[m].ic,16,'currentColor',2)}${MOVE[m].n.replace(/^(à |en )/,'').replace(/^./,c=>c.toUpperCase())}</button>`).join('')}</div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Mes disponibilités</span><div class="days">${DAYS.map(([d,l])=>`<button class="day" data-a="day" data-v="${d}" aria-pressed="${k.days.includes(d)}" aria-label="${d}">${l}</button>`).join('')}</div><div class="chips">${SLOTS.map(([v,l])=>`<button class="chip" data-a="slot" data-v="${v}" aria-pressed="${k.slots.includes(v)}">${l}</button>`).join('')}</div></div>
   <div class="col"><span class="lbl">Ce que je fais</span><div class="chips">${Object.keys(SKN).map(x=>`<button class="chip" data-a="skill" data-v="${x}" aria-pressed="${!!k.skills[x]}">${SKN[x]}</button>`).join('')}</div></div>
-  <p class="demo">Les badges ne comptent que les missions validées et bien notées.</p>
+  <div class="col" style="gap:8px"><label class="lbl" for="bio">Ma présentation</label><textarea id="bio" rows="3" class="bio">${esc(k.bio)}</textarea></div>
+  ${next?`<div class="card row" style="gap:14px"><span class="medal off" style="width:48px;height:48px">${ic(next.ic,22,'currentColor',1.8)}</span><span class="col" style="flex:1;gap:6px"><b class="small">Prochain badge : ${next.n}</b><span class="pbar" style="width:100%"><i style="width:${Math.round((k[next.key]||0)/next.need*100)}%"></i></span><span class="xs mut">Encore ${next.need-(k[next.key]||0)} pour l’obtenir</span></span></div>`:''}
+  <div class="col"><span class="lbl">Mes badges</span><div class="badges">${BADGES.map(b=>medal(b,k)).join('')}</div></div>
+  <div class="col" style="gap:8px"><span class="lbl">Paiements</span><div class="box col" style="gap:0;padding:0"><div class="prow">${ic('euro',20)}<span style="flex:1">Virement chaque lundi</span><span class="xs mut">${k.docs.iban?.s==='ok'?esc(k.docs.iban.v):'RIB à fournir'}</span></div><div class="prow">${ic('phone',20)}<span style="flex:1">06 •• •• •• 12</span><span class="xs mut">Masqué aux demandeurs</span></div><div class="prow">${ic('doc',20)}<span style="flex:1">Récapitulatif annuel des revenus</span><span class="xs mut">Envoyé en janvier</span></div></div></div>
+  <p class="demo">Démo : aucun document n’est envoyé, la vérification est simulée.</p>
 </div>`};
 
-/* ---------- real map (OpenStreetMap via Leaflet, route via OSRM) ---------- */
-const HOME=[48.6441,1.8312],FROM=[48.6522,1.8186];
-const R={pts:null,cum:null,len:0,dur:0,min:0,prog:0,loading:null};
-const kIcon=()=>window.L?L.divIcon({className:'',html:'<div class="kpin">'+K.av+'</div>',iconSize:[38,38],iconAnchor:[19,19]}):null;
-let mapHost=null,map=null,kM=null,line=null,tileL=null,tileD=null;
+/* ---------- simulation géographique : Rambouillet ---------- */
+/* Les aidants se déplacent au hasard dans la ville ; chaque demande part d'une adresse tirée au hasard.
+   Version GitHub : vraie carte OpenStreetMap, trajets OSRM, noms de rues Nominatim. Version Claude : plan dessiné. */
+const BOX={s:48.637,n:48.657,w:1.822,e:1.850},CEN=[48.6444,1.8305],ACC=14;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const randPt=()=>[rnd(BOX.s,BOX.n),rnd(BOX.w,BOX.e)];
+const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
+const kmTxt=m=>m<1000?Math.max(50,Math.round(m/50)*50)+' m':(m/1000).toFixed(1).replace('.',',')+' km';
+const DIRS=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'];
+const zoneOf=p=>{if(dist(CEN,p)<550)return 'Centre-ville';const a=Math.atan2((p[1]-CEN[1])*Math.cos(CEN[0]*Math.PI/180),p[0]-CEN[0]);return 'Quartier '+DIRS[(Math.round(a/(Math.PI/4))+8)%8]};
+const LBL={},lq=[];let lBusy=false;
+const lkey=p=>p[0].toFixed(4)+','+p[1].toFixed(4);
+const place=p=>LBL[lkey(p)]||zoneOf(p);
+const geo=p=>`<span data-geo="${lkey(p)}">${esc(place(p))}</span>`;
+function nameIt(p){if(!window.L||!p)return;const k=lkey(p);if(LBL[k]||lq.some(q=>lkey(q)===k))return;lq.push(p);pump()}
+function pump(){if(lBusy||!lq.length)return;lBusy=true;const p=lq.shift(),k=lkey(p);
+  fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=fr&lat=${p[0].toFixed(5)}&lon=${p[1].toFixed(5)}`)
+    .then(r=>r.json()).then(j=>{const a=j.address||{},n=a.road||a.pedestrian||a.square||a.footway||a.neighbourhood||a.suburb;if(n){LBL[k]=n.charAt(0).toUpperCase()+n.slice(1);document.querySelectorAll(`[data-geo="${k}"]`).forEach(e=>e.textContent=LBL[k])}})
+    .catch(e=>console.warn('[okgo] rue',e)).finally(()=>setTimeout(()=>{lBusy=false;pump()},1100))}
+const G={home:randPt(),nb:{},jobs:{}};
+Object.keys(HELP).forEach(id=>{G.nb[id]={p:randPt(),t:randPt(),pause:0}});
+const kPos=()=>G.nb.karim.p;
+function shuffleJobs(){FEED.forEach(j=>{G.jobs[j.id]=randPt()})}
+shuffleJobs();
+const etaMin=(h,m)=>Math.max(4,Math.round(3+m/MOVE[h.mv].v/60));
+const near=(p,km)=>Object.keys(HELP).filter(id=>dist(G.nb[id].p,p)<km*1000).length;
+
+/* déplacement libre des aidants (accéléré pour la démo) */
+setInterval(()=>{
+  const busy=S.screen==='track'&&S.chosen?S.chosen.h:null;
+  for(const id in G.nb){
+    if(id===busy||(id==='karim'&&P.mode==='aidant'))continue;
+    const n=G.nb[id];if(n.pause>0){n.pause--;continue}
+    const step=MOVE[HELP[id].mv].v*ACC*.3,d=dist(n.p,n.t);
+    if(d<=step){n.p=n.t.slice();n.t=randPt();if(Math.random()<.5)n.pause=8+(Math.random()*20|0)}
+    else n.p=[n.p[0]+(n.t[0]-n.p[0])*step/d,n.p[1]+(n.t[1]-n.p[1])*step/d];
+    if(nbM[id])nbM[id].setLatLng(n.p);
+    const g=document.getElementById('nb-'+id);if(g)g.style.transform=svgT(n.p);
+  }
+},300);
+
+/* ---------- carte : Leaflet si disponible, sinon plan dessiné ---------- */
+const R={pts:null,cum:null,len:0,dur:0,min:0,prog:0,key:'',loading:null};
+const VW=360,VH=240,prj=p=>[(p[1]-BOX.w)/(BOX.e-BOX.w)*VW,(BOX.n-p[0])/(BOX.n-BOX.s)*VH],svgT=p=>{const[x,y]=prj(p);return `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
+const dI=(cls,html,sz=34)=>L.divIcon({className:'mv',html:`<div class="${cls}">${html||''}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+let mapHost=null,map=null,ov=null,kM=null,tileL=null,nbM={},sceneKey='';
+const kIcon=()=>window.L?dI('kpin',K.av,38):null;
 function ensureMap(){
   if(!window.L)return null;
   if(!mapHost){
     mapHost=document.createElement('div');mapHost.className='realmap';
-    map=L.map(mapHost,{zoomControl:false,attributionControl:true}).setView(HOME,15);
-    tileL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19});tileD=tileL;
-    L.marker(HOME,{icon:L.divIcon({className:'',html:'<div class="hpin"></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
-    kM=L.marker(FROM,{icon:kIcon()}).addTo(map);
+    map=L.map(mapHost,{zoomControl:false,attributionControl:true}).setView(CEN,14);
+    tileL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
+    ov=L.layerGroup().addTo(map);
   }
-  if(!map.hasLayer(tileL))tileL.addTo(map);
   return mapHost;
 }
+const mapBox=(mini,cap)=>`<div class="mapwrap">${cap?`<div class="mapcap">${cap}</div>`:''}<div class="realmap${mini?' mapsm':''}" id="mapslot">${window.L?'':svgMap()}</div></div>`;
+/* ce que la carte montre selon l'écran */
+function sceneData(){
+  const s=S.screen;
+  if(s==='wait')return {home:G.home,nb:true};
+  if(s==='track')return {home:G.home,route:true,arr:S.stage>=1};
+  if(s==='feed')return {me:true,jobs:true};
+  if(s==='go')return {dest:G.jobs[S.job?.id]||G.home,route:true,arr:S.arrived};
+  return {};
+}
+function svgMap(){
+  const d=sceneData(),end=d.home||d.dest;let o='',vb=[-24,-18,VW+48,VH+36];
+  if(d.route&&R.pts){const q=R.pts.map(prj).concat(end?[prj(end)]:[]),xs=q.map(v=>v[0]),ys=q.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=Math.max((x1-x0)*1.5,(y1-y0)*1.5*1.4,110),H=W/1.4;vb=[(x0+x1)/2-W/2,(y0+y1)/2-H/2,W,H]}
+  const z=Math.min(1.1,vb[2]/VW),c=(r,cls='')=>`<circle r="${(r*z).toFixed(1)}"${cls?` class="${cls}"`:''}/>`,t=(s,y=4.5)=>`<text y="${(y*z).toFixed(1)}" text-anchor="middle" style="font-size:${(10*z).toFixed(1)}px">${s}</text>`;
+  if(d.nb)for(const id in HELP){const h=HELP[id],of=S.offers.find(x=>x.h===id),sel=S.pick===id;o+=`<g id="nb-${id}" class="nbd${of?' on':''}${sel?' sel':''}" style="transform:${svgT(G.nb[id].p)}">${c(of?14:7)}${of?t(h.av):''}</g>`}
+  if(d.jobs)jobs().forEach((j,i)=>{o+=`<g class="jd" style="transform:${svgT(j.p)}">${c(9)}${t(i+1,4)}</g>`});
+  if(d.me)o+=`<g class="kd" style="transform:${svgT(kPos())}">${c(15)}${t(K.av)}</g>`;
+  if(d.route&&R.pts)o+=`<polyline class="rt" points="${R.pts.map(p=>prj(p).map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`;
+  if(end)o+=`<g class="hd${d.arr?' arr':''}" style="transform:${svgT(end)}">${c(12,'rp')}${c(10)}</g>`;
+  if(d.route&&R.pts)o+=`<g id="kdot" class="kd" style="transform:${svgT(at(R.prog))}">${c(15)}${t(K.av)}</g>`;
+  return `<svg id="svgmap" viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${BASE}${o}</svg>`;
+}
+const BASE=`<rect x="-300" y="-300" width="960" height="840" class="mb"/><path class="pk" d="M-300 60 C -40 40 10 120 -10 300 L -300 300Z"/><ellipse class="wt" cx="-6" cy="150" rx="26" ry="11"/><path class="pk" d="M300 -40 C 330 10 420 20 460 -40Z"/>
+<path class="rd w" d="M-200 128 C 60 116 150 140 220 118 S 380 96 560 108"/><path class="rd w" d="M176 -200 C 168 20 182 140 172 300 S 160 420 170 560"/><path class="rd" d="M-200 40 C 40 52 120 30 230 46 S 420 70 560 60"/><path class="rd" d="M-200 200 C 80 190 180 214 300 196 S 440 184 560 190"/><path class="rd" d="M70 -200 C 80 40 64 150 92 300"/><path class="rd" d="M282 -200 C 270 60 292 160 268 300"/><path class="rd s" d="M-60 90 L 420 160"/><path class="rd s" d="M120 -40 L 240 300"/><path class="rl" d="M-200 -30 L 560 300"/>`;
+function scene(){
+  if(!map)return;
+  const d=sceneData(),key=S.screen+'|'+S.req+'|'+(S.job?.id||'')+'|'+(d.arr?1:0)+'|'+(R.pts?R.key:'');
+  ov.clearLayers();nbM={};let fitPts=null;
+  if(d.nb){for(const id in HELP){const h=HELP[id],of=S.offers.find(x=>x.h===id),sel=S.pick===id;nbM[id]=L.marker(G.nb[id].p,{icon:of?dI('npin on'+(sel?' sel':''),h.av,34):dI('npin','',14),zIndexOffset:of?400:0,keyboard:false}).addTo(ov)}fitPts=[[BOX.s,BOX.w],[BOX.n,BOX.e]]}
+  if(d.jobs){jobs().forEach((j,i)=>{const p=j.id==='mine'?G.home:G.jobs[j.id];if(p)L.marker(p,{icon:dI('jpin',i+1,26),keyboard:false}).addTo(ov)});fitPts=[[BOX.s,BOX.w],[BOX.n,BOX.e]]}
+  if(d.me)L.marker(kPos(),{icon:kIcon(),zIndexOffset:500,keyboard:false}).addTo(ov);
+  const end=d.home||d.dest;if(end)L.marker(end,{icon:dI('hpin'+(d.arr?' arr':''),'',28),keyboard:false}).addTo(ov);
+  if(d.route&&R.pts){L.polyline(R.pts,{color:'#13774a',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(ov);kM=L.marker(at(R.prog),{icon:kIcon(),zIndexOffset:600,keyboard:false}).addTo(ov);fitPts=R.pts}else kM=null;
+  if(key!==sceneKey&&fitPts){sceneKey=key;try{map.invalidateSize();map.fitBounds(fitPts,{padding:[30,30]})}catch(e){console.warn('[okgo] fit',e)}}
+}
 function mountMap(){
-  const slot=document.getElementById('mapslot');if(!slot)return;
-  const h=ensureMap();if(!h)return;
-  slot.replaceWith(h);
-  setTimeout(()=>{map.invalidateSize();if(line)map.fitBounds(line.getBounds(),{padding:[36,36]})},0);
+  const slot=document.getElementById('mapslot');if(!slot||!window.L)return;
+  const h=ensureMap();h.className='realmap'+(slot.classList.contains('mapsm')?' mapsm':'');slot.replaceWith(h);
+  scene();setTimeout(()=>{map.invalidateSize();if(sceneKey==='')scene()},0);
 }
-const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371000};
-function setRoute(pts,dur){
+
+/* ---------- trajets ---------- */
+function setRoute(pts,dur,mv,key){
   R.pts=pts;R.cum=[0];for(let i=1;i<pts.length;i++)R.cum.push(R.cum[i-1]+dist(pts[i-1],pts[i]));
-  R.len=R.cum[R.cum.length-1]||1;R.dur=dur||R.len/7;R.min=Math.max(1,Math.ceil(R.dur/60));
-  if(map){if(line)map.removeLayer(line);line=L.polyline(pts,{color:'#13774a',weight:5,opacity:.9,dashArray:'1 10',lineCap:'round'}).addTo(map);try{map.invalidateSize();map.fitBounds(line.getBounds(),{padding:[36,36]})}catch(e){console.warn('[helpnow] fit',e)}}
+  R.len=R.cum[R.cum.length-1]||1;R.key=key;
+  const v=MOVE[mv].v;R.min=Math.max(2,Math.ceil((['voiture','utilitaire'].includes(mv)&&dur?dur:R.len/v)/60));
 }
-function loadRoute(){
-  if(R.pts)return Promise.resolve();
-  if(R.loading)return R.loading;
-  ensureMap();
-  const url=`https://router.project-osrm.org/route/v1/driving/${FROM[1]},${FROM[0]};${HOME[1]},${HOME[0]}?overview=full&geometries=geojson`;
+function loadRoute(from,to,mv){
+  const key=lkey(from)+'>'+lkey(to);
+  if(R.key===key&&R.pts)return Promise.resolve();
+  if(R.loading&&R.loading.key===key)return R.loading;
+  R.pts=null;R.prog=0;
+  const fall=()=>{const mid=[from[0],to[1]],pts=[];[[from,mid],[mid,to]].forEach(([a,b],k)=>{for(let i=k?1:0;i<=12;i++)pts.push([a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12])});setRoute(pts,0,mv,key)};
+  if(!window.L){fall();return Promise.resolve()}
+  const url=`https://router.project-osrm.org/route/v1/driving/${from[1]},${from[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`;
   const get=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(url,{signal:c.signal}).then(r=>{clearTimeout(t);return r.json()}).then(j=>{if(!j.routes||!j.routes[0])throw new Error(j.code||'no route');return j.routes[0]})};
-  R.loading=get().catch(e=>{console.warn('[helpnow] route, retry',e);return wait(1200).then(get)})
-    .then(rt=>setRoute(rt.geometry.coordinates.map(c=>[c[1],c[0]]),rt.duration))
-    .catch(e=>{console.warn('[helpnow] route failed',e);const pts=[];for(let i=0;i<=20;i++)pts.push([FROM[0]+(HOME[0]-FROM[0])*i/20,FROM[1]+(HOME[1]-FROM[1])*i/20]);setRoute(pts,0)});
-  return R.loading;
+  const pr=get().catch(e=>{console.warn('[okgo] route, nouvel essai',e);return wait(1200).then(get)})
+    .then(rt=>setRoute(rt.geometry.coordinates.map(c=>[c[1],c[0]]),rt.duration,mv,key))
+    .catch(e=>{console.warn('[okgo] route impossible, trajet simplifié',e);fall()});
+  pr.key=key;R.loading=pr;return pr;
 }
-function at(p){const d=p*R.len;let i=1;while(i<R.cum.length-1&&R.cum[i]<d)i++;const a=R.pts[i-1],b=R.pts[i],seg=(R.cum[i]-R.cum[i-1])||1,t=Math.min(1,Math.max(0,(d-R.cum[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
-function track(){
-  loadRoute().then(()=>{
-    if(S.screen!=='track')return;
-    kM.setLatLng(at(R.prog));render();
-    const total=26000,step=250;
-    T.push(setInterval(()=>{
-      if(S.stage>0)return;
-      R.prog=Math.min(1,R.prog+step/total);kM.setLatLng(at(R.prog));
-      const left=Math.max(1,Math.ceil(R.min*(1-R.prog))),e=document.getElementById('eta');
-      if(e)e.textContent=K.first+' arrive dans '+left+'\u00a0min';
-      if(R.prog>=1){S.stage=1;render();T.push(setTimeout(()=>{S.stage=2;render()},4500))}
-    },step));
-  });
+function at(p){if(!R.pts)return CEN;const d=p*R.len;let i=1;while(i<R.cum.length-1&&R.cum[i]<d)i++;const a=R.pts[i-1],b=R.pts[i],seg=(R.cum[i]-R.cum[i-1])||1,t=Math.min(1,Math.max(0,(d-R.cum[i-1])/seg));return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+
+/* ---------- animations : trajet, arrivée, travail ---------- */
+const CAT={travaux:{ic:'tool',a:'a-screw',v:'s’occupe du montage',vA:'Montage en cours',min:75,log:['Outils sortis, pièces vérifiées','Montage en cours','Réglages et finitions','Rangement, emballages pliés']},
+ jardin:{ic:'leaf',a:'a-sway',v:'s’occupe du jardin',vA:'Jardin en cours',min:60,log:['Matériel installé','Tonte et taille','Ramassage des déchets verts','Tout est propre']},
+ noel:{ic:'tree',a:'a-twinkle',v:'installe la déco',vA:'Déco en cours',min:50,log:['Repérage des prises','Fixation des guirlandes','Test des lumières','Câbles rangés']},
+ transport:{ic:'truck',a:'a-drive',v:'s’occupe du transport',vA:'Transport en cours',min:30,log:['Sangles en place','Descente dans l’escalier','Chargement','Bien calé, c’est fait']},
+ colis:{ic:'box',a:'a-bounce',v:'s’occupe de votre course',vA:'Course en cours',min:25,log:['Arrivé au point de retrait','Colis récupéré','Sur le chemin du retour','Déposé chez vous']},
+ animaux:{ic:'paw',a:'a-paw',v:'promène votre compagnon',vA:'Balade en cours',min:45,log:['Départ de la balade','Petit tour au parc','Sur le retour','Eau fraîche et câlin']},
+ menage:{ic:'iron',a:'a-iron',v:'fait le ménage',vA:'Ménage en cours',min:90,log:['Produits sortis','Pièces principales','Cuisine et salle de bain','Dernier coup d’œil']}};
+const catOf=t=>CAT[classify(t||'')]||CAT.travaux;
+const C_LEN=377;
+const workScene=(c,wp,logs)=>`<div class="work"><div class="wbox"><svg class="wring" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" class="wbg"/><circle cx="70" cy="70" r="60" class="wfg" id="wfg" style="stroke-dashoffset:${(C_LEN*(1-wp)).toFixed(1)}"/></svg><span class="wic ${c.a}">${ic(c.ic,44,'currentColor',1.7)}</span>${c.a==='a-twinkle'?'<i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i><i class="tw t4"></i>':''}${c.a==='a-sway'?'<i class="lf l1"></i><i class="lf l2"></i>':''}</div>
+  <div class="col" style="gap:4px;align-items:center"><b class="num" style="font-size:22px" id="wtime">${Math.round(c.min*wp)} min</b><span class="xs mut">sur environ ${c.min} min · accéléré pour la démo</span></div></div>
+  <ol class="wlog" id="wlog">${c.log.slice(0,logs).map(l=>`<li>${l}</li>`).join('')}</ol>`;
+const tripBar=(from,who)=>`<div class="trip"><div class="row sp xs mut"><span>Départ · ${geo(from)}</span><span id="tripleft">${kmTxt(R.len*(1-R.prog))} restants</span></div>
+  <div class="tline"><span class="tfill" id="tfill" style="width:${R.prog*100}%"></span><span class="tdot" id="tdot" style="left:${R.prog*100}%"><span class="a-ride">${ic(MOVE[who.mv].ic,18,'currentColor',2)}</span></span><span class="tend">${ic('home',15,'currentColor',2)}</span></div>
+  <div class="row sp"><span class="xs mut">${who===K&&P.mode==='aidant'?'Vous venez':who.first+' vient'} ${MOVE[who.mv].n} · temps réel ${R.min} min</span><button class="quiet" style="min-height:32px;font-size:13px" data-a="skip">Passer le trajet</button></div></div>`;
+function tripDraw(fmt){
+  const p=at(R.prog);if(kM)kM.setLatLng(p);
+  const g=document.getElementById('kdot');if(g)g.style.transform=svgT(p);
+  const d=document.getElementById('tdot');if(d)d.style.left=(R.prog*100)+'%';
+  const f=document.getElementById('tfill');if(f)f.style.width=(R.prog*100)+'%';
+  const l=document.getElementById('tripleft');if(l)l.textContent=kmTxt(R.len*(1-R.prog))+' restants';
+  const e=document.getElementById('eta');if(e&&fmt)e.textContent=fmt(Math.max(1,Math.ceil(R.min*(1-R.prog))));
+}
+function runTrip(total,fmt,onArr){
+  const step=250;
+  T.push(setInterval(()=>{if(S.arrived)return;R.prog=Math.min(1,R.prog+step/total);tripDraw(fmt);if(R.prog>=1){S.arrived=true;onArr()}},step));
+}
+function runWork(c,total,onDone){
+  const step=250,marks=[0,.28,.58,.86];
+  T.push(setInterval(()=>{
+    if(S.wp>=1)return;
+    S.wp=Math.min(1,S.wp+step/total);
+    const f=document.getElementById('wfg');if(f)f.style.strokeDashoffset=(C_LEN*(1-S.wp)).toFixed(1);
+    const t=document.getElementById('wtime');if(t)t.textContent=Math.round(c.min*S.wp)+' min';
+    const n=marks.filter(m=>S.wp>=m).length;
+    if(n>S.logs){S.logs=n;const ol=document.getElementById('wlog');if(ol){const li=document.createElement('li');li.className='fresh';li.textContent=c.log[n-1];ol.appendChild(li)}}
+    if(S.wp>=1)onDone();
+  },step));
 }
 
 /* ---------- render & actions ---------- */
@@ -476,12 +721,29 @@ function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=re
 render.seen=new Set();
 function go(s){clearT();S.screen=s;render.keep=false;render();fx()}
 const bottom=()=>{const n=app.querySelector('.scr');if(n)n.scrollTop=n.scrollHeight};
+const trackFmt=m=>K.first+' arrive dans '+m+' min';
+function codeOk(){T.push(setTimeout(()=>{if(S.screen!=='track'||S.stage!==1)return;toast(K.first+' a saisi le code. C’est parti.');S.stage=2;S.wp=0;S.logs=0;render();fx()},4500))}
+function arrive(){G.nb[S.chosen.h].p=G.home.slice();S.stage=1;render();codeOk()}
 function fx(){
-  if(S.screen==='track'){if(window.L)track();else T.push(setInterval(()=>{if(S.stage<2){S.stage++;render()}else clearT()},3500))}
-  if(S.screen==='go'&&window.L)loadRoute().then(()=>{if(S.screen==='go')render()});
-  if(S.screen==='sent')T.push(setTimeout(()=>{S.code='';go('go')},2200));
+  if(S.screen==='track'&&S.chosen){
+    if(S.stage===0){S.arrived=false;const id=S.req;loadRoute(S.chosen.from,G.home,K.mv).then(()=>{if(S.screen!=='track'||id!==S.req)return;render();runTrip(24000,trackFmt,arrive)})}
+    else if(S.stage===1)codeOk();
+    else if(S.stage===2)runWork(catOf(S.need),15000,()=>{S.stage=3;render()});
+  }
+  if(S.screen==='go'&&S.job){const id=S.req,to=G.jobs[S.job.id]||G.home;loadRoute(kPos(),to,K.mv).then(()=>{if(S.screen!=='go'||id!==S.req)return;render();runTrip(18000,m=>'En route · '+m+' min',()=>{G.nb.karim.p=to.slice();render();setTimeout(()=>document.getElementById('code')?.focus(),50)})})}
+  if(S.screen==='work'&&S.job)runWork(catOf(S.job.text),13000,()=>{const b=app.querySelector('[data-a=finish]');if(b)b.classList.add('ready');const p=app.querySelector('.pill');if(p)p.textContent='Terminé'});
+  if(S.screen==='sent')T.push(setTimeout(()=>{S.code='';S.arrived=false;R.pts=null;R.key='';S.req++;go('go')},2200));
 }
-const addOffer=(h,prix,arr)=>{const o={h,prix:Math.max(10,Math.round(prix/5)*5),arrivee:String(arr).slice(0,40)};const i=S.offers.findIndex(x=>x.h===h);if(i>=0)S.offers[i]=o;else{if(h==='karim')S.offers.unshift(o);else S.offers.push(o)}if(!S.pick)S.pick=h};
+/* contrôles des numéros saisis (démo) */
+const luhn=n=>{let t=0;for(let i=0;i<n.length;i++){let d=+n[n.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
+const ibanOk=v=>{const x=v.replace(/\s/g,'').toUpperCase();if(!/^FR\d{2}[0-9A-Z]{23}$/.test(x))return false;const n=(x.slice(4)+x.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);return BigInt(n)%97n===1n};
+const exSiret=()=>{for(;;){const b=Array.from({length:13},()=>Math.random()*10|0).join('');for(let d=0;d<10;d++)if(luhn(b+d))return (b+d).replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/,'$1 $2 $3 $4')}};
+const exIban=()=>{const bban=Array.from({length:23},()=>Math.random()*10|0).join(''),n=BigInt((bban+'FR00').replace(/[A-Z]/g,c=>c.charCodeAt(0)-55)),k=String(98n-n%97n).padStart(2,'0');return ('FR'+k+bban).replace(/(.{4})/g,'$1 ').trim()};
+function docSent(id,v){P.k.docs[id]={s:'wait'};save();S.sheet='';S.dval='';S.derr='';render();
+  setTimeout(()=>{P.k.docs[id]={s:'ok',d:'Vérifié aujourd’hui',...(v?{v}:{})};save();if(['aprof','feed'].includes(S.screen)||S.sheet==='doc')render();toast(DOCS.find(d=>d.id===id).n+' : validé.')},3800)}
+const addOffer=(h,prix,arr)=>{const hp=HELP[h],from=G.nb[h].p.slice(),m=dist(from,G.home)*1.3,mins=etaMin(hp,m);nameIt(from);
+  const o={h,prix:Math.max(10,Math.round(prix/5)*5),from,m,arrivee:S.when==='asap'?'arrive dans '+mins+'\u00a0min':String(arr).slice(0,40)};
+  const i=S.offers.findIndex(x=>x.h===h);if(i>=0)S.offers[i]=o;else{if(h==='karim')S.offers.unshift(o);else S.offers.push(o)}if(!S.pick)S.pick=h};
 function applyAnswer(r){
   S.busy=false;
   S.thread.push({from:'aid',t:String(r.question||r.message||'').slice(0,400)});
@@ -490,12 +752,13 @@ function applyAnswer(r){
   else{addOffer('karim',+r.prix||rule(S.need).p,r.arrivee||etaFor());S.phase='offer'}
   if(S.screen==='wait'){render();if(S.phase==='question')document.getElementById('rep')?.focus()}
 }
+/* les autres voisins qui savent faire ce type de tâche répondent, les plus proches d'abord */
 function others(id){
   const base=rule(S.need).p,c=classify(S.need);
-  const plan=[['sophie',5200,base-5,S.when==='asap'?'dans 1 h':'à votre créneau'],['mehdi',9000,base+5,S.when==='asap'?'dans 20 min':'à votre créneau']];
-  plan.forEach(([h,ms,p,a])=>setTimeout(()=>{if(id!==S.req||S.phase==='refused'||S.screen!=='wait'&&S.screen!=='kprof')return;
-    if(h==='sophie'&&!['jardin','menage','colis','noel','animaux','travaux'].includes(c))return;
-    addOffer(h,p,a);if(S.screen==='wait')render();toast(HELP[h].first+' propose de s\u2019en occuper.')},ms));
+  const pool=Object.values(HELP).filter(h=>h.id!=='karim'&&h.sk()[c]).map(h=>({h,d:dist(G.nb[h.id].p,G.home)+rnd(-500,500)})).sort((a,b)=>a.d-b.d).map(x=>x.h);
+  const n=Math.min(pool.length,2+(Math.random()*2|0));
+  pool.slice(0,n).forEach((h,i)=>setTimeout(()=>{if(id!==S.req||S.phase==='refused'||S.screen!=='wait'&&S.screen!=='kprof')return;
+    addOffer(h.id,base+[-5,0,5,10][Math.random()*4|0]);if(S.screen==='wait')render();toast(h.first+' propose de s\u2019en occuper.')},3800+i*3300+rnd(0,1500)));
 }
 async function start(){
   const id=++S.req;others(id);await wait(1800);if(id!==S.req)return;
@@ -511,7 +774,7 @@ const A={
   mode(){P.mode=P.mode==='client'?'aidant':'client';save();go(P.mode==='aidant'?'feed':(S.phase?'wait':'ask'))},
   when(v){S.when=v;render()},
   idea(v){S.need=v+' ';render();const t=document.getElementById('need');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},
-  publish(){S.mine=S.need.trim();S.phase='published';S.thread=[];S.offers=[];S.pick=null;S.chosen=null;S.busy=false;go('wait');start()},
+  publish(){G.home=randPt();nameIt(G.home);S.mine=S.need.trim();S.phase='published';S.thread=[];S.offers=[];S.pick=null;S.chosen=null;S.busy=false;go('wait');start()},
   cancel(){S.req++;S.phase='';S.mine=null;S.busy=false;S.offers=[];S.pick=null;go('ask')},
   pick(v){S.pick=v;render()},
   drop(v){S.offers=S.offers.filter(o=>o.h!==v);if(S.pick===v)S.pick=S.offers[0]?S.offers[0].h:null;render();toast('Proposition écartée.')},
@@ -529,7 +792,7 @@ const A={
       if(t){t.classList.add('lockt');t.querySelector('.small')?.remove()}if(h)h.textContent=`C’est parti avec ${HELP[o.h].first}.`;if(b)b.textContent='Ok & Go';
       sc?.scrollTo({top:0,behavior:calm?'auto':'smooth'});app.classList.add('locking');pr.classList.add('lock')}
     setTimeout(()=>{S.locking=false;app.classList.remove('locking');A.confirmed(o)},pr&&!calm?1500:0)},
-  confirmed(o){S.chosen=o;K=HELP[o.h];S.req++;S.stage=0;R.prog=0;S.t0=Date.now();if(kM)kM.setIcon(kIcon());go('track')},
+  confirmed(o){R.pts=null;R.key='';S.chosen=o;K=HELP[o.h];S.req++;S.stage=0;S.wp=0;S.logs=0;S.arrived=false;R.prog=0;S.t0=Date.now();nameIt(o.from);go('track')},
   rate(){S.rating=0;go('rate')},
   star(v){S.rating=+v;render()},
   problem(){toast('Le paiement reste bloqué le temps de régler le problème.')},
@@ -538,7 +801,6 @@ const A={
   bdg(v){const b=BADGES.find(x=>x.id===v),k=P.k,n=Math.min(k[b.key]||0,b.need);toast(b.n+' : '+b.d+(n>=b.need?' Obtenu.':' '+n+'/'+b.need+'.'))},
   skill(v){P.k.skills[v]=!P.k.skills[v];save();render()},
   new(){S.need='';S.photo='';S.thread=[];S.offers=[];S.pick=null;S.chosen=null;K=HELP.karim;go('ask')},
-  online(){S.on=!S.on;render()},
   open(v){S.job=jobs().find(j=>j.id===v);S.ask=false;S.qa=[];S.qbusy=false;S.price=30;S.eta='Dans 30 min';go('job')},
   feed(){go('feed')},
   askq(){S.ask=true;render();document.getElementById('q')?.focus()},
@@ -546,18 +808,31 @@ const A={
   price(v){S.price=Math.max(10,S.price+ +v);render()},
   eta(v){S.eta=v;render()},
   send(){go('sent')},
-  start(){go('work')},
+  start(){S.wp=0;S.logs=0;go('work')},
+  skip(){R.prog=Math.max(R.prog,.995)},
   finish(){const before=got(P.k).map(b=>b.id),c=classify(S.job.text);P.k[c]=(P.k[c]||0)+1;P.k.total++;P.k.ontime++;P.k.noCancel++;
-    P.earned+=S.price*(1-COM);P.count++;save();go('feed');
+    P.earned+=S.price*(1-COM);P.count++;save();shuffleJobs();FEED.forEach(j=>nameIt(G.jobs[j.id]));go('feed');
     const nb=got(P.k).filter(b=>!before.includes(b.id));
     if(nb.length){S.celebrate=nb[0];render()}else toast('Le demandeur a validé et vous a mis 5\u00a0★. +'+eur(Math.round(S.price*(1-COM)*100)/100))},
-  closecel(){S.celebrate=null;render()}
+  closecel(){S.celebrate=null;render()},
+  doc(v){S.doc=v;S.dval='';S.derr='';S.sheet='doc';render()},
+  dsend(){docSent(S.doc)},
+  dfill(){S.dval=S.doc==='siret'?exSiret():exIban();S.derr='';render()},
+  dcheck(){const v=S.dval.replace(/\s/g,'');
+    if(S.doc==='siret'){if(!/^\d{14}$/.test(v)||!luhn(v)){S.derr='Ce numéro n\u2019est pas valide : vérifiez les 14 chiffres.';render();return}docSent('siret','•••• •••• '+v.slice(-5))}
+    else{if(!ibanOk(v)){S.derr='Cet IBAN n\u2019est pas valide.';render();return}docSent('iban',v.slice(0,4).toUpperCase()+' •••• •••• '+v.slice(-4))}},
+  zone(v){P.k.zone=+v;save();render()},
+  move(v){P.k.move=v;save();render()},
+  day(v){const d=P.k.days;P.k.days=d.includes(v)?d.filter(x=>x!==v):[...d,v];save();render()},
+  slot(v){const d=P.k.slots;P.k.slots=d.includes(v)?d.filter(x=>x!==v):[...d,v];save();render()},
+  online(){S.on=!S.on;if(S.on){shuffleJobs();FEED.forEach(j=>nameIt(G.jobs[j.id]))}render()}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.classList.contains('cel')&&e.target.closest('[data-stop]'))return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
 app.addEventListener('input',e=>{const t=e.target;
   if(t.id==='need'){S.need=t.value;const b=document.getElementById('pub');if(b)b.disabled=!t.value.trim()}
   if(t.id==='rep')S.reply=t.value;
   if(t.id==='myname'){P.me.name=t.value.slice(0,40);save()}
+  if(t.id==='siret'||t.id==='iban'){S.dval=t.value.slice(0,40);S.derr='';const e=document.getElementById('derr');if(e){e.className='xs mut';e.textContent=t.id==='siret'?'Il figure sur votre avis de situation Insee.':'Démo : n\u2019entrez pas votre vrai IBAN, utilisez l\u2019exemple.'}}
   if(t.id==='bio'){P.k.bio=t.value.slice(0,300);save()}
   if(t.id==='code'){S.code=t.value.replace(/\D/g,'').slice(0,4);t.value=S.code;const b=document.getElementById('startb');if(b)b.disabled=S.code.length!==4}});
 app.addEventListener('change',e=>{if(e.target.id==='pic'&&e.target.files[0]){S.photo=URL.createObjectURL(e.target.files[0]);render()}});
@@ -565,6 +840,7 @@ app.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='replyf'){const v=S.reply.trim();if(!v||S.busy)return;S.thread.push({from:'me',t:v});S.reply='';answer()}
   if(e.target.id==='askf'){const i=document.getElementById('q'),v=i.value.trim();if(!v||S.qbusy)return;const job=S.job;S.qa.push({from:'me',t:v});S.qbusy=true;S.ask=false;render();bottom();
     const [m]=await Promise.all([brainClient(job,v),wait(1000)]);if(S.job!==job)return;S.qa.push({from:'cli',t:String(m).slice(0,400)});S.qbusy=false;if(S.screen==='job'||S.screen==='propose'){render();bottom()}}});
+nameIt(G.home);FEED.forEach(j=>nameIt(G.jobs[j.id]));
 go(S.screen);
 }
 </script>
