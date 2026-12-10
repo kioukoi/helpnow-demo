@@ -129,13 +129,16 @@ input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radi
 .ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
 .sumr{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--sur)}
 .p-sun{background:var(--sun-soft);color:var(--ink)}.p-dg{background:var(--danger-soft);color:var(--danger)}
-.hero{position:relative;flex:1;min-height:250px;background:#ffc233;color:#14241d;overflow:hidden;display:flex;flex-direction:column}
+.askw{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none}.askw::-webkit-scrollbar{display:none}
+.hero{position:relative;flex:1 0 auto;background:#ffc233;color:#14241d;overflow:hidden;display:flex;flex-direction:column}
 .hero .logo b{color:#14241d}
 .hero .pillbtn{border-color:#14241d;color:#14241d}
 .hero .avbtn{background:#14241d;color:#ffc233}
 .amp{position:absolute;right:-150px;top:56px;font:800 540px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;color:#14241d;transform-origin:40% 60%;animation:breathe 5s ease-in-out infinite;pointer-events:none}
 @keyframes breathe{50%{transform:rotate(-4deg) scale(1.03)}}
 .okh{position:relative;margin:auto 0 0;padding:0 24px 26px;font:800 54px/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;max-width:150px;box-sizing:content-box}
+/* écran bas : le titre passe sur 2 lignes et se réduit, et l'accueil peut défiler plutôt que cacher le Ok */
+@media (max-height:820px){.okh{font-size:46px;max-width:300px;padding-bottom:24px}}
 .sheetin{flex:none;position:relative;background:var(--bg);border-radius:30px 30px 0 0;margin-top:-22px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -2px 24px rgba(20,36,29,.12)}
 .field{width:100%;resize:none;border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;line-height:24px;font-weight:600;color:var(--ink);background:var(--card)}
 .field::placeholder{color:var(--mut);font-weight:500}
@@ -289,7 +292,7 @@ const typing=who=>`<span class="who">${who}</span><div class="msg typing" aria-l
 const price=()=>S.chosen?S.chosen.prix:0;
 
 /* ---------- demandeur ---------- */
-const vAsk=()=>`<div class="hero"><div class="amp" aria-hidden="true">&amp;</div>
+const vAsk=()=>`<div class="askw"><div class="hero"><div class="amp" aria-hidden="true">&amp;</div>
   <div class="row sp" style="position:relative;padding:max(20px,env(safe-area-inset-top)) 20px 0"><div class="logo">Ok<b>&amp;</b>Go</div>${tools()}</div>
   <div class="row" style="position:relative;padding:14px 20px 0"><span class="pill" style="background:#14241d;color:#ffc233"><span class="dot on" style="width:8px;height:8px;box-shadow:none;background:#3fcb86"></span>8 voisins en ligne</span></div>
   <h1 class="okh">Vous dites Ok,</h1></div>
@@ -302,7 +305,7 @@ const vAsk=()=>`<div class="hero"><div class="amp" aria-hidden="true">&amp;</div
   <button class="btn gobtn" id="pub" data-a="publish" ${S.need.trim()?'':'disabled'}>Ok, je publie</button>
   <p class="xs mut" style="margin:0;text-align:center">un voisin dira Go. Vous ne payez qu’une fois la tâche faite.</p>
   <p class="demo">Démo : ${window.claude?'Karim est joué par une IA':'les aidants sont simulés'}. Rien n’est réellement commandé ni payé.</p>
-</div>`;
+</div></div>`;
 
 const title=()=>S.phase==='refused'?K.first+' ne peut pas s’en charger':S.offers.length?(S.offers.length>1?S.offers.length+' voisins disent Go.':HELP[S.offers[0].h].first+' dit Go.'):S.phase==='question'?HELP.karim.first+' a une question':'Les voisins lisent votre demande';
 const pair=()=>{const o=S.offers.find(x=>x.h===S.pick);const fr=render.pk!==S.req+":"+o?.h;if(o)render.pk=S.req+":"+o.h;return o?`<div class="pair${fr?' fresh':''}" aria-label="Vous et ${HELP[o.h].first}"><div class="w pl"><b>Ok</b><span>Vous</span></div><div class="disk pm" aria-hidden="true">&amp;</div><div class="w pr" data-k="${o.h}"><b>Go</b><span>${HELP[o.h].first}</span></div></div>`:`<div class="pair" aria-label="En attente d’un voisin"><div class="w"><b>Ok</b><span>Vous</span></div><div class="disk pulse2" aria-hidden="true">&amp;</div><div class="w wait"><b>Go</b><span>un voisin ?</span></div></div>`};
