@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ok&amp;Go">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FFC233'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='40' fill='%2314241D'%3E%26%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -277,7 +278,7 @@ a.chip{text-decoration:none;color:inherit}
 .dgt{color:var(--danger)}
 </style>
 <div class="stage">
-  <div class="app" id="app" aria-live="polite"><div class="scr"><div class="logo">Ok<b>&amp;</b>Go</div><p class="mut">Chargement de la démo…</p></div></div>
+  <div class="app" id="app"><div class="scr"><div class="logo">Ok<b>&amp;</b>Go</div><p class="mut">Chargement de la démo…</p></div></div>
   <p class="cap">Démo Ok&amp;Go. Ouvrez ce lien sur votre téléphone, puis « Ajouter à l'écran d'accueil » pour l'utiliser comme une appli.</p>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -349,7 +350,6 @@ const SKN={travaux:'Petits travaux',transport:'Transport',noel:'Déco de Noël',
 const got=k=>BADGES.filter(b=>(k[b.key]||0)>=b.need);
 const medal=(b,k,big)=>{const v=Math.min(k[b.key]||0,b.need),on=v>=b.need;return `<button class="bdg" data-a="bdg" data-v="${b.id}" aria-label="${b.n}${on?'':', '+v+' sur '+b.need}"><span class="medal ${on?b.f:'off'}">${ic(b.ic,big?26:22,'currentColor',1.8)}</span><span class="b">${b.n}</span>${on?'<span class="xs mut">Obtenu</span>':`<span class="pbar"><i style="width:${Math.round(v/b.need*100)}%"></i></span><span class="xs mut">${v}/${b.need}</span>`}</button>`};
 const chipB=b=>`<span class="bchip"><span class="seal">${ic(b.ic,13,'currentColor',2)}</span>${b.n}</span>`;
-const REVIEWS=[['Claire, Rambouillet','Armoire montée en une heure, propre et très sympa.','5'],['Mehdi, Gazeran','Guirlandes installées sur toute la façade, rien à redire.','5'],['Sophie, Le Perray','Ponctuel, efficace, je le redemanderai.','4']];
 const etaFor=()=>S.when==='asap'?'dans 45 min':'au créneau qui vous arrange';
 /* question de Karim : on saute ce que la demande dit déjà */
 const KNOWN=[
@@ -436,7 +436,7 @@ let P=D();try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign
 P.k=Object.assign(KDEF(),P.k);P.me=Object.assign(D().me,P.me);P.k.docs=Object.assign(KDEF().docs,P.k.docs);
 if(location.hash==='#aidant')P.mode='aidant';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:'',cred:0,rtab:'aid',rback:'',rcode:'',rerr:'',wcode:'',wp:0,logs:0,arrived:false,doc:'',dval:'',derr:''};
+const S={screen:P.mode==='aidant'?'feed':'ask',need:'',when:'asap',photo:'',phase:'',thread:[],reply:'',offer:null,offers:[],pick:null,chosen:null,view:'karim',sheet:'',reason:'',t0:0,busy:false,req:0,stage:0,rating:0,mine:null,on:true,job:null,ask:false,qa:[],qbusy:false,price:30,eta:'Dans 30 min',code:'',toast:'',cred:0,rtab:'aid',rback:'',rcode:'',rerr:'',wcode:'',wp:0,logs:0,arrived:false,doc:'',dval:'',derr:'',locking:false,celebrate:null};
 let T=[];const clearT=()=>{T.forEach(t=>{clearTimeout(t);clearInterval(t)});T=[]};
 let toastT;
 /* le message s'ajoute sans redessiner l'écran, pour ne pas rejouer les animations */
@@ -471,7 +471,7 @@ const vAsk=()=>`<div class="askw"><div class="hero"><div class="amp" aria-hidden
 
 const title=()=>S.phase==='refused'?K.first+' ne peut pas s’en charger':S.offers.length?(S.offers.length>1?S.offers.length+' voisins disent Go.':HELP[S.offers[0].h].first+' dit Go.'):S.phase==='question'?HELP.karim.first+' a une question':'Les voisins lisent votre demande';
 const pair=()=>{const o=S.offers.find(x=>x.h===S.pick);const fr=render.pk!==S.req+":"+o?.h;if(o)render.pk=S.req+":"+o.h;return o?`<div class="pair${fr?' fresh':''}" aria-label="Vous et ${HELP[o.h].first}"><div class="w pl"><b>Ok</b><span>Vous</span></div><div class="disk pm" aria-hidden="true">&amp;</div><div class="w pr" data-k="${o.h}"><b>Go</b><span>${HELP[o.h].first}</span></div></div>`:`<div class="pair" aria-label="En attente d’un voisin"><div class="w"><b>Ok</b><span>Vous</span></div><div class="disk pulse2" aria-hidden="true">&amp;</div><div class="w wait"><b>Go</b><span>un voisin ?</span></div></div>`};
-const offerCard=o=>{const h=HELP[o.h],sel=S.pick===o.h,bs=got(h.st()).filter(b=>b.f!=='jalon'),k=S.req+':'+o.h,fr=!render.seen.has(k);render.seen.add(k);return `<div class="cofr ${sel?'sel':''}${fr?' fresh':''}">
+const offerCard=o=>{const h=HELP[o.h],sel=S.pick===o.h,bs=got(h.st()).filter(b=>b.f!=='jalon'),k=S.req+':'+o.h;if(render.req!==S.req){render.seen.clear();render.req=S.req}const fr=!render.seen.has(k);render.seen.add(k);return `<div class="cofr ${sel?'sel':''}${fr?' fresh':''}">
   <button class="row who-row" data-a="pick" data-v="${o.h}" aria-pressed="${sel}"><span class="av" style="${avS(h)}">${h.av}</span><span class="col" style="flex:1;gap:2px"><b style="font-size:16px">${h.name}</b><span class="xs mut">★ ${h.rate} · ${kmTxt(o.m)} ${MOVE[h.mv].n}${bs[0]?' · '+bs[0].n:''}</span><span class="xs b">${esc(o.arrivee)}</span></span><span class="price">${eur(o.prix)}</span></button>
   ${sel?`<div class="row sp" style="padding-left:60px">${bs.length>1?`<div class="chips" style="gap:6px">${bs.slice(1,2).map(chipB).join('')}</div>`:'<span></span>'}</div><div class="row sp"><button class="quiet" style="color:var(--ink)" data-a="kprof" data-v="${o.h}">Voir le profil</button><button class="quiet" style="color:var(--mut)" data-a="drop" data-v="${o.h}">Écarter</button></div>`:''}
 </div>`};
@@ -509,7 +509,9 @@ const vDone=()=>`<div class="hero" style="justify-content:center;align-items:fle
 <div class="sheetin"><button class="btn gobtn" data-a="new">Nouvelle demande</button><button class="btn2" data-a="ref">Offrir 10 € à un ami</button></div>`;
 
 /* ---------- aidant ---------- */
-const jobs=()=>{const all=(S.mine?[{id:'mine',text:S.mine,when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED).map(j=>({...j,p:j.id==='mine'?G.home:G.jobs[j.id]}));all.forEach(j=>{j.m=dist(kPos(),j.p)*1.3;j.km=kmTxt(j.m)});return all.filter(j=>j.isNew||j.m<=P.k.zone*1000)};
+let jobsC=null;
+const jobs=()=>jobsC||(jobsC=jobsCalc());
+const jobsCalc=()=>{const all=(S.mine?[{id:'mine',text:S.mine,when:S.when==='asap'?'Dès que possible':'Plus tard',ago:'à l\u2019instant',isNew:true},...FEED]:FEED).map(j=>({...j,p:j.id==='mine'?G.home:G.jobs[j.id]}));all.forEach(j=>{j.m=dist(kPos(),j.p)*1.3;j.km=kmTxt(j.m)});return all.filter(j=>j.isNew||j.m<=P.k.zone*1000)};
 const missing=()=>DOCS.filter(d=>d.req(P.k)&&!['ok','soon','wait'].includes(P.k.docs[d.id]?.s));
 const vFeed=()=>{const js=jobs(),miss=missing();return `<div class="scr" style="gap:18px">
   ${head(tools())}
@@ -519,7 +521,7 @@ const vFeed=()=>{const js=jobs(),miss=missing();return `<div class="scr" style="
   ${mapBox(true)}
   ${js.map((j,i)=>`<button class="job ${j.isNew?'new':''}" data-a="open" data-v="${j.id}"><span class="row sp xs mut"><span><b class="jn">${i+1}</b>${j.km} · ${geo(j.p)} · ${j.ago}</span>${j.isNew?'<span class="pill p-acc" style="align-self:auto">Nouvelle</span>':''}</span><span style="font-size:16px;line-height:1.4">${esc(j.text)}</span><span class="row small b" style="gap:6px">${ic('clock',16)}${esc(j.when)}</span></button>`).join('')}
   ${js.length?'':`<p class="mut" style="margin:0">Aucune demande dans votre zone pour l\u2019instant. Élargissez-la depuis votre profil.</p>`}`:''}
-  <div class="card row sp" style="border-radius:20px"><span class="col" style="gap:2px"><span class="xs mut">Gagné cette semaine</span><span class="num" style="font-size:24px;font-weight:800">${eur(Math.round(P.earned*100)/100)}</span></span><span class="col" style="gap:2px;align-items:flex-end"><span class="xs mut">Missions</span><span class="num" style="font-size:24px;font-weight:800">${P.count}</span></span></div>
+  <div class="card row sp" style="border-radius:20px"><span class="col" style="gap:2px"><span class="xs mut">Gagné cette semaine</span><span class="num" style="font-size:24px;font-weight:800">${eur(P.earned)}</span></span><span class="col" style="gap:2px;align-items:flex-end"><span class="xs mut">Missions</span><span class="num" style="font-size:24px;font-weight:800">${P.count}</span></span></div>
   <button class="refcard" data-a="ref" data-v="feed"><span class="col" style="flex:1;gap:3px;text-align:left"><b>Parrainage · ${eur(aStats().earned)} gagnés</b><span class="xs">20 € par voisin aidant parrainé, 5 € par client invité</span></span><span class="pill" style="background:#14241d;color:#ffc233;align-self:center">Inviter</span></button>
   <p class="demo">Démo : les demandeurs sont joués par une IA, les lieux et les gains sont simulés.</p>
 </div>`};
@@ -719,9 +721,16 @@ shuffleJobs();
 const etaMin=(h,m)=>Math.max(4,Math.round(3+m/MOVE[h.mv].v/60));
 const near=(p,km)=>Object.keys(HELP).filter(id=>dist(G.nb[id].p,p)<km*1000).length;
 
-/* déplacement libre des aidants (accéléré pour la démo) */
-setInterval(()=>{
-  const busy=S.screen==='track'&&S.chosen?S.chosen.h:null;
+/* déplacement libre des aidants (accéléré pour la démo)
+   L'aidant choisi ne bouge plus dès qu'une mission est en cours, quel que soit l'écran affiché.
+   La boucle s'arrête quand l'onglet est caché et n'écrit dans le DOM que sur les écrans qui
+   montrent la carte ; les noeuds SVG sont résolus une fois par rendu, pas 11 fois par tick. */
+const SIM_DRAW=new Set(['wait','feed','track','go']);
+let nbEls=null,simT=null;
+function simTick(){
+  if(document.hidden)return;
+  const busy=S.chosen?S.chosen.h:null,draw=SIM_DRAW.has(S.screen);
+  if(draw&&!nbEls){nbEls=new Map();for(const id in G.nb)nbEls.set(id,document.getElementById('nb-'+id))}
   for(const id in G.nb){
     if(id===busy||(id==='karim'&&P.mode==='aidant'))continue;
     const n=G.nb[id];if(n.pause>0){n.pause--;continue}
@@ -729,9 +738,11 @@ setInterval(()=>{
     if(d<=step){n.p=n.t.slice();n.t=randPt();if(Math.random()<.5)n.pause=8+(Math.random()*20|0)}
     else n.p=[n.p[0]+(n.t[0]-n.p[0])*step/d,n.p[1]+(n.t[1]-n.p[1])*step/d];
     if(nbM[id])nbM[id].setLatLng(n.p);
-    const g=document.getElementById('nb-'+id);if(g)g.style.transform=svgT(n.p);
+    if(draw){const g=nbEls.get(id);if(g)g.style.transform=svgT(n.p)}
   }
-},300);
+}
+simT=setInterval(simTick,300);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)simTick()});
 
 /* ---------- carte : Leaflet si disponible, sinon plan dessiné ---------- */
 const R={pts:null,cum:null,len:0,dur:0,min:0,prog:0,key:'',loading:null};
@@ -855,12 +866,13 @@ function runWork(c,total,onDone){
 
 /* ---------- render & actions ---------- */
 const views={ref:vRef,me:vMe,kprof:vKProf,aprof:vAProf,ask:vAsk,wait:vWait,track:vTrack,rate:vRate,done:vDone,feed:vFeed,job:vJob,propose:vJob,sent:vSent,go:vSent,work:vSent};
-function render(){const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'')+(keep?' still':'');app.innerHTML=views[S.screen]()+(S.sheet?`<div class="cel bt" data-a="closesheet"><div class="sheetbox" role="dialog" aria-modal="true" data-stop="1">${vSheet()}</div></div>`:'')+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'')+(S.celebrate?`<div class="cel" role="dialog" aria-label="Nouveau badge"><div class="celbox in"><span class="small b" style="color:var(--acc)">Nouveau badge</span><span class="medal ${S.celebrate.f}" style="width:96px;height:96px">${ic(S.celebrate.ic,44,'currentColor',1.6)}</span><h2 class="h2">${S.celebrate.n}</h2><p class="small mut" style="margin:0">${S.celebrate.d} Il s\u2019affiche maintenant sur votre profil et dans vos propositions.</p><button class="btn" data-a="closecel">Super</button></div></div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
-render.seen=new Set();
+function render(){jobsC=null;nbEls=null;const sc=app.querySelector('.scr'),y=sc?sc.scrollTop:0,keep=render.keep;app.className='app'+(P.mode==='aidant'?' aid':'')+(keep?' still':'');app.innerHTML=views[S.screen]()+(S.sheet?`<div class="cel bt" data-a="closesheet"><div class="sheetbox" role="dialog" aria-modal="true" data-stop="1">${vSheet()}</div></div>`:'')+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'')+(S.celebrate?`<div class="cel" role="dialog" aria-label="Nouveau badge"><div class="celbox in"><span class="small b" style="color:var(--acc)">Nouveau badge</span><span class="medal ${S.celebrate.f}" style="width:96px;height:96px">${ic(S.celebrate.ic,44,'currentColor',1.6)}</span><h2 class="h2">${S.celebrate.n}</h2><p class="small mut" style="margin:0">${S.celebrate.d} Il s\u2019affiche maintenant sur votre profil et dans vos propositions.</p><button class="btn" data-a="closecel">Super</button></div></div>`:'');const n=app.querySelector('.scr');if(n)n.scrollTop=keep?y:0;render.keep=true;mountMap()}
+render.seen=new Set();render.req=-1;
 function go(s){clearT();S.screen=s;render.keep=false;render();fx()}
 const bottom=()=>{const n=app.querySelector('.scr');if(n)n.scrollTop=n.scrollHeight};
 const trackFmt=m=>K.first+' arrive dans '+m+' min';
-function codeOk(){T.push(setTimeout(()=>{if(S.screen!=='track'||S.stage!==1)return;toast(K.first+' a saisi le code. C’est parti.');S.stage=2;S.wp=0;S.logs=0;render();fx()},4500))}
+let codeT=null;
+function codeOk(){clearTimeout(codeT);codeT=setTimeout(()=>{if(S.screen!=='track'||S.stage!==1)return;toast(K.first+' a saisi le code. C’est parti.');S.stage=2;S.wp=0;S.logs=0;render();fx()},4500);T.push(codeT)}
 function arrive(){G.nb[S.chosen.h].p=G.home.slice();S.stage=1;render();codeOk()}
 function fx(){
   if(S.screen==='ref')countUp();
@@ -896,7 +908,7 @@ function others(id){
   const base=rule(S.need).p,c=classify(S.need);
   const pool=Object.values(HELP).filter(h=>h.id!=='karim'&&h.sk()[c]).map(h=>({h,d:dist(G.nb[h.id].p,G.home)+rnd(-500,500)})).sort((a,b)=>a.d-b.d).map(x=>x.h);
   const n=Math.min(pool.length,2+(Math.random()*2|0));
-  pool.slice(0,n).forEach((h,i)=>setTimeout(()=>{if(id!==S.req||S.phase==='refused'||S.screen!=='wait'&&S.screen!=='kprof')return;
+  pool.slice(0,n).forEach((h,i)=>setTimeout(()=>{if(id!==S.req||S.phase==='refused'||(S.screen!=='wait'&&S.screen!=='kprof'))return;
     addOffer(h.id,base+[-5,0,5,10][Math.random()*4|0]);if(S.screen==='wait')render();toast(h.first+' propose de s\u2019en occuper.')},3800+i*3300+rnd(0,1500)));
 }
 async function start(){
@@ -950,7 +962,7 @@ const A={
   start(){S.wp=0;S.logs=0;go('work')},
   skip(){R.prog=Math.max(R.prog,.995)},
   finish(){const before=got(P.k).map(b=>b.id),c=classify(S.job.text);P.k[c]=(P.k[c]||0)+1;P.k.total++;P.k.ontime++;P.k.noCancel++;
-    P.earned+=S.price*(1-COM);P.count++;save();shuffleJobs();FEED.forEach(j=>nameIt(G.jobs[j.id]));go('feed');
+    P.earned=Math.round((P.earned+S.price*(1-COM))*100)/100;P.count++;save();shuffleJobs();FEED.forEach(j=>nameIt(G.jobs[j.id]));go('feed');
     const nb=got(P.k).filter(b=>!before.includes(b.id));
     if(nb.length){S.celebrate=nb[0];render()}else toast('Le demandeur a validé et vous a mis 5\u00a0★. +'+eur(Math.round(S.price*(1-COM)*100)/100))},
   closecel(){S.celebrate=null;render()},
@@ -992,7 +1004,7 @@ app.addEventListener('input',e=>{const t=e.target;
   if(t.id==='need'){S.need=t.value;const b=document.getElementById('pub');if(b)b.disabled=!t.value.trim()}
   if(t.id==='rep')S.reply=t.value;
   if(t.id==='myname'){P.me.name=t.value.slice(0,40);save()}
-  if(t.id==='siret'||t.id==='iban'){S.dval=t.value.slice(0,40);S.derr='';const e=document.getElementById('derr');if(e){e.className='xs mut';e.textContent=t.id==='siret'?'Il figure sur votre avis de situation Insee.':'Démo : n\u2019entrez pas votre vrai IBAN, utilisez l\u2019exemple.'}}
+  if(t.id==='siret'||t.id==='iban'){S.dval=t.value.slice(0,40);S.derr='';const el=document.getElementById('derr');if(el){el.className='xs mut';el.textContent=t.id==='siret'?'Il figure sur votre avis de situation Insee.':'Démo : n\u2019entrez pas votre vrai IBAN, utilisez l\u2019exemple.'}}
   if(t.id==='refcode'){S.rcode=t.value.slice(0,20)}
   if(t.id==='bio'){P.k.bio=t.value.slice(0,300);save()}
   if(t.id==='code'){S.code=t.value.replace(/\D/g,'').slice(0,4);t.value=S.code;const b=document.getElementById('startb');if(b)b.disabled=S.code.length!==4}});
@@ -1001,7 +1013,7 @@ app.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='replyf'){const v=S.reply.trim();if(!v||S.busy)return;S.thread.push({from:'me',t:v});S.reply='';answer()}
   if(e.target.id==='askf'){const i=document.getElementById('q'),v=i.value.trim();if(!v||S.qbusy)return;const job=S.job;S.qa.push({from:'me',t:v});S.qbusy=true;S.ask=false;render();bottom();
     const [m]=await Promise.all([brainClient(job,v),wait(1000)]);if(S.job!==job)return;S.qa.push({from:'cli',t:String(m).slice(0,400)});S.qbusy=false;if(S.screen==='job'||S.screen==='propose'){render();bottom()}}});
-nameIt(G.home);FEED.forEach(j=>nameIt(G.jobs[j.id]));
+nameIt(G.home);if(P.mode==='aidant')FEED.forEach(j=>nameIt(G.jobs[j.id]));
 try{const c=new URLSearchParams(location.search).get('p');if(c&&/^[A-Z]{2,12}-\d{2}$/i.test(c)&&!P.me.ref.used&&P.mode!=='aidant'){S.wcode=c.toUpperCase();S.sheet='welcome'}}catch(e){}
 go(S.screen);
 }
